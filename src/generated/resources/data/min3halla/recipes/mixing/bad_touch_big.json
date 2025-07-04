@@ -1,12 +1,15 @@
 {
   "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
   "bex": 4,
-  "pwd": 4,
+  "big": true,
+  "blend": false,
   "fla": 4,
-  "kar": 8,
   "ice": true,
+  "kar": 8,
   "output": {
     "item": "min3halla:bad_touch"
   },
-  "big": true
+  "pwd": 4
 }

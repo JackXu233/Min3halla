@@ -8,6 +8,7 @@ import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
 
 import java.util.function.Consumer;
@@ -20,10 +21,26 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> pWriter) {
-        MixingRecipeBuilder.builder(MHItems.A_FEDORA.get())
-                .extra(Ingredient.of(MHItems.A_FEDORA.get()))
-                .unlockedBy(getHasName(MHItems.A_FEDORA.get()), has(MHItems.A_FEDORA.get()))
-                .save(pWriter, mixing("a_fedora"));
+
+        // Drinks
+        // Special
+        specialMixing(pWriter, MHItems.A_FEDORA.get(), "a_fedora");
+        specialMixing(pWriter, MHItems.ABSINTHE.get(), "absinthe");
+        specialMixing(pWriter, MHItems.MULAN_TEA.get(), "mulan_tea");
+        specialMixing(pWriter, MHItems.RUM.get(), "rum");
+
+        // Vanilla
+        MixingRecipeBuilder.builder(MHItems.BAD_TOUCH.get())
+                .ingredients(0, 2, 2, 2, 4)
+                .ice()
+                .unlockedBy(getHasName(MHItems.BRONSON_EXTRACT.get()), has(MHItems.BRONSON_EXTRACT.get()))
+                .save(pWriter, mixing("bad_touch"));
+        MixingRecipeBuilder.builder(MHItems.BAD_TOUCH.get())
+                .ingredients(0, 4, 4, 4, 8)
+                .ice()
+                .big()
+                .unlockedBy(getHasName(MHItems.BRONSON_EXTRACT.get()), has(MHItems.BRONSON_EXTRACT.get()))
+                .save(pWriter, mixing("bad_touch", true));
 
         MixingRecipeBuilder.builder(MHItems.SUGAR_RUSH.get())
                 .ingredients(2, 0, 1, 0, -1)
@@ -34,6 +51,13 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .big()
                 .unlockedBy(getHasName(MHItems.ADELHYDE.get()), has(MHItems.ADELHYDE.get()))
                 .save(pWriter, mixing("sugar_rush", true));
+    }
+
+    public static void specialMixing(Consumer<FinishedRecipe> pWriter, ItemLike item, String name) {
+        MixingRecipeBuilder.builder(item)
+                .extra(Ingredient.of(item))
+                .unlockedBy(getHasName(item), has(item))
+                .save(pWriter, mixing(name));
     }
 
     public static ResourceLocation mixing(String name) {

@@ -1,9 +1,18 @@
 {
   "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 0,
+  "big": false,
+  "blend": false,
   "extra": {
     "item": "min3halla:mulan_tea"
   },
+  "fla": 0,
+  "ice": false,
+  "kar": 0,
   "output": {
     "item": "min3halla:mulan_tea"
-  }
+  },
+  "pwd": 0
 }
