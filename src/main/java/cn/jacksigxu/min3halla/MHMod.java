@@ -35,5 +35,4 @@ public class MHMod {
     public static ResourceLocation loc(String path) {
         return new ResourceLocation(MOD_ID, path);
     }
-
 }

@@ -1,9 +1,15 @@
 {
   "type": "min3halla:mixing",
   "ade": 2,
-  "pwd": 1,
+  "age": false,
+  "bex": 0,
+  "big": false,
+  "blend": false,
+  "fla": 0,
+  "ice": false,
   "kar": -1,
   "output": {
     "item": "min3halla:sugar_rush"
-  }
+  },
+  "pwd": 1
 }
