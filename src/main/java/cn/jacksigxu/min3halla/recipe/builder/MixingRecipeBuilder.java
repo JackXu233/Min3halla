@@ -15,24 +15,38 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.ItemLike;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
 public class MixingRecipeBuilder implements RecipeBuilder {
 
-    public int ade = 0, bex = 0, pwd = 0, fla = 0, kar = 0;
-    public boolean ice = false, age = false, big = false, blend = false;
-    public Item output;
-    public int count;
-    public Ingredient dye = Ingredient.EMPTY;
-    public Ingredient extra = Ingredient.EMPTY;
+    private int ade = 0, bex = 0, pwd = 0, fla = 0, kar = 0;
+    private boolean ice = false, age = false, big = false, blend = false;
+    private Item output;
+    private int count;
+    private Ingredient dye = Ingredient.EMPTY;
+    private Ingredient extra = Ingredient.EMPTY;
     private final Advancement.Builder advancement = Advancement.Builder.recipeAdvancement();
     @Nullable
     private String group;
 
     public static MixingRecipeBuilder builder(ItemStack pOutput) {
         return new MixingRecipeBuilder().setOutput(pOutput);
+    }
+
+    public static MixingRecipeBuilder builder(ItemLike pOutput) {
+        return new MixingRecipeBuilder().setOutput(new ItemStack(pOutput));
+    }
+
+    public MixingRecipeBuilder ingredients(int pAde, int pBex, int pPwd, int pFla, int pKar) {
+        this.ade = pAde;
+        this.bex = pBex;
+        this.pwd = pPwd;
+        this.fla = pFla;
+        this.kar = pKar;
+        return this;
     }
 
     @Override
@@ -58,8 +72,7 @@ public class MixingRecipeBuilder implements RecipeBuilder {
         this.advancement.parent(ROOT_RECIPE_ADVANCEMENT).addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(pRecipeId)).rewards(AdvancementRewards.Builder.recipe(pRecipeId)).requirements(RequirementsStrategy.OR);
         pFinishedRecipeConsumer.accept(new Result(pRecipeId, this.group == null ? "" : this.group,
                 this.ade, this.bex, this.pwd, this.fla, this.kar, this.ice, this.age, this.dye, this.extra, this.blend,
-                this.output, this.count, this.big, this.advancement,
-                this.big ? pRecipeId.withPrefix("recipes/").withSuffix("_big") : pRecipeId.withPrefix("recipes/")));
+                this.output, this.count, this.big, this.advancement, pRecipeId.withPrefix("recipes/")));
     }
 
     private void ensureValid(ResourceLocation pId) {
@@ -118,7 +131,7 @@ public class MixingRecipeBuilder implements RecipeBuilder {
         return this;
     }
 
-    public MixingRecipeBuilder isBig() {
+    public MixingRecipeBuilder big() {
         this.big = true;
         return this;
     }
