@@ -72,6 +72,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(MHItems.SEPTWOLVES);
         simpleItem(MHItems.ALARM_LAMP);
         simpleItem(MHItems.AFTERGLOW);
+        simpleItem(MHItems.FOX_WINE);
 
         simpleItem(MHItems.FRIED_RICE);
     }

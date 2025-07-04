@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 9,
+  "age": true,
+  "bex": 4,
+  "big": false,
+  "blend": false,
+  "fla": 0,
+  "ice": true,
+  "kar": 0,
+  "output": {
+    "item": "min3halla:fox_wine"
+  },
+  "pwd": 3
+}

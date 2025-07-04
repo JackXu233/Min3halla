@@ -28,7 +28,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
     protected void addTags(HolderLookup.Provider pProvider) {
         this.tag(MHTags.Items.FLAVOR_SWEET).add(MHItems.BLUE_FAIRY.get(), MHItems.BRANDTINI.get(), MHItems.MOONBLAST.get(),
                 MHItems.PIANO_WOMAN.get(), MHItems.SPARKLE_STAR.get(), MHItems.SUGAR_RUSH.get(), MHItems.ICED_TEA.get(),
-                MHItems.SEPTWOLVES.get(), MHItems.ALARM_LAMP.get(), MHItems.AFTERGLOW.get());
+                MHItems.SEPTWOLVES.get(), MHItems.ALARM_LAMP.get(), MHItems.AFTERGLOW.get(), MHItems.FOX_WINE.get());
         this.tag(MHTags.Items.FLAVOR_SPICY).add(MHItems.BLEEDING_JANE.get(), MHItems.BLOOM_LIGHT.get(), MHItems.MARSBLAST.get(),
                 MHItems.SUPERB_BASKETBALL.get());
         this.tag(MHTags.Items.FLAVOR_SOUR).add(MHItems.BAD_TOUCH.get(), MHItems.CREVICE_SPIKE.get(), MHItems.FLAMING_MOAI.get(),
@@ -43,7 +43,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         this.tag(MHTags.Items.TYPE_CLASSY).add(MHItems.COBALT_VELVET.get(), MHItems.FRINGE_WEAVER.get(), MHItems.BAD_TOUCH.get(),
                 MHItems.FLAMING_MOAI.get(), MHItems.MERCURYBLAST.get(), MHItems.BRANDTINI.get());
         this.tag(MHTags.Items.TYPE_GIRLY).add(MHItems.SUNSHINE_CLOUD.get(), MHItems.FLUFFY_DREAM.get(), MHItems.BLUE_FAIRY.get(),
-                MHItems.MOONBLAST.get(), MHItems.SPARKLE_STAR.get(), MHItems.SUGAR_RUSH.get());
+                MHItems.MOONBLAST.get(), MHItems.SPARKLE_STAR.get(), MHItems.SUGAR_RUSH.get(), MHItems.FOX_WINE.get());
         this.tag(MHTags.Items.TYPE_MANLY).add(MHItems.GUT_PUNCH.get(), MHItems.PILE_DRIVER.get(), MHItems.SUPLEX.get(),
                 MHItems.CREVICE_SPIKE.get(), MHItems.MARSBLAST.get());
         this.tag(MHTags.Items.TYPE_PROMO).add(MHItems.GRIZZLY_TEMPLE.get(), MHItems.PIANO_MAN.get(), MHItems.ZEN_STAR.get(),
@@ -55,7 +55,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         this.tag(MHTags.Items.SECONDARY_BURNING).add(MHItems.COBALT_VELVET.get(), MHItems.MERCURYBLAST.get(), MHItems.PILE_DRIVER.get(),
                 MHItems.SUPLEX.get());
         this.tag(MHTags.Items.SECONDARY_HAPPY).add(MHItems.BRANDTINI.get(), MHItems.MOONBLAST.get(), MHItems.SPARKLE_STAR.get(),
-                MHItems.SUGAR_RUSH.get(), MHItems.PIANO_WOMAN.get());
+                MHItems.SUGAR_RUSH.get(), MHItems.PIANO_WOMAN.get(), MHItems.FOX_WINE.get());
         this.tag(MHTags.Items.SECONDARY_SOBERING).add(MHItems.BLEEDING_JANE.get(), MHItems.CREVICE_SPIKE.get());
         this.tag(MHTags.Items.SECONDARY_SOFT).add(MHItems.SUNSHINE_CLOUD.get(), MHItems.FLUFFY_DREAM.get(), MHItems.BLUE_FAIRY.get(),
                 MHItems.SEPTWOLVES.get(), MHItems.ALARM_LAMP.get(), MHItems.AFTERGLOW.get());

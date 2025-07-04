@@ -51,6 +51,14 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .big()
                 .unlockedBy(getHasName(MHItems.ADELHYDE.get()), has(MHItems.ADELHYDE.get()))
                 .save(pWriter, mixing("sugar_rush", true));
+
+        // Original
+        MixingRecipeBuilder.builder(MHItems.FOX_WINE.get())
+                .ingredients(9, 4, 3, 0, 0)
+                .ice()
+                .age()
+                .unlockedBy(getHasName(MHItems.ADELHYDE.get()), has(MHItems.ADELHYDE.get()))
+                .save(pWriter, mixing("fox_wine"));
     }
 
     public static void specialMixing(Consumer<FinishedRecipe> pWriter, ItemLike item, String name) {

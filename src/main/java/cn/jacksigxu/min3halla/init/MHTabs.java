@@ -93,6 +93,7 @@ public class MHTabs {
                 pOutput.accept(MHItems.SEPTWOLVES.get());
                 pOutput.accept(MHItems.ALARM_LAMP.get());
                 pOutput.accept(MHItems.AFTERGLOW.get());
+                pOutput.accept(MHItems.FOX_WINE.get());
 
                 pOutput.accept(MHItems.FRIED_RICE.get());
             })
