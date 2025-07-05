@@ -19,21 +19,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        horizontalBlock(MHBlocks.DRINK_MIXER.get(), new ModelFile.UncheckedModelFile(modLoc("block/drink_mixer")));
+        horizontalBlock(MHBlocks.DRINK_MIXER.get(), file("block/drink_mixer"));
         simpleBlockWithItem(MHBlocks.FERMENT_BARREL.get(), models().cubeBottomTop("ferment_barrel", MHMod.loc("block/ferment_barrel_side"),
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
-        horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), new ModelFile.UncheckedModelFile(modLoc("block/btc_filling_machine")));
+        horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
 
-        horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/fried_rice")));
+        horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), file("block/fried_rice"));
 
         // TODO 替换成正确的模型
-        mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/septwolves")));
+        mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), file("block/septwolves"));
 
         sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get(),
-                new ModelFile.UncheckedModelFile(modLoc("block/septwolves")),
-                new ModelFile.UncheckedModelFile(modLoc("block/septwolves_big"))
+                file("block/septwolves"),
+                file("block/septwolves_big")
         );
-        horizontalBlock(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/superb_basketball")));
+        horizontalBlock(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), file("block/superb_basketball"));
     }
 
     public void sizedDrink(Block block, ModelFile defaultModel, ModelFile bigModel) {
@@ -47,5 +47,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                                 .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
                                 .build(),
                         MutableAlcoholDrinkBlock.ALCOHOL);
+    }
+
+    public ModelFile file(String path) {
+        return new ModelFile.UncheckedModelFile(modLoc(path));
     }
 }
