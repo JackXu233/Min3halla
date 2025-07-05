@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "min3halla:block/superb_basketball",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "min3halla:block/superb_basketball"
+    },
+    "facing=south": {
+      "model": "min3halla:block/superb_basketball",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "min3halla:block/superb_basketball",
+      "y": 270
+    }
+  }
+}

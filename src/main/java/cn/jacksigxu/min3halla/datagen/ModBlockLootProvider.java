@@ -24,6 +24,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
         // TODO 根据酒精含量和是否大杯掉落不同的物品
         this.dropSelf(MHBlocks.SEPTWOLVES_BLOCK.get());
+        this.dropSelf(MHBlocks.SUPERB_BASKETBALL_BLOCK.get());
     }
 
     @Override

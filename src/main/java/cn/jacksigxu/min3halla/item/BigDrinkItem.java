@@ -7,6 +7,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -20,6 +21,10 @@ public class BigDrinkItem extends DrinkItem {
     public BigDrinkItem(FoodProperties foodProperties, int alcohol) {
         super(foodProperties);
         this.alcohol = alcohol;
+    }
+
+    public BigDrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
+        super(block, foodProperties, alcohol);
     }
 
     @Override
@@ -37,8 +42,6 @@ public class BigDrinkItem extends DrinkItem {
         pTooltipComponents.add(Component.translatable("des." + pStack.getDescriptionId().split("item.")[1])
                 .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
 
-//        pTooltipComponents.add(Component.translatable("des.min3halla.big").withStyle(ChatFormatting.WHITE));
-
         makeTagTooltip(pStack, pTooltipComponents);
 
         if (this.alcohol == -1) {
@@ -47,5 +50,4 @@ public class BigDrinkItem extends DrinkItem {
             }
         }
     }
-
 }
