@@ -1,9 +1,17 @@
 package cn.jacksigxu.min3halla.datagen;
 
+import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.Set;
@@ -22,9 +30,21 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
         this.dropSelf(MHBlocks.FRIED_RICE_BLOCK.get());
 
-        // TODO 根据酒精含量和是否大杯掉落不同的物品
-        this.dropSelf(MHBlocks.SEPTWOLVES_BLOCK.get());
+        // TODO 根据酒精含量掉落不同的物品
+        this.sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get());
         this.dropSelf(MHBlocks.SUPERB_BASKETBALL_BLOCK.get());
+    }
+
+    public void sizedDrink(Block block) {
+        var condition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SizedDrinkBlock.DOUBLE_INGREDIENTS, true));
+        var tag = new CompoundTag();
+        tag.putBoolean("Big", true);
+        this.add(block, this.applyExplosionDecay(block,
+                LootTable.lootTable().withPool(
+                        LootPool.lootPool().add(LootItem.lootTableItem(block).apply(SetNbtFunction.setTag(tag)).when(condition)
+                                .otherwise(LootItem.lootTableItem(block)))))
+        );
     }
 
     @Override
