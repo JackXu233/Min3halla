@@ -1,9 +1,13 @@
 package cn.jacksigxu.min3halla.datagen;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.drink.MutableAlcoholDrinkBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
+import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
@@ -22,7 +26,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/fried_rice")));
 
+        // TODO 替换成正确的模型
+        mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/septwolves")));
+
         horizontalBlock(MHBlocks.SEPTWOLVES_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/septwolves")));
         horizontalBlock(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/superb_basketball")));
+    }
+
+    public void mutableAlcoholDrink(Block block, ModelFile model) {
+        getVariantBuilder(block)
+                .forAllStatesExcept(state -> ConfiguredModel.builder()
+                                .modelFile(model)
+                                .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                                .build(),
+                        MutableAlcoholDrinkBlock.ALCOHOL);
     }
 }

@@ -15,22 +15,17 @@ import javax.annotation.Nullable;
 
 public class MutableAlcoholDrinkBlock extends SizedDrinkBlock {
 
-    private final IntegerProperty property;
+    public static final IntegerProperty ALCOHOL = MHBlockStateProperties.ALCOHOL;
 
-    public MutableAlcoholDrinkBlock(VoxelShape shape, IntegerProperty property) {
+    public MutableAlcoholDrinkBlock(VoxelShape shape) {
         super(shape);
-        this.property = property;
-        this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(MHBlockStateProperties.DOUBLE_INGREDIENTS, false)
-                .setValue(property, 0);
-    }
-
-    public IntegerProperty getAlcoholProperty() {
-        return property;
+        this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false)
+                .setValue(ALCOHOL, 0);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING).add(MHBlockStateProperties.DOUBLE_INGREDIENTS).add(property);
+        pBuilder.add(FACING).add(DOUBLE_INGREDIENTS).add(ALCOHOL);
     }
 
     @Nullable
@@ -40,7 +35,7 @@ public class MutableAlcoholDrinkBlock extends SizedDrinkBlock {
         var item = pContext.getItemInHand();
         if (item.getItem() instanceof DrinkItem && state != null) {
             if (item.getTag() != null && item.getTag().contains("Alcohol")) {
-                state = state.setValue(property, Mth.clamp(item.getTag().getInt("Alcohol"), 0, 20));
+                state = state.setValue(ALCOHOL, Mth.clamp(item.getTag().getInt("Alcohol"), 0, 20));
             }
         }
         return state;

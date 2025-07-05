@@ -27,6 +27,7 @@ public class MHMod {
         MHMenuTypes.MENU_TYPES.register(modEventBus);
         MHRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         MHStats.STATS.register(modEventBus);
+        MHLootFunctionTypes.TYPES.register(modEventBus);
         MHNetwork.init();
 
         MinecraftForge.EVENT_BUS.register(this);
