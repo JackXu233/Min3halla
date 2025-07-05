@@ -19,5 +19,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(MHBlocks.FERMENT_BARREL.get(), models().cubeBottomTop("ferment_barrel", MHMod.loc("block/ferment_barrel_side"),
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), new ModelFile.UncheckedModelFile(modLoc("block/btc_filling_machine")));
+
+        horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/fried_rice")));
     }
 }

@@ -40,6 +40,7 @@ public class DrinkMixerBlock extends Block implements EntityBlock {
 
     public DrinkMixerBlock() {
         super(Properties.of().strength(3f).requiresCorrectToolForDrops());
+        this.defaultBlockState().setValue(FACING, Direction.NORTH);
     }
 
     @Override

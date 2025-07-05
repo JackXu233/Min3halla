@@ -1,26 +1,36 @@
 package cn.jacksigxu.min3halla.item;
 
+import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHFoodProperties;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class FriedRice extends Item {
+public class FriedRice extends ItemNameBlockItem {
 
     public FriedRice() {
-        super(new Properties().food(MHFoodProperties.FRIED_RICE).stacksTo(16));
+        super(MHBlocks.FRIED_RICE_BLOCK.get(), new Properties().food(MHFoodProperties.FRIED_RICE).stacksTo(16));
+    }
+
+    @Override
+    public InteractionResult place(BlockPlaceContext pContext) {
+        var player = pContext.getPlayer();
+        if (player != null && player.isShiftKeyDown()) {
+            return super.place(pContext);
+        }
+        return InteractionResult.FAIL;
     }
 
     @Override
@@ -46,5 +56,4 @@ public class FriedRice extends Item {
         }
         return super.finishUsingItem(stack, worldIn, entityLiving);
     }
-
 }

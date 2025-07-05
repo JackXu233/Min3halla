@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.block;
 import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
@@ -29,6 +30,7 @@ public class BTCFillingMachineBlock extends Block implements EntityBlock {
 
     public BTCFillingMachineBlock() {
         super(Properties.of().strength(2f));
+        this.defaultBlockState().setValue(FACING, Direction.NORTH);
     }
 
     @Override
