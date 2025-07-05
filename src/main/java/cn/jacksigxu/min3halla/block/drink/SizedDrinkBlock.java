@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.block.drink;
 
+import cn.jacksigxu.min3halla.init.MHBlockStateProperties;
 import cn.jacksigxu.min3halla.item.BigDrinkItem;
 import cn.jacksigxu.min3halla.item.DrinkItem;
 import net.minecraft.core.Direction;
@@ -14,7 +15,7 @@ import javax.annotation.Nullable;
 
 public class SizedDrinkBlock extends BasicDrinkBlock {
 
-    public static final BooleanProperty DOUBLE_INGREDIENTS = BooleanProperty.create("double_ingredients");
+    public static final BooleanProperty DOUBLE_INGREDIENTS = MHBlockStateProperties.DOUBLE_INGREDIENTS;
 
     public SizedDrinkBlock(VoxelShape shape) {
         super(shape);
