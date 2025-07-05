@@ -3,12 +3,15 @@ package cn.jacksigxu.min3halla.block.drink;
 import cn.jacksigxu.min3halla.init.MHBlockStateProperties;
 import cn.jacksigxu.min3halla.item.BigDrinkItem;
 import cn.jacksigxu.min3halla.item.DrinkItem;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
@@ -17,8 +20,15 @@ public class SizedDrinkBlock extends BasicDrinkBlock {
 
     public static final BooleanProperty DOUBLE_INGREDIENTS = MHBlockStateProperties.DOUBLE_INGREDIENTS;
 
+    protected final VoxelShape bigShape;
+
     public SizedDrinkBlock(VoxelShape shape) {
+        this(shape, shape);
+    }
+
+    public SizedDrinkBlock(VoxelShape shape, VoxelShape bigShape) {
         super(shape);
+        this.bigShape = bigShape;
         this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false);
     }
 
@@ -36,5 +46,10 @@ public class SizedDrinkBlock extends BasicDrinkBlock {
             state = state.setValue(DOUBLE_INGREDIENTS, item.getTag() != null && item.getTag().contains("Big") && item.getTag().getBoolean("Big"));
         }
         return state;
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+        return pState.getValue(DOUBLE_INGREDIENTS) ? this.bigShape : this.shape;
     }
 }

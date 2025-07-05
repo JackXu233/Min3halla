@@ -29,8 +29,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         // TODO 替换成正确的模型
         mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/septwolves")));
 
-        horizontalBlock(MHBlocks.SEPTWOLVES_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/septwolves")));
+        sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get(),
+                new ModelFile.UncheckedModelFile(modLoc("block/septwolves")),
+                new ModelFile.UncheckedModelFile(modLoc("block/septwolves_big"))
+        );
         horizontalBlock(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/superb_basketball")));
+    }
+
+    public void sizedDrink(Block block, ModelFile defaultModel, ModelFile bigModel) {
+        horizontalBlock(block, state -> state.getValue(MutableAlcoholDrinkBlock.DOUBLE_INGREDIENTS) ? bigModel : defaultModel);
     }
 
     public void mutableAlcoholDrink(Block block, ModelFile model) {

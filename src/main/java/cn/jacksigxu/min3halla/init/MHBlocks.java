@@ -27,7 +27,7 @@ public class MHBlocks {
             () -> new MutableAlcoholDrinkBlock(Block.box(3, 0, 3, 13, 11, 13)));
 
     public static final RegistryObject<Block> SEPTWOLVES_BLOCK = BLOCKS.register("septwolves",
-            () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11)));
+            () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
     public static final RegistryObject<Block> SUPERB_BASKETBALL_BLOCK = BLOCKS.register("superb_basketball",
             () -> new BasicDrinkBlock(Block.box(3, 0, 3, 13, 11, 13)));
 }

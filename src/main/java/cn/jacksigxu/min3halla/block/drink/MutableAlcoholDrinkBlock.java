@@ -18,7 +18,11 @@ public class MutableAlcoholDrinkBlock extends SizedDrinkBlock {
     public static final IntegerProperty ALCOHOL = MHBlockStateProperties.ALCOHOL;
 
     public MutableAlcoholDrinkBlock(VoxelShape shape) {
-        super(shape);
+        this(shape, shape);
+    }
+
+    public MutableAlcoholDrinkBlock(VoxelShape shape, VoxelShape bigShape) {
+        super(shape, bigShape);
         this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false)
                 .setValue(ALCOHOL, 0);
     }

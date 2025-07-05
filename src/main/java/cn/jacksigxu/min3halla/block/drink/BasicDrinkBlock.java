@@ -18,7 +18,7 @@ public class BasicDrinkBlock extends Block {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    private final VoxelShape shape;
+    protected final VoxelShape shape;
 
     public BasicDrinkBlock(VoxelShape shape) {
         super(Properties.of().strength(0.25f));
