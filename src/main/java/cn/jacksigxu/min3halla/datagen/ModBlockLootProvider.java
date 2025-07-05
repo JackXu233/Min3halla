@@ -21,6 +21,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.BTC_FILLING_MACHINE.get());
 
         this.dropSelf(MHBlocks.FRIED_RICE_BLOCK.get());
+
+        // TODO 根据酒精含量和是否大杯掉落不同的物品
+        this.dropSelf(MHBlocks.SEPTWOLVES_BLOCK.get());
     }
 
     @Override

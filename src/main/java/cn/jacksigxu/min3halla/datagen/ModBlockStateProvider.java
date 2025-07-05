@@ -21,5 +21,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), new ModelFile.UncheckedModelFile(modLoc("block/btc_filling_machine")));
 
         horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/fried_rice")));
+
+        horizontalBlock(MHBlocks.SEPTWOLVES_BLOCK.get(), new ModelFile.UncheckedModelFile(modLoc("block/septwolves")));
     }
 }

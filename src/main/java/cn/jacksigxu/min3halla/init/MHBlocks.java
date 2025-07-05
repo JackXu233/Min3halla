@@ -1,10 +1,7 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.block.BTCFillingMachineBlock;
-import cn.jacksigxu.min3halla.block.DrinkMixerBlock;
-import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
-import cn.jacksigxu.min3halla.block.FriedRiceBlock;
+import cn.jacksigxu.min3halla.block.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -19,4 +16,6 @@ public class MHBlocks {
     public static final RegistryObject<Block> BTC_FILLING_MACHINE = BLOCKS.register("btc_filling_machine", BTCFillingMachineBlock::new);
 
     public static final RegistryObject<Block> FRIED_RICE_BLOCK = BLOCKS.register("fried_rice", FriedRiceBlock::new);
+
+    public static final RegistryObject<Block> SEPTWOLVES_BLOCK = BLOCKS.register("septwolves", () -> new DrinkBlock(Block.box(5, 0, 5, 11, 14, 11)));
 }
