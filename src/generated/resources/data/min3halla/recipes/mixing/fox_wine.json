@@ -5,6 +5,9 @@
   "bex": 4,
   "big": false,
   "blend": false,
+  "dye": {
+    "item": "minecraft:orange_dye"
+  },
   "fla": 0,
   "ice": true,
   "kar": 0,
