@@ -1,0 +1,39 @@
+package cn.jacksigxu.min3halla.block.drink;
+
+import cn.jacksigxu.min3halla.item.BigDrinkItem;
+import cn.jacksigxu.min3halla.item.DrinkItem;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import javax.annotation.Nullable;
+
+public class SizedDrinkBlock extends BasicDrinkBlock {
+
+    public static final BooleanProperty DOUBLE_INGREDIENTS = BooleanProperty.create("double_ingredients");
+
+    public SizedDrinkBlock(VoxelShape shape) {
+        super(shape);
+        this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
+        pBuilder.add(FACING).add(DOUBLE_INGREDIENTS);
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext pContext) {
+        var state = this.defaultBlockState().setValue(FACING, pContext.getHorizontalDirection().getOpposite());
+        var item = pContext.getItemInHand();
+        if (item.getItem() instanceof DrinkItem && !(item.getItem() instanceof BigDrinkItem)) {
+            state = state.setValue(DOUBLE_INGREDIENTS, item.getTag() != null && item.getTag().contains("Big") && item.getTag().getBoolean("Big"));
+        }
+        return state;
+    }
+}

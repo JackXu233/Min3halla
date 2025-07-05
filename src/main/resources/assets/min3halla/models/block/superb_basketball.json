@@ -4,7 +4,7 @@
 	"render_type": "translucent",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "min3halla:block/superb_basketball",
+		"2": "min3halla:block/superb_basketball",
 		"particle": "min3halla:item/superb_basketball"
 	},
 	"elements": [

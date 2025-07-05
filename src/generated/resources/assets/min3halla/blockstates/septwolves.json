@@ -1,17 +1,32 @@
 {
   "variants": {
-    "facing=east": {
+    "double_ingredients=false,facing=east": {
       "model": "min3halla:block/septwolves",
       "y": 90
     },
-    "facing=north": {
+    "double_ingredients=false,facing=north": {
       "model": "min3halla:block/septwolves"
     },
-    "facing=south": {
+    "double_ingredients=false,facing=south": {
       "model": "min3halla:block/septwolves",
       "y": 180
     },
-    "facing=west": {
+    "double_ingredients=false,facing=west": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=true,facing=east": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=true,facing=north": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=true,facing=south": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=true,facing=west": {
       "model": "min3halla:block/septwolves",
       "y": 270
     }

@@ -1,7 +1,12 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.block.*;
+import cn.jacksigxu.min3halla.block.BTCFillingMachineBlock;
+import cn.jacksigxu.min3halla.block.DrinkMixerBlock;
+import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
+import cn.jacksigxu.min3halla.block.FriedRiceBlock;
+import cn.jacksigxu.min3halla.block.drink.BasicDrinkBlock;
+import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -17,6 +22,8 @@ public class MHBlocks {
 
     public static final RegistryObject<Block> FRIED_RICE_BLOCK = BLOCKS.register("fried_rice", FriedRiceBlock::new);
 
-    public static final RegistryObject<Block> SEPTWOLVES_BLOCK = BLOCKS.register("septwolves", () -> new DrinkBlock(Block.box(5, 0, 5, 11, 14, 11)));
-    public static final RegistryObject<Block> SUPERB_BASKETBALL_BLOCK = BLOCKS.register("superb_basketball", () -> new DrinkBlock(Block.box(3, 0, 3, 13, 11, 13)));
+    public static final RegistryObject<Block> SEPTWOLVES_BLOCK = BLOCKS.register("septwolves",
+            () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11)));
+    public static final RegistryObject<Block> SUPERB_BASKETBALL_BLOCK = BLOCKS.register("superb_basketball",
+            () -> new BasicDrinkBlock(Block.box(3, 0, 3, 13, 11, 13)));
 }
