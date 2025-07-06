@@ -38,7 +38,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
         this.dropSelf(MHBlocks.FRIED_RICE_BLOCK.get());
 
-        // TODO 根据酒精含量掉落不同的物品
         this.mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get());
 
         this.sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get());

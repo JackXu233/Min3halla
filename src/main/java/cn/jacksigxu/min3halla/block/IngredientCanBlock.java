@@ -21,10 +21,10 @@ public class IngredientCanBlock extends Block {
     public static final IntegerProperty COUNT = IntegerProperty.create("count", 1, 4);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
-    protected static final VoxelShape ONE_AABB = Block.box(6.0D, 0.0D, 6.0D, 10.0D, 6.0D, 10.0D);
-    protected static final VoxelShape TWO_AABB = Block.box(3.0D, 0.0D, 3.0D, 13.0D, 6.0D, 13.0D);
-    protected static final VoxelShape THREE_AABB = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 6.0D, 14.0D);
-    protected static final VoxelShape FOUR_AABB = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 7.0D, 14.0D);
+    protected static final VoxelShape ONE_AABB = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 14.0D, 11.0D);
+    protected static final VoxelShape TWO_AABB_WE = Block.box(1.0D, 0.0D, 5.0D, 15.0D, 14.0D, 11.0D);
+    protected static final VoxelShape TWO_AABB_NS = Block.box(5.0D, 0.0D, 1.0D, 11.0D, 14.0D, 15.0D);
+    protected static final VoxelShape THREE_FOUR_AABB = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 14.0D, 15.0D);
 
     public IngredientCanBlock() {
         super(Properties.of().strength(0.25f));
@@ -50,9 +50,20 @@ public class IngredientCanBlock extends Block {
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
         return switch (pState.getValue(COUNT)) {
             case 1 -> ONE_AABB;
-            case 2 -> TWO_AABB;
-            case 3 -> THREE_AABB;
-            default -> FOUR_AABB;
+            case 2 -> {
+                Direction direction = pState.getValue(FACING);
+                if (direction.getAxis() == Direction.Axis.X) {
+                    yield TWO_AABB_NS;
+                } else {
+                    yield TWO_AABB_WE;
+                }
+            }
+            default -> THREE_FOUR_AABB;
         };
+    }
+
+    @Override
+    public boolean canBeReplaced(BlockState pState, BlockPlaceContext pUseContext) {
+        return pUseContext.getItemInHand().is(this.asItem()) && pState.getValue(COUNT) < 4;
     }
 }

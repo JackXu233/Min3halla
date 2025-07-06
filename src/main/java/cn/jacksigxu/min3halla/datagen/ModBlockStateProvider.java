@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.datagen;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.block.drink.MutableAlcoholDrinkBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import net.minecraft.data.PackOutput;
@@ -24,6 +25,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
 
+        ingredientCanBlock(
+                MHBlocks.HYPER_ACID_X_BLOCK.get(),
+                file("block/hyper_acid_x_1"),
+                file("block/hyper_acid_x_2"),
+                file("block/hyper_acid_x_3"),
+                file("block/hyper_acid_x_4")
+        );
+
         horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), file("block/fried_rice"));
 
         // TODO 替换成正确的模型
@@ -34,6 +43,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 file("block/septwolves_big")
         );
         horizontalBlock(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), file("block/superb_basketball"));
+    }
+
+    public void ingredientCanBlock(Block block, ModelFile model1, ModelFile model2, ModelFile model3, ModelFile model4) {
+        horizontalBlock(block, state -> switch (state.getValue(IngredientCanBlock.COUNT)) {
+            case 1 -> model1;
+            case 2 -> model2;
+            case 3 -> model3;
+            default -> model4;
+        });
     }
 
     public void sizedDrink(Block block, ModelFile defaultModel, ModelFile bigModel) {
