@@ -5,6 +5,7 @@ import cn.jacksigxu.min3halla.item.BigDrinkItem;
 import cn.jacksigxu.min3halla.item.DrinkItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -16,6 +17,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
 
+@SuppressWarnings("deprecation")
 public class SizedDrinkBlock extends BasicDrinkBlock {
 
     public static final BooleanProperty DOUBLE_INGREDIENTS = MHBlockStateProperties.DOUBLE_INGREDIENTS;
@@ -30,6 +32,15 @@ public class SizedDrinkBlock extends BasicDrinkBlock {
         super(shape);
         this.bigShape = bigShape;
         this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false);
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(BlockGetter pLevel, BlockPos pPos, BlockState pState) {
+        var stack = super.getCloneItemStack(pLevel, pPos, pState);
+        if (pState.getValue(DOUBLE_INGREDIENTS)) {
+            stack.getOrCreateTag().putBoolean("Big", true);
+        }
+        return stack;
     }
 
     @Override

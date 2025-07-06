@@ -2,9 +2,12 @@ package cn.jacksigxu.min3halla.block.drink;
 
 import cn.jacksigxu.min3halla.init.MHBlockStateProperties;
 import cn.jacksigxu.min3halla.item.DrinkItem;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -25,6 +28,16 @@ public class MutableAlcoholDrinkBlock extends SizedDrinkBlock {
         super(shape, bigShape);
         this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false)
                 .setValue(ALCOHOL, 0);
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(BlockGetter pLevel, BlockPos pPos, BlockState pState) {
+        var stack = super.getCloneItemStack(pLevel, pPos, pState);
+        int alcohol = pState.getValue(ALCOHOL);
+        if (alcohol > 0) {
+            stack.getOrCreateTag().putInt("Alcohol", alcohol);
+        }
+        return stack;
     }
 
     @Override
