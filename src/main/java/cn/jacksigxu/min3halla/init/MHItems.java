@@ -30,8 +30,10 @@ public class MHItems {
     public static final RegistryObject<Item> FLANERGIDE = ITEMS.register("flanergide", Flanergide::new);
     public static final RegistryObject<Item> KARMOTRINE = ITEMS.register("karmotrine", Karmotrine::new);
     public static final RegistryObject<Item> BTC_CAN = ITEMS.register("btc_can", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> HYPER_ACID_X = ITEMS.register("hyper_acid_x", () -> new Item(new Item.Properties().food(MHFoodProperties.HYPER_ACID_X)));
-    public static final RegistryObject<Item> GLITCH_LIQUID = ITEMS.register("glitch_liquid", () -> new Item(new Item.Properties().food(MHFoodProperties.GLITCH_LIQUID)));
+    public static final RegistryObject<Item> HYPER_ACID_X = ITEMS.register("hyper_acid_x",
+            () -> new PlaceableIngredientItem(MHBlocks.HYPER_ACID_X_BLOCK.get(), MHFoodProperties.HYPER_ACID_X));
+    public static final RegistryObject<Item> GLITCH_LIQUID = ITEMS.register("glitch_liquid",
+            () -> new PlaceableIngredientItem(MHBlocks.GLITCH_LIQUID_BLOCK.get(), MHFoodProperties.GLITCH_LIQUID));
 
     // Drinks
     public static final RegistryObject<Item> BAD_TOUCH = ITEMS.register("bad_touch", () -> new DrinkItem(MHFoodProperties.BAD_TOUCH, 4));
@@ -55,7 +57,8 @@ public class MHItems {
     public static final RegistryObject<Item> PIANO_WOMAN = ITEMS.register("piano_woman", () -> new BigDrinkItem(MHFoodProperties.PIANO_WOMAN, 3));
     public static final RegistryObject<Item> PILE_DRIVER = ITEMS.register("pile_driver", () -> new DrinkItem(MHFoodProperties.PILE_DRIVER, 4));
     public static final RegistryObject<Item> SPARKLE_STAR = ITEMS.register("sparkle_star", () -> new DrinkItem(MHFoodProperties.SPARKLE_STAR, -1));
-    public static final RegistryObject<Item> SUGAR_RUSH = ITEMS.register("sugar_rush", () -> new DrinkItem(MHBlocks.SUGAR_RUSH_BLOCK.get(), MHFoodProperties.SUGAR_RUSH, -1));
+    public static final RegistryObject<Item> SUGAR_RUSH = ITEMS.register("sugar_rush",
+            () -> new DrinkItem(MHBlocks.SUGAR_RUSH_BLOCK.get(), MHFoodProperties.SUGAR_RUSH, -1));
     public static final RegistryObject<Item> SUNSHINE_CLOUD = ITEMS.register("sunshine_cloud", () -> new DrinkItem(MHFoodProperties.SUNSHINE_CLOUD, -1));
     public static final RegistryObject<Item> SUPLEX = ITEMS.register("suplex", () -> new DrinkItem(MHFoodProperties.SUPLEX, 3));
     public static final RegistryObject<Item> ZEN_STAR = ITEMS.register("zen_star", () -> new BigDrinkItem(MHFoodProperties.ZEN_STAR, 4));
@@ -67,9 +70,11 @@ public class MHItems {
     public static final RegistryObject<Item> ERROR_DRINK = ITEMS.register("error_drink", ErrorDrink::new);
 
     // Original Drinks
-    public static final RegistryObject<Item> SUPERB_BASKETBALL = ITEMS.register("superb_basketball", () -> new BigDrinkItem(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), MHFoodProperties.SUPERB_BASKETBALL, 0));
+    public static final RegistryObject<Item> SUPERB_BASKETBALL = ITEMS.register("superb_basketball",
+            () -> new BigDrinkItem(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), MHFoodProperties.SUPERB_BASKETBALL, 0));
     public static final RegistryObject<Item> ICED_TEA = ITEMS.register("iced_tea", () -> new BigDrinkItem(MHFoodProperties.ICED_TEA, 10));
-    public static final RegistryObject<Item> SEPTWOLVES = ITEMS.register("septwolves", () -> new DrinkItem(MHBlocks.SEPTWOLVES_BLOCK.get(), MHFoodProperties.SEPTWOLVES, 3));
+    public static final RegistryObject<Item> SEPTWOLVES = ITEMS.register("septwolves",
+            () -> new DrinkItem(MHBlocks.SEPTWOLVES_BLOCK.get(), MHFoodProperties.SEPTWOLVES, 3));
     public static final RegistryObject<Item> ALARM_LAMP = ITEMS.register("alarm_lamp", () -> new BigDrinkItem(MHFoodProperties.ALARM_LAMP, 6));
     public static final RegistryObject<Item> AFTERGLOW = ITEMS.register("afterglow", () -> new BigDrinkItem(MHFoodProperties.AFTERGLOW, 4));
     public static final RegistryObject<Item> FOX_WINE = ITEMS.register("fox_wine", () -> new BigDrinkItem(MHFoodProperties.FOX_WINE, 0));

@@ -9,14 +9,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DrinkItem extends ItemNameBlockItem {
+public class DrinkItem extends PlaceableFoodItem {
 
     // 默认为0，设置为-1表示这是任意酒精度的饮品
     protected int alcohol;
@@ -41,15 +41,6 @@ public class DrinkItem extends ItemNameBlockItem {
     public DrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
         super(block, new Properties().food(foodProperties).stacksTo(16));
         this.alcohol = alcohol;
-    }
-
-    @Override
-    public InteractionResult place(BlockPlaceContext pContext) {
-        var player = pContext.getPlayer();
-        if (player != null && player.isShiftKeyDown()) {
-            return super.place(pContext);
-        }
-        return InteractionResult.FAIL;
     }
 
     @Override

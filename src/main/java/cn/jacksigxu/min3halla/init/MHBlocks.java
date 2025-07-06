@@ -1,10 +1,7 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.block.BTCFillingMachineBlock;
-import cn.jacksigxu.min3halla.block.DrinkMixerBlock;
-import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
-import cn.jacksigxu.min3halla.block.FriedRiceBlock;
+import cn.jacksigxu.min3halla.block.*;
 import cn.jacksigxu.min3halla.block.drink.BasicDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.MutableAlcoholDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
@@ -20,6 +17,9 @@ public class MHBlocks {
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);
     public static final RegistryObject<Block> FERMENT_BARREL = BLOCKS.register("ferment_barrel", FermentBarrelBlock::new);
     public static final RegistryObject<Block> BTC_FILLING_MACHINE = BLOCKS.register("btc_filling_machine", BTCFillingMachineBlock::new);
+
+    public static final RegistryObject<Block> HYPER_ACID_X_BLOCK = BLOCKS.register("hyper_acid_x", IngredientCanBlock::new);
+    public static final RegistryObject<Block> GLITCH_LIQUID_BLOCK = BLOCKS.register("glitch_liquid", IngredientCanBlock::new);
 
     public static final RegistryObject<Block> FRIED_RICE_BLOCK = BLOCKS.register("fried_rice", FriedRiceBlock::new);
 

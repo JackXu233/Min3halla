@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.datagen;
 
+import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.loot.SetAlcoholNbtFunction;
@@ -11,10 +12,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.List;
 import java.util.Set;
 
 public class ModBlockLootProvider extends BlockLootSubProvider {
@@ -29,6 +33,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.FERMENT_BARREL.get());
         this.dropSelf(MHBlocks.BTC_FILLING_MACHINE.get());
 
+        this.ingredientBlock(MHBlocks.HYPER_ACID_X_BLOCK.get());
+        this.ingredientBlock(MHBlocks.GLITCH_LIQUID_BLOCK.get());
+
         this.dropSelf(MHBlocks.FRIED_RICE_BLOCK.get());
 
         // TODO 根据酒精含量掉落不同的物品
@@ -36,6 +43,15 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
         this.sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get());
         this.dropSelf(MHBlocks.SUPERB_BASKETBALL_BLOCK.get());
+    }
+
+    public void ingredientBlock(Block block) {
+        this.add(block, b -> LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                        .add(this.applyExplosionDecay(block, LootItem.lootTableItem(b).apply(List.of(2, 3, 4),
+                                count -> SetItemCountFunction.setCount(ConstantValue.exactly((float) count))
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(IngredientCanBlock.COUNT, count))))))
+                )
+        );
     }
 
     public void sizedDrink(Block block) {
