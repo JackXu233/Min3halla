@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.block.drink;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -27,11 +28,19 @@ public class BasicDrinkBlock extends Block {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    protected final VoxelShape shape;
+    protected final VoxelShape shapeNS;
+    protected final VoxelShape shapeEW;
 
     public BasicDrinkBlock(VoxelShape shape) {
         super(Properties.of().strength(0.25f));
-        this.shape = shape;
+        this.shapeNS = shape;
+        this.shapeEW = shape;
+    }
+
+    public BasicDrinkBlock(VoxelShape shapeNS, VoxelShape shapeEW) {
+        super(Properties.of().strength(0.25f));
+        this.shapeNS = shapeNS;
+        this.shapeEW = shapeEW;
     }
 
     @Override
@@ -68,6 +77,10 @@ public class BasicDrinkBlock extends Block {
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        return this.shape;
+        var direction = pState.getValue(FACING);
+        if (direction.getAxis() == Direction.Axis.X) {
+            return this.shapeNS;
+        }
+        return this.shapeEW;
     }
 }

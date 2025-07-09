@@ -43,6 +43,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 file("block/septwolves_big")
         );
         horizontalBlock(MHBlocks.SUPERB_BASKETBALL_BLOCK.get(), file("block/superb_basketball"));
+        horizontalBlock(MHBlocks.FOX_WINE_BLOCK.get(), file("block/fox_wine"));
     }
 
     public void ingredientCanBlock(Block block, ModelFile model1, ModelFile model2, ModelFile model3, ModelFile model4) {

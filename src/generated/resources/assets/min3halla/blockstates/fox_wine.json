@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "min3halla:block/fox_wine",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "min3halla:block/fox_wine"
+    },
+    "facing=south": {
+      "model": "min3halla:block/fox_wine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "min3halla:block/fox_wine",
+      "y": 270
+    }
+  }
+}

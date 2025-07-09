@@ -25,7 +25,11 @@ public class MutableAlcoholDrinkBlock extends SizedDrinkBlock {
     }
 
     public MutableAlcoholDrinkBlock(VoxelShape shape, VoxelShape bigShape) {
-        super(shape, bigShape);
+        this(shape, shape, bigShape, bigShape);
+    }
+
+    public MutableAlcoholDrinkBlock(VoxelShape shapeNS, VoxelShape shapeEW, VoxelShape bigShapeNS, VoxelShape bigShapeEW) {
+        super(shapeNS, shapeEW, bigShapeNS, bigShapeEW);
         this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(DOUBLE_INGREDIENTS, false)
                 .setValue(ALCOHOL, 0);
     }

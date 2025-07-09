@@ -77,7 +77,8 @@ public class MHItems {
             () -> new DrinkItem(MHBlocks.SEPTWOLVES_BLOCK.get(), MHFoodProperties.SEPTWOLVES, 3));
     public static final RegistryObject<Item> ALARM_LAMP = ITEMS.register("alarm_lamp", () -> new BigDrinkItem(MHFoodProperties.ALARM_LAMP, 6));
     public static final RegistryObject<Item> AFTERGLOW = ITEMS.register("afterglow", () -> new BigDrinkItem(MHFoodProperties.AFTERGLOW, 4));
-    public static final RegistryObject<Item> FOX_WINE = ITEMS.register("fox_wine", () -> new BigDrinkItem(MHFoodProperties.FOX_WINE, 0));
+    public static final RegistryObject<Item> FOX_WINE = ITEMS.register("fox_wine",
+            () -> new BigDrinkItem(MHBlocks.FOX_WINE_BLOCK.get(), MHFoodProperties.FOX_WINE, 0));
 
     public static final RegistryObject<Item> FRIED_RICE = ITEMS.register("fried_rice", FriedRice::new);
 

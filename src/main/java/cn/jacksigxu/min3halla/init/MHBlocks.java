@@ -30,4 +30,6 @@ public class MHBlocks {
             () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
     public static final RegistryObject<Block> SUPERB_BASKETBALL_BLOCK = BLOCKS.register("superb_basketball",
             () -> new BasicDrinkBlock(Block.box(3, 0, 3, 13, 11, 13)));
+    public static final RegistryObject<Block> FOX_WINE_BLOCK = BLOCKS.register("fox_wine",
+            () -> new BasicDrinkBlock(Block.box(3.5, 0, 3, 12.5, 11, 13), Block.box(3, 0, 3.5, 13, 11, 12.5)));
 }
