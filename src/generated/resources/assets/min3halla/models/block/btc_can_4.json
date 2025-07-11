@@ -1,0 +1,7 @@
+{
+  "parent": "min3halla:block/base/small_ingredient_block_4",
+  "textures": {
+    "0": "min3halla:block/btc_can",
+    "particle": "min3halla:item/btc_can"
+  }
+}

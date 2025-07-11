@@ -26,6 +26,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
 
+        smallIngredientCanBlock(MHBlocks.BTC_CAN_BLOCK.get(), "btc_can");
+
         ingredientCanBlock(MHBlocks.HYPER_ACID_X_BLOCK.get(), "hyper_acid_x");
         ingredientCanBlock(MHBlocks.GLITCH_LIQUID_BLOCK.get(), "glitch_liquid");
 
