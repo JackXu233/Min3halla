@@ -33,6 +33,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.FERMENT_BARREL.get());
         this.dropSelf(MHBlocks.BTC_FILLING_MACHINE.get());
 
+        this.ingredientBlock(MHBlocks.BTC_CAN_BLOCK.get());
+
         this.ingredientBlock(MHBlocks.HYPER_ACID_X_BLOCK.get());
         this.ingredientBlock(MHBlocks.GLITCH_LIQUID_BLOCK.get());
 

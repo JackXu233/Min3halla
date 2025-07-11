@@ -1,7 +1,7 @@
 {
   "parent": "min3halla:block/base/ingredient_block_3",
   "textures": {
-    "1": "min3halla:block/glitch_liquid",
+    "0": "min3halla:block/glitch_liquid",
     "particle": "min3halla:item/glitch_liquid"
   }
 }

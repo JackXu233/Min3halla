@@ -60,9 +60,24 @@ public class ModBlockStateProvider extends BlockStateProvider {
         });
     }
 
+    public void smallIngredientCanBlock(Block block, String path) {
+        horizontalBlock(block, state -> switch (state.getValue(IngredientCanBlock.COUNT)) {
+            case 1 -> smallIngredientBuilder(path, 1);
+            case 2 -> smallIngredientBuilder(path, 2);
+            case 3 -> smallIngredientBuilder(path, 3);
+            default -> smallIngredientBuilder(path, 4);
+        });
+    }
+
     private BlockModelBuilder ingredientBuilder(String name, int count) {
         return models().withExistingParent("block/" + name + "_" + count, MHMod.loc("block/base/ingredient_block_" + count))
-                .texture("1", MHMod.loc("block/" + name))
+                .texture("0", MHMod.loc("block/" + name))
+                .texture("particle", MHMod.loc("item/" + name));
+    }
+
+    private BlockModelBuilder smallIngredientBuilder(String name, int count) {
+        return models().withExistingParent("block/" + name + "_" + count, MHMod.loc("block/base/small_ingredient_block_" + count))
+                .texture("0", MHMod.loc("block/" + name))
                 .texture("particle", MHMod.loc("item/" + name));
     }
 

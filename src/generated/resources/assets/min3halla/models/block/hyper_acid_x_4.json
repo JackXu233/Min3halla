@@ -1,7 +1,7 @@
 {
   "parent": "min3halla:block/base/ingredient_block_4",
   "textures": {
-    "1": "min3halla:block/hyper_acid_x",
+    "0": "min3halla:block/hyper_acid_x",
     "particle": "min3halla:item/hyper_acid_x"
   }
 }
