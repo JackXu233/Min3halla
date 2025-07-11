@@ -7,6 +7,7 @@ import cn.jacksigxu.min3halla.init.MHBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
@@ -25,20 +26,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
 
-        ingredientCanBlock(
-                MHBlocks.HYPER_ACID_X_BLOCK.get(),
-                file("block/hyper_acid_x_1"),
-                file("block/hyper_acid_x_2"),
-                file("block/hyper_acid_x_3"),
-                file("block/hyper_acid_x_4")
-        );
-        ingredientCanBlock(
-                MHBlocks.GLITCH_LIQUID_BLOCK.get(),
-                file("block/glitch_liquid_1"),
-                file("block/glitch_liquid_2"),
-                file("block/glitch_liquid_3"),
-                file("block/glitch_liquid_4")
-        );
+        ingredientCanBlock(MHBlocks.HYPER_ACID_X_BLOCK.get(), "hyper_acid_x");
+        ingredientCanBlock(MHBlocks.GLITCH_LIQUID_BLOCK.get(), "glitch_liquid");
 
         horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), file("block/fried_rice"));
 
@@ -60,6 +49,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
             case 3 -> model3;
             default -> model4;
         });
+    }
+
+    public void ingredientCanBlock(Block block, String path) {
+        horizontalBlock(block, state -> switch (state.getValue(IngredientCanBlock.COUNT)) {
+            case 1 -> ingredientBuilder(path, 1);
+            case 2 -> ingredientBuilder(path, 2);
+            case 3 -> ingredientBuilder(path, 3);
+            default -> ingredientBuilder(path, 4);
+        });
+    }
+
+    private BlockModelBuilder ingredientBuilder(String name, int count) {
+        return models().withExistingParent("block/" + name + "_" + count, MHMod.loc("block/base/ingredient_block_" + count))
+                .texture("1", MHMod.loc("block/" + name))
+                .texture("particle", MHMod.loc("item/" + name));
     }
 
     public void sizedDrink(Block block, ModelFile defaultModel, ModelFile bigModel) {
