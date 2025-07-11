@@ -32,6 +32,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 file("block/hyper_acid_x_3"),
                 file("block/hyper_acid_x_4")
         );
+        ingredientCanBlock(
+                MHBlocks.GLITCH_LIQUID_BLOCK.get(),
+                file("block/glitch_liquid_1"),
+                file("block/glitch_liquid_2"),
+                file("block/glitch_liquid_3"),
+                file("block/glitch_liquid_4")
+        );
 
         horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), file("block/fried_rice"));
 
