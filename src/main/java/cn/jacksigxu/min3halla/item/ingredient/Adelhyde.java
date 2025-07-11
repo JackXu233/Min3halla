@@ -1,8 +1,9 @@
 package cn.jacksigxu.min3halla.item.ingredient;
 
+import cn.jacksigxu.min3halla.init.MHBlocks;
+import cn.jacksigxu.min3halla.item.PlaceableCanItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -10,10 +11,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class Adelhyde extends Item {
+public class Adelhyde extends PlaceableCanItem {
 
     public Adelhyde() {
-        super(new Properties());
+        super(MHBlocks.ADELHYDE_BLOCK.get());
     }
 
     @Override

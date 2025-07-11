@@ -1,0 +1,7 @@
+{
+  "parent": "min3halla:block/base/small_ingredient_block_4",
+  "textures": {
+    "0": "min3halla:block/karmotrine",
+    "particle": "min3halla:item/karmotrine"
+  }
+}

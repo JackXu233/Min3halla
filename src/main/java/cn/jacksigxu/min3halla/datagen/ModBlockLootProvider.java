@@ -34,7 +34,11 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.BTC_FILLING_MACHINE.get());
 
         this.ingredientBlock(MHBlocks.BTC_CAN_BLOCK.get());
-
+        this.ingredientBlock(MHBlocks.ADELHYDE_BLOCK.get());
+        this.ingredientBlock(MHBlocks.BRONSON_EXTRACT_BLOCK.get());
+        this.ingredientBlock(MHBlocks.FLANERGIDE_BLOCK.get());
+        this.ingredientBlock(MHBlocks.KARMOTRINE_BLOCK.get());
+        this.ingredientBlock(MHBlocks.POWDERED_DELTA_BLOCK.get());
         this.ingredientBlock(MHBlocks.HYPER_ACID_X_BLOCK.get());
         this.ingredientBlock(MHBlocks.GLITCH_LIQUID_BLOCK.get());
 

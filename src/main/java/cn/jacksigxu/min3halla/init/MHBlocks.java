@@ -19,6 +19,11 @@ public class MHBlocks {
     public static final RegistryObject<Block> BTC_FILLING_MACHINE = BLOCKS.register("btc_filling_machine", BTCFillingMachineBlock::new);
 
     public static final RegistryObject<Block> BTC_CAN_BLOCK = BLOCKS.register("btc_can", SmallIngredientCanBlock::new);
+    public static final RegistryObject<Block> ADELHYDE_BLOCK = BLOCKS.register("adelhyde", SmallIngredientCanBlock::new);
+    public static final RegistryObject<Block> BRONSON_EXTRACT_BLOCK = BLOCKS.register("bronson_extract", SmallIngredientCanBlock::new);
+    public static final RegistryObject<Block> POWDERED_DELTA_BLOCK = BLOCKS.register("powdered_delta", SmallIngredientCanBlock::new);
+    public static final RegistryObject<Block> FLANERGIDE_BLOCK = BLOCKS.register("flanergide", SmallIngredientCanBlock::new);
+    public static final RegistryObject<Block> KARMOTRINE_BLOCK = BLOCKS.register("karmotrine", SmallIngredientCanBlock::new);
 
     public static final RegistryObject<Block> HYPER_ACID_X_BLOCK = BLOCKS.register("hyper_acid_x", IngredientCanBlock::new);
     public static final RegistryObject<Block> GLITCH_LIQUID_BLOCK = BLOCKS.register("glitch_liquid", IngredientCanBlock::new);

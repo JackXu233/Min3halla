@@ -1,0 +1,7 @@
+{
+  "parent": "min3halla:block/base/small_ingredient_block_2",
+  "textures": {
+    "0": "min3halla:block/powdered_delta",
+    "particle": "min3halla:item/powdered_delta"
+  }
+}

@@ -27,6 +27,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
 
         smallIngredientCanBlock(MHBlocks.BTC_CAN_BLOCK.get(), "btc_can");
+        smallIngredientCanBlock(MHBlocks.ADELHYDE_BLOCK.get(), "adelhyde");
+        smallIngredientCanBlock(MHBlocks.BRONSON_EXTRACT_BLOCK.get(), "bronson_extract");
+        smallIngredientCanBlock(MHBlocks.POWDERED_DELTA_BLOCK.get(), "powdered_delta");
+        smallIngredientCanBlock(MHBlocks.FLANERGIDE_BLOCK.get(), "flanergide");
+        smallIngredientCanBlock(MHBlocks.KARMOTRINE_BLOCK.get(), "karmotrine");
 
         ingredientCanBlock(MHBlocks.HYPER_ACID_X_BLOCK.get(), "hyper_acid_x");
         ingredientCanBlock(MHBlocks.GLITCH_LIQUID_BLOCK.get(), "glitch_liquid");

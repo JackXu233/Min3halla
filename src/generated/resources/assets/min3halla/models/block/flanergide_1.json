@@ -1,0 +1,7 @@
+{
+  "parent": "min3halla:block/base/small_ingredient_block_1",
+  "textures": {
+    "0": "min3halla:block/flanergide",
+    "particle": "min3halla:item/flanergide"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "min3halla:block/base/small_ingredient_block_3",
+  "textures": {
+    "0": "min3halla:block/adelhyde",
+    "particle": "min3halla:item/adelhyde"
+  }
+}
