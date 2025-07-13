@@ -38,8 +38,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         horizontalBlock(MHBlocks.FRIED_RICE_BLOCK.get(), file("block/fried_rice"));
 
-        // TODO 替换成正确的模型
-        mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), file("block/septwolves"));
+        mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), file("block/sugar_rush"), file("block/sugar_rush_big"));
 
         sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get(),
                 file("block/septwolves"),
@@ -98,6 +97,24 @@ public class ModBlockStateProvider extends BlockStateProvider {
                                 .modelFile(model)
                                 .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
                                 .build(),
+                        MutableAlcoholDrinkBlock.ALCOHOL);
+    }
+
+    public void mutableAlcoholDrink(Block block, ModelFile defaultModel, ModelFile bigModel) {
+        getVariantBuilder(block)
+                .forAllStatesExcept(state -> {
+                            if (state.getValue(MutableAlcoholDrinkBlock.DOUBLE_INGREDIENTS)) {
+                                return ConfiguredModel.builder()
+                                        .modelFile(bigModel)
+                                        .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                                        .build();
+                            } else {
+                                return ConfiguredModel.builder()
+                                        .modelFile(defaultModel)
+                                        .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                                        .build();
+                            }
+                        },
                         MutableAlcoholDrinkBlock.ALCOHOL);
     }
 
