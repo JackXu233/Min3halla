@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.item;
 
+import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHFoodProperties;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -13,7 +14,7 @@ import java.util.List;
 public class ErrorDrink extends DrinkItem {
 
     public ErrorDrink() {
-        super(MHFoodProperties.ERROR_DRINK);
+        super(MHBlocks.ERROR_DRINK_BLOCK.get(), MHFoodProperties.ERROR_DRINK, 0);
     }
 
     @Override

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "min3halla:error_drink"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "min3halla:blocks/error_drink"
+}
