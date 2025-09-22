@@ -29,11 +29,11 @@
                   "tag": "{Big:1b}"
                 }
               ],
-              "name": "minecraft:air"
+              "name": "min3halla:bad_touch"
             },
             {
               "type": "minecraft:item",
-              "name": "minecraft:air"
+              "name": "min3halla:bad_touch"
             }
           ]
         }
