@@ -37,7 +37,8 @@ public class MHItems {
             () -> new PlaceableIngredientItem(MHBlocks.GLITCH_LIQUID_BLOCK.get(), MHFoodProperties.GLITCH_LIQUID));
 
     // Drinks
-    public static final RegistryObject<Item> BAD_TOUCH = ITEMS.register("bad_touch", () -> new DrinkItem(MHFoodProperties.BAD_TOUCH, 4));
+    public static final RegistryObject<Item> BAD_TOUCH = ITEMS.register("bad_touch",
+            () -> new DrinkItem(MHBlocks.BAD_TOUCH_BLOCK.get(), MHFoodProperties.BAD_TOUCH, 4));
     public static final RegistryObject<Item> BEER = ITEMS.register("beer", () -> new DrinkItem(MHFoodProperties.BEER, 4));
     public static final RegistryObject<Item> BLEEDING_JANE = ITEMS.register("bleeding_jane", () -> new DrinkItem(MHFoodProperties.BLEEDING_JANE));
     public static final RegistryObject<Item> BLOOM_LIGHT = ITEMS.register("bloom_light", () -> new DrinkItem(MHFoodProperties.BLOOM_LIGHT, 3));
