@@ -7,19 +7,19 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class BottleDrinkItem extends DrinkItem {
 
-    public BottleDrinkItem(FoodProperties foodProperties) {
-        super(foodProperties);
+    public BottleDrinkItem(FoodProperties foodProperties, int alcohol) {
+        super(foodProperties, alcohol);
     }
 
-    public BottleDrinkItem(FoodProperties foodProperties, int alcohol) {
-        super(foodProperties);
-        this.alcohol = alcohol;
+    public BottleDrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
+        super(block, foodProperties, alcohol);
     }
 
     @Override

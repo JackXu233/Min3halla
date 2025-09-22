@@ -1,0 +1,65 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"texture_size": [32, 32],
+	"render_type": "cutout",
+	"textures": {
+		"0": "min3halla:block/a_fedora",
+		"particle": "#0"
+	},
+	"elements": [
+		{
+			"from": [4.505, 0.005, 4.505],
+			"to": [11.495, 4.995, 11.495],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 2.5, 8]},
+			"faces": {
+				"north": {"uv": [5, 7, 8.5, 9.5], "texture": "#0"},
+				"east": {"uv": [8.5, 0, 12, 2.5], "texture": "#0"},
+				"south": {"uv": [8.5, 2.5, 12, 5], "texture": "#0"},
+				"west": {"uv": [8.5, 5, 12, 7.5], "texture": "#0"},
+				"up": {"uv": [8.5, 3.5, 5, 0], "texture": "#0"},
+				"down": {"uv": [8.5, 3.5, 5, 7], "texture": "#0"}
+			}
+		},
+		{
+			"from": [3, 5, 3],
+			"to": [13, 5.0005, 13],
+			"rotation": {"angle": 22.5, "axis": "y", "origin": [8, 2.5, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 5, 0], "texture": "#0"},
+				"east": {"uv": [0, 0, 5, 0], "texture": "#0"},
+				"south": {"uv": [0, 0, 5, 0], "texture": "#0"},
+				"west": {"uv": [0, 0, 5, 0], "texture": "#0"},
+				"up": {"uv": [5, 5, 0, 0], "texture": "#0"},
+				"down": {"uv": [5, 5, 0, 10], "texture": "#0"}
+			}
+		},
+		{
+			"from": [6.80469, 5, 7],
+			"to": [9.30469, 7, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.05469, 6.84766, 8.25013]},
+			"faces": {
+				"north": {"uv": [3, 10, 4.5, 11], "texture": "#0"},
+				"east": {"uv": [8.5, 10, 10, 11], "texture": "#0"},
+				"south": {"uv": [10, 10, 11.5, 11], "texture": "#0"},
+				"west": {"uv": [3, 11, 4.5, 12], "texture": "#0"},
+				"up": {"uv": [1.5, 11.5, 0, 10], "texture": "#0"},
+				"down": {"uv": [3, 10, 1.5, 11.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [4.80469, 5, 8.25],
+			"to": [11.30469, 10, 8.2505],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.05469, 6.84766, 8.25013]},
+			"faces": {
+				"north": {"uv": [8.5, 7.5, 12, 10], "texture": "#0"},
+				"east": {"uv": [0, 0, 0, 2.5], "texture": "#0"},
+				"south": {"uv": [5, 9.5, 8.5, 12], "texture": "#0"},
+				"west": {"uv": [0, 0, 0, 2.5], "texture": "#0"},
+				"up": {"uv": [3.5, 0, 0, 0], "texture": "#0"},
+				"down": {"uv": [3.5, 0, 0, 0], "texture": "#0"}
+			}
+		}
+	]
+}
