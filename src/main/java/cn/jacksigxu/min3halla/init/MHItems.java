@@ -54,7 +54,8 @@ public class MHItems {
             () -> new DrinkItem(MHBlocks.CREVICE_SPIKE_BLOCK.get(), MHFoodProperties.CREVICE_SPIKE, -1));
     public static final RegistryObject<Item> FLAMING_MOAI = ITEMS.register("flaming_moai",
             () -> new BigDrinkItem(MHBlocks.FLAMING_MOAI_BLOCK.get(), MHFoodProperties.FLAMING_MOAI, 5));
-    public static final RegistryObject<Item> FLUFFY_DREAM = ITEMS.register("fluffy_dream", () -> new DrinkItem(MHFoodProperties.FLUFFY_DREAM, -1));
+    public static final RegistryObject<Item> FLUFFY_DREAM = ITEMS.register("fluffy_dream",
+            () -> new DrinkItem(MHBlocks.FLUFFY_DREAM_BLOCK.get(), MHFoodProperties.FLUFFY_DREAM, -1));
     public static final RegistryObject<Item> FRINGE_WEAVER = ITEMS.register("fringe_weaver", () -> new DrinkItem(MHFoodProperties.FRINGE_WEAVER, 9));
     public static final RegistryObject<Item> FROTHY_WATER = ITEMS.register("frothy_water", () -> new DrinkItem(MHFoodProperties.FROTHY_WATER));
     public static final RegistryObject<Item> GRIZZLY_TEMPLE = ITEMS.register("grizzly_temple", () -> new DrinkItem(MHFoodProperties.GRIZZLY_TEMPLE, 1));
