@@ -62,6 +62,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.sizedDrink(MHBlocks.MERCURYBLAST_BLOCK.get());
         this.sizedDrink(MHBlocks.MOONBLAST_BLOCK.get());
 
+        this.sizedDrink(MHBlocks.PILE_DRIVER_BLOCK.get());
+
         this.mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get());
 
         this.dropSelf(MHBlocks.MULAN_TEA_BLOCK.get());

@@ -56,6 +56,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         sizedDrink(MHBlocks.MERCURYBLAST_BLOCK.get(), file("block/mercury_blast"), file("block/mercury_blast_big"));
         sizedDrink(MHBlocks.MOONBLAST_BLOCK.get(), file("block/moonblast"), file("block/moonblast_big"));
 
+        sizedDrink(MHBlocks.PILE_DRIVER_BLOCK.get(), file("block/pile_driver"), file("block/pile_driver_big"));
+
         mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), file("block/sugar_rush"), file("block/sugar_rush_big"));
 
         horizontalBlock(MHBlocks.MULAN_TEA_BLOCK.get(), file("block/mulan_tea"));

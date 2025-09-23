@@ -45,9 +45,9 @@ public class MHBlocks {
     public static final RegistryObject<Block> BRANDTINI_BLOCK = BLOCKS.register("brandtini",
             () -> new SizedDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(2, 0, 2, 14, 24, 14)));
     public static final RegistryObject<Block> COBALT_VELVET_BLOCK = BLOCKS.register("cobalt_velvet",
-            () -> new SizedDrinkBlock(Block.box(3, 0, 3, 13, 9.5, 13), Block.box(0.5, 0, 0.5, 15.5, 13.5, 15.5)));
+            () -> new SizedDrinkBlock(Block.box(3, 0, 3, 13, 9.5, 13), MHBlockShapes.CREVICE_SPIKE_BIG));
     public static final RegistryObject<Block> CREVICE_SPIKE_BLOCK = BLOCKS.register("crevice_spike",
-            () -> new MutableAlcoholDrinkBlock(Block.box(2, 0, 2, 14, 13, 14), Block.box(0, 0, 0, 16, 19, 16)));
+            () -> new MutableAlcoholDrinkBlock(MHBlockShapes.CREVICE_SPIKE, Block.box(0, 0, 0, 16, 19, 16)));
     public static final RegistryObject<Block> FLAMING_MOAI_BLOCK = BLOCKS.register("flaming_moai",
             () -> new BasicDrinkBlock(Block.box(4, 0, 4, 10, 16, 10)));
     public static final RegistryObject<Block> FLUFFY_DREAM_BLOCK = BLOCKS.register("fluffy_dream",
@@ -66,6 +66,9 @@ public class MHBlocks {
             () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
     public static final RegistryObject<Block> MOONBLAST_BLOCK = BLOCKS.register("moonblast",
             () -> new SizedDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
+
+    public static final RegistryObject<Block> PILE_DRIVER_BLOCK = BLOCKS.register("pile_driver",
+            () -> new SizedDrinkBlock(MHBlockShapes.CREVICE_SPIKE, Block.box(0, 0, 0, 16, 19, 16)));
 
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
             () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));

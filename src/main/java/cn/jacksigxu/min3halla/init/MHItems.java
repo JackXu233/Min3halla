@@ -73,7 +73,8 @@ public class MHItems {
             () -> new DrinkItem(MHBlocks.MOONBLAST_BLOCK.get(), MHFoodProperties.MOONBLAST, 2));
     public static final RegistryObject<Item> PIANO_MAN = ITEMS.register("piano_man", () -> new BigDrinkItem(MHFoodProperties.PIANO_MAN, 3));
     public static final RegistryObject<Item> PIANO_WOMAN = ITEMS.register("piano_woman", () -> new BigDrinkItem(MHFoodProperties.PIANO_WOMAN, 3));
-    public static final RegistryObject<Item> PILE_DRIVER = ITEMS.register("pile_driver", () -> new DrinkItem(MHFoodProperties.PILE_DRIVER, 4));
+    public static final RegistryObject<Item> PILE_DRIVER = ITEMS.register("pile_driver",
+            () -> new DrinkItem(MHBlocks.PILE_DRIVER_BLOCK.get(), MHFoodProperties.PILE_DRIVER, 4));
     public static final RegistryObject<Item> SPARKLE_STAR = ITEMS.register("sparkle_star", () -> new DrinkItem(MHFoodProperties.SPARKLE_STAR, -1));
     public static final RegistryObject<Item> SUGAR_RUSH = ITEMS.register("sugar_rush",
             () -> new DrinkItem(MHBlocks.SUGAR_RUSH_BLOCK.get(), MHFoodProperties.SUGAR_RUSH, -1));
