@@ -12,8 +12,6 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class MHBlocks {
 
-    // TODO 有问题的方块: Bleeding Jane, Alarm Lamp, Fluffy Dream(瓶口)
-
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MHMod.MOD_ID);
 
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);

@@ -3,7 +3,7 @@
 	"credit": "Made with Blockbench",
 	"ambientocclusion": false,
 	"texture_size": [64, 64],
-	"render_type": "translucent",
+	"render_type": "cutout",
 	"textures": {
 		"2": "min3halla:block/fluffy_dream",
 		"particle": "min3halla:item/fluffy_dream"
