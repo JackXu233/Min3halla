@@ -45,9 +45,11 @@ public class MHItems {
             () -> new DrinkItem(MHBlocks.BLEEDING_JANE_BLOCK.get(), MHFoodProperties.BLEEDING_JANE));
     public static final RegistryObject<Item> BLOOM_LIGHT = ITEMS.register("bloom_light",
             () -> new DrinkItem(MHBlocks.BLOOM_LIGHT_BLOCK.get(), MHFoodProperties.BLOOM_LIGHT, 3));
-    public static final RegistryObject<Item> BLUE_FAIRY = ITEMS.register("blue_fairy", () -> new DrinkItem(MHFoodProperties.BLUE_FAIRY, -1));
+    public static final RegistryObject<Item> BLUE_FAIRY = ITEMS.register("blue_fairy",
+            () -> new DrinkItem(MHBlocks.BLUE_FAIRY_BLOCK.get(), MHFoodProperties.BLUE_FAIRY, -1));
     public static final RegistryObject<Item> BRANDTINI = ITEMS.register("brandtini", () -> new DrinkItem(MHFoodProperties.BRANDTINI, 1));
-    public static final RegistryObject<Item> COBALT_VELVET = ITEMS.register("cobalt_velvet", () -> new DrinkItem(MHFoodProperties.COBALT_VELVET, 5));
+    public static final RegistryObject<Item> COBALT_VELVET = ITEMS.register("cobalt_velvet",
+            () -> new DrinkItem(MHBlocks.COBALT_VELVET_BLOCK.get(), MHFoodProperties.COBALT_VELVET, 5));
     public static final RegistryObject<Item> CREVICE_SPIKE = ITEMS.register("crevice_spike", () -> new DrinkItem(MHFoodProperties.CREVICE_SPIKE, -1));
     public static final RegistryObject<Item> FLAMING_MOAI = ITEMS.register("flaming_moai", () -> new BigDrinkItem(MHFoodProperties.FLAMING_MOAI, 5));
     public static final RegistryObject<Item> FLUFFY_DREAM = ITEMS.register("fluffy_dream", () -> new DrinkItem(MHFoodProperties.FLUFFY_DREAM, -1));

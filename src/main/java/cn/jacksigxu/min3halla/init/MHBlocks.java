@@ -40,6 +40,11 @@ public class MHBlocks {
             () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 16, 11), Block.box(3.5, 0, 3.5, 12.5, 24, 12.5)));
     public static final RegistryObject<Block> BLOOM_LIGHT_BLOCK = BLOCKS.register("bloom_light",
             () -> new SizedDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(2, 0, 2, 14, 24, 14)));
+    public static final RegistryObject<Block> BLUE_FAIRY_BLOCK = BLOCKS.register("blue_fairy",
+            () -> new MutableAlcoholDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
+
+    public static final RegistryObject<Block> COBALT_VELVET_BLOCK = BLOCKS.register("cobalt_velvet",
+            () -> new SizedDrinkBlock(Block.box(3, 0, 3, 13, 8, 13), Block.box(0.5, 0, 0.5, 15.5, 12, 15.5)));
 
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
             () -> new MutableAlcoholDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
