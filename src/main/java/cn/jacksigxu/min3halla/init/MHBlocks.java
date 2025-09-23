@@ -32,6 +32,8 @@ public class MHBlocks {
 
     public static final RegistryObject<Block> BAD_TOUCH_BLOCK = BLOCKS.register("bad_touch",
             () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
+    public static final RegistryObject<Block> BEER_BLOCK = BLOCKS.register("beer",
+            () -> new SizedDrinkBlock(Block.box(2.5, 0, 2.5, 13.5, 16, 13.5), Block.box(0, 0, 0, 16, 16, 16)));
 
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
             () -> new MutableAlcoholDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
