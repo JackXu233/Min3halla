@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:block",
+  "functions": [
+    {
+      "function": "minecraft:explosion_decay"
+    }
+  ],
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "block": "min3halla:gut_punch",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "double_ingredients": "true"
+                  }
+                }
+              ],
+              "functions": [
+                {
+                  "function": "minecraft:set_nbt",
+                  "tag": "{Big:1b}"
+                },
+                {
+                  "function": "min3halla:set_alcohol_nbt"
+                }
+              ],
+              "name": "min3halla:gut_punch"
+            },
+            {
+              "type": "minecraft:item",
+              "functions": [
+                {
+                  "function": "min3halla:set_alcohol_nbt"
+                }
+              ],
+              "name": "min3halla:gut_punch"
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "min3halla:blocks/gut_punch"
+}

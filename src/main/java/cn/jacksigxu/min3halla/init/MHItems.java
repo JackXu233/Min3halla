@@ -59,8 +59,10 @@ public class MHItems {
     public static final RegistryObject<Item> FRINGE_WEAVER = ITEMS.register("fringe_weaver",
             () -> new DrinkItem(MHBlocks.FRINGE_WEAVER_BLOCK.get(), MHFoodProperties.FRINGE_WEAVER, 9));
     public static final RegistryObject<Item> FROTHY_WATER = ITEMS.register("frothy_water", () -> new DrinkItem(MHFoodProperties.FROTHY_WATER));
-    public static final RegistryObject<Item> GRIZZLY_TEMPLE = ITEMS.register("grizzly_temple", () -> new DrinkItem(MHFoodProperties.GRIZZLY_TEMPLE, 1));
-    public static final RegistryObject<Item> GUT_PUNCH = ITEMS.register("gut_punch", () -> new DrinkItem(MHFoodProperties.GUT_PUNCH, -1));
+    public static final RegistryObject<Item> GRIZZLY_TEMPLE = ITEMS.register("grizzly_temple",
+            () -> new DrinkItem(MHBlocks.GRIZZLY_TEMPLE_BLOCK.get(), MHFoodProperties.GRIZZLY_TEMPLE, 1));
+    public static final RegistryObject<Item> GUT_PUNCH = ITEMS.register("gut_punch",
+            () -> new DrinkItem(MHBlocks.GUT_PUNCH_BLOCK.get(), MHFoodProperties.GUT_PUNCH, -1));
     public static final RegistryObject<Item> MARSBLAST = ITEMS.register("marsblast", () -> new BigDrinkItem(MHFoodProperties.MARSBLAST, 2));
     public static final RegistryObject<Item> MERCURYBLAST = ITEMS.register("mercuryblast", () -> new DrinkItem(MHFoodProperties.MERCURYBLAST, 2));
     public static final RegistryObject<Item> MOONBLAST = ITEMS.register("moonblast", () -> new DrinkItem(MHFoodProperties.MOONBLAST, 2));

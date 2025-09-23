@@ -6,7 +6,7 @@
 	"render_type": "cutout",
 	"textures": {
 		"3": "min3halla:block/bad_touch",
-		"particle": "#3"
+		"particle": "min3halla:item/bad_touch"
 	},
 	"elements": [
 		{

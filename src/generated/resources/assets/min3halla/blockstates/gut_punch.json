@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "double_ingredients=false,facing=east": {
+      "model": "min3halla:block/gut_punch",
+      "y": 90
+    },
+    "double_ingredients=false,facing=north": {
+      "model": "min3halla:block/gut_punch"
+    },
+    "double_ingredients=false,facing=south": {
+      "model": "min3halla:block/gut_punch",
+      "y": 180
+    },
+    "double_ingredients=false,facing=west": {
+      "model": "min3halla:block/gut_punch",
+      "y": 270
+    },
+    "double_ingredients=true,facing=east": {
+      "model": "min3halla:block/gut_punch_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=north": {
+      "model": "min3halla:block/gut_punch_big"
+    },
+    "double_ingredients=true,facing=south": {
+      "model": "min3halla:block/gut_punch_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=west": {
+      "model": "min3halla:block/gut_punch_big",
+      "y": 270
+    }
+  }
+}
