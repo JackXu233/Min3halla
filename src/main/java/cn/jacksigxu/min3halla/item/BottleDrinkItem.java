@@ -18,6 +18,10 @@ public class BottleDrinkItem extends DrinkItem {
         super(foodProperties, alcohol);
     }
 
+    public BottleDrinkItem(Block block, FoodProperties foodProperties) {
+        this(block, foodProperties, 0);
+    }
+
     public BottleDrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
         super(block, foodProperties, alcohol);
     }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "min3halla:block/mulan_tea",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "min3halla:block/mulan_tea"
+    },
+    "facing=south": {
+      "model": "min3halla:block/mulan_tea",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "min3halla:block/mulan_tea",
+      "y": 270
+    }
+  }
+}

@@ -1,11 +1,40 @@
 package cn.jacksigxu.min3halla.init;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.function.Function;
 
 public class MHBlockShapes {
 
     public static final VoxelShape BAD_TOUCH = Block.box(5, 0, 5, 11, 14, 11);
     public static final VoxelShape BAD_TOUCH_BIG = Block.box(3.5, 0, 3.5, 12.5, 21, 12.5);
+
+    public static final VoxelShape ABSINTHE_NORTH = Shapes.or(
+            Block.box(1.5, 0, 1.5, 8.5, 13, 8.5),
+            Block.box(9.5, 0, 9.5, 14.5, 21, 14.5)
+    );
+    public static final VoxelShape ABSINTHE_WEST = Shapes.or(
+            Block.box(1.5, 0, 7.5, 8.5, 13, 14.5),
+            Block.box(9.5, 0, 1.5, 14.5, 21, 6.5)
+    );
+    public static final VoxelShape ABSINTHE_SOUTH = Shapes.or(
+            Block.box(1.5, 0, 1.5, 6.5, 21, 6.5),
+            Block.box(7.5, 0, 7.5, 14.5, 13, 14.5)
+    );
+    public static final VoxelShape ABSINTHE_EAST = Shapes.or(
+            Block.box(1.5, 0, 9.5, 7.5, 21, 14.5),
+            Block.box(7.5, 0, 1.5, 14.5, 13, 6.5)
+    );
+    public static final Function<BlockState, VoxelShape> ABSINTHE_SHAPE =
+            state -> switch (state.getValue(HorizontalDirectionalBlock.FACING)) {
+                default -> ABSINTHE_NORTH;
+                case EAST -> ABSINTHE_EAST;
+                case SOUTH -> ABSINTHE_SOUTH;
+                case WEST -> ABSINTHE_WEST;
+            };
 
 }

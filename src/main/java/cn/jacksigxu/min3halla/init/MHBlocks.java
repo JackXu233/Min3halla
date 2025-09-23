@@ -70,8 +70,13 @@ public class MHBlocks {
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
             () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
 
+    public static final RegistryObject<Block> MULAN_TEA_BLOCK = BLOCKS.register("mulan_tea",
+            () -> new BasicDrinkBlock(Block.box(4.5, 0, 4.5, 11.5, 14, 11.5)));
     public static final RegistryObject<Block> A_FEDORA_BLOCK = BLOCKS.register("a_fedora",
             () -> new BasicDrinkBlock(Block.box(4, 0, 4, 12, 5, 12)));
+
+    public static final RegistryObject<Block> ABSINTHE_BLOCK = BLOCKS.register("absinthe",
+            () -> new BasicDrinkBlock(MHBlockShapes.ABSINTHE_SHAPE));
 
     public static final RegistryObject<Block> SEPTWOLVES_BLOCK = BLOCKS.register("septwolves",
             () -> new SizedDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));

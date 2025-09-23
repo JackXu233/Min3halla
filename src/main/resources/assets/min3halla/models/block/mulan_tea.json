@@ -1,0 +1,39 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"texture_size": [32, 32],
+	"render_type": "cutout",
+	"textures": {
+		"0": "min3halla:block/mulan_tea",
+		"particle": "min3halla:item/mulan_tea"
+	},
+	"elements": [
+		{
+			"from": [5.5003, 0.0003, 5.5003],
+			"to": [10.4997, 13.9997, 10.4997],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"north": {"uv": [0, 0, 2.5, 7], "texture": "#0"},
+				"east": {"uv": [2.5, 0, 5, 7], "texture": "#0"},
+				"south": {"uv": [5, 0, 7.5, 7], "texture": "#0"},
+				"west": {"uv": [0, 7, 2.5, 14], "texture": "#0"},
+				"up": {"uv": [5, 9.5, 2.5, 7], "texture": "#0"},
+				"down": {"uv": [7.5, 7, 5, 9.5], "texture": "#0"}
+			}
+		},
+		{
+			"from": [6.5003, 14.0003, 6.5003],
+			"to": [9.4997, 19.9997, 9.4997],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"north": {"uv": [7.5, 0, 9, 3], "texture": "#0"},
+				"east": {"uv": [7.5, 3, 9, 6], "texture": "#0"},
+				"south": {"uv": [7.5, 6, 9, 9], "texture": "#0"},
+				"west": {"uv": [9, 0, 10.5, 3], "texture": "#0"},
+				"up": {"uv": [10.5, 4.5, 9, 3], "texture": "#0"},
+				"down": {"uv": [10.5, 4.5, 9, 6], "texture": "#0"}
+			}
+		}
+	]
+}

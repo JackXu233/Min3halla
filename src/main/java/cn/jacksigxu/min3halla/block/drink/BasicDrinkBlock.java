@@ -22,25 +22,28 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import javax.annotation.Nullable;
+import java.util.function.Function;
 
 @SuppressWarnings("deprecation")
 public class BasicDrinkBlock extends Block {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    protected final VoxelShape shapeNS;
-    protected final VoxelShape shapeEW;
+    protected final Function<BlockState, VoxelShape> shapeFunction;
 
     public BasicDrinkBlock(VoxelShape shape) {
         super(Properties.of().strength(0.25f));
-        this.shapeNS = shape;
-        this.shapeEW = shape;
+        this.shapeFunction = state -> shape;
     }
 
     public BasicDrinkBlock(VoxelShape shapeNS, VoxelShape shapeEW) {
         super(Properties.of().strength(0.25f));
-        this.shapeNS = shapeNS;
-        this.shapeEW = shapeEW;
+        this.shapeFunction = state -> state.getValue(FACING).getAxis() == Direction.Axis.X ? shapeNS : shapeEW;
+    }
+
+    public BasicDrinkBlock(Function<BlockState, VoxelShape> shapeFunction) {
+        super(Properties.of().strength(0.25f));
+        this.shapeFunction = shapeFunction;
     }
 
     @Override
@@ -77,10 +80,6 @@ public class BasicDrinkBlock extends Block {
 
     @Override
     public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
-        var direction = pState.getValue(FACING);
-        if (direction.getAxis() == Direction.Axis.X) {
-            return this.shapeNS;
-        }
-        return this.shapeEW;
+        return this.shapeFunction.apply(pState);
     }
 }
