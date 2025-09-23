@@ -66,7 +66,10 @@ public class MHBlocks {
             () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
     public static final RegistryObject<Block> MOONBLAST_BLOCK = BLOCKS.register("moonblast",
             () -> new SizedDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
-
+    public static final RegistryObject<Block> PIANO_MAN_BLOCK = BLOCKS.register("piano_man",
+            () -> new BasicDrinkBlock(Block.box(4, 0, 4, 12, 20, 12)));
+    public static final RegistryObject<Block> PIANO_WOMAN_BLOCK = BLOCKS.register("piano_woman",
+            () -> new BasicDrinkBlock(Block.box(4, 0, 4, 12, 18, 12)));
     public static final RegistryObject<Block> PILE_DRIVER_BLOCK = BLOCKS.register("pile_driver",
             () -> new SizedDrinkBlock(MHBlockShapes.CREVICE_SPIKE, Block.box(0, 0, 0, 16, 19, 16)));
 
