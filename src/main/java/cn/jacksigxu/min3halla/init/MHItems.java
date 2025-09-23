@@ -81,7 +81,8 @@ public class MHItems {
             () -> new DrinkItem(MHBlocks.SPARKLE_STAR_BLOCK.get(), MHFoodProperties.SPARKLE_STAR, -1));
     public static final RegistryObject<Item> SUGAR_RUSH = ITEMS.register("sugar_rush",
             () -> new DrinkItem(MHBlocks.SUGAR_RUSH_BLOCK.get(), MHFoodProperties.SUGAR_RUSH, -1));
-    public static final RegistryObject<Item> SUNSHINE_CLOUD = ITEMS.register("sunshine_cloud", () -> new DrinkItem(MHFoodProperties.SUNSHINE_CLOUD, -1));
+    public static final RegistryObject<Item> SUNSHINE_CLOUD = ITEMS.register("sunshine_cloud",
+            () -> new DrinkItem(MHBlocks.SUNSHINE_CLOUD_BLOCK.get(), MHFoodProperties.SUNSHINE_CLOUD, -1));
     public static final RegistryObject<Item> SUPLEX = ITEMS.register("suplex", () -> new DrinkItem(MHFoodProperties.SUPLEX, 3));
     public static final RegistryObject<Item> ZEN_STAR = ITEMS.register("zen_star", () -> new BigDrinkItem(MHFoodProperties.ZEN_STAR, 4));
     public static final RegistryObject<Item> MULAN_TEA = ITEMS.register("mulan_tea",
