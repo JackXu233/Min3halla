@@ -72,7 +72,8 @@ public class MHBlocks {
             () -> new BasicDrinkBlock(Block.box(4, 0, 4, 12, 18, 12)));
     public static final RegistryObject<Block> PILE_DRIVER_BLOCK = BLOCKS.register("pile_driver",
             () -> new SizedDrinkBlock(MHBlockShapes.CREVICE_SPIKE, Block.box(0, 0, 0, 16, 19, 16)));
-
+    public static final RegistryObject<Block> SPARKLE_STAR_BLOCK = BLOCKS.register("sparkle_star",
+            () -> new MutableAlcoholDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(1, 0, 1, 15, 24, 15)));
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
             () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
 
