@@ -12,6 +12,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class MHBlocks {
 
+    // TODO 添加brandtini和frothy water的模型，现在是复用的
+
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MHMod.MOD_ID);
 
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);
@@ -31,7 +33,7 @@ public class MHBlocks {
     public static final RegistryObject<Block> FRIED_RICE_BLOCK = BLOCKS.register("fried_rice", FriedRiceBlock::new);
 
     public static final RegistryObject<Block> BAD_TOUCH_BLOCK = BLOCKS.register("bad_touch",
-            () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
+            () -> new SizedDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
     public static final RegistryObject<Block> BEER_BLOCK = BLOCKS.register("beer",
             () -> new SizedDrinkBlock(Block.box(2.5, 0, 2.5, 13.5, 16, 13.5), Block.box(0, 0, 0, 16, 24, 16)));
     public static final RegistryObject<Block> BLEEDING_JANE_BLOCK = BLOCKS.register("bleeding_jane",
@@ -39,8 +41,9 @@ public class MHBlocks {
     public static final RegistryObject<Block> BLOOM_LIGHT_BLOCK = BLOCKS.register("bloom_light",
             () -> new SizedDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(2, 0, 2, 14, 24, 14)));
     public static final RegistryObject<Block> BLUE_FAIRY_BLOCK = BLOCKS.register("blue_fairy",
-            () -> new MutableAlcoholDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
-
+            () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
+    public static final RegistryObject<Block> BRANDTINI_BLOCK = BLOCKS.register("brandtini",
+            () -> new SizedDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(2, 0, 2, 14, 24, 14)));
     public static final RegistryObject<Block> COBALT_VELVET_BLOCK = BLOCKS.register("cobalt_velvet",
             () -> new SizedDrinkBlock(Block.box(3, 0, 3, 13, 9.5, 13), Block.box(0.5, 0, 0.5, 15.5, 13.5, 15.5)));
     public static final RegistryObject<Block> CREVICE_SPIKE_BLOCK = BLOCKS.register("crevice_spike",
@@ -51,19 +54,27 @@ public class MHBlocks {
             () -> new MutableAlcoholDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(1, 0, 1, 15, 24, 15)));
     public static final RegistryObject<Block> FRINGE_WEAVER_BLOCK = BLOCKS.register("fringe_weaver",
             () -> new SizedDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(2, 0, 2, 14, 24, 14)));
+    public static final RegistryObject<Block> FROTHY_WATER_BLOCK = BLOCKS.register("frothy_water",
+            () -> new SizedDrinkBlock(Block.box(2.5, 0, 2.5, 13.5, 16, 13.5), Block.box(0, 0, 0, 16, 24, 16)));
     public static final RegistryObject<Block> GRIZZLY_TEMPLE_BLOCK = BLOCKS.register("grizzly_temple",
             () -> new MutableAlcoholDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(1, 0, 1, 15, 24, 15)));
     public static final RegistryObject<Block> GUT_PUNCH_BLOCK = BLOCKS.register("gut_punch",
             () -> new MutableAlcoholDrinkBlock(Block.box(3, 0, 3, 13, 13, 13), Block.box(0.5, 0, 0.5, 15.5, 20, 15.5)));
+    public static final RegistryObject<Block> MARSBLAST_BLOCK = BLOCKS.register("marsblast",
+            () -> new BasicDrinkBlock(MHBlockShapes.BAD_TOUCH));
+    public static final RegistryObject<Block> MERCURYBLAST_BLOCK = BLOCKS.register("mercuryblast",
+            () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
+    public static final RegistryObject<Block> MOONBLAST_BLOCK = BLOCKS.register("moonblast",
+            () -> new SizedDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
 
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
-            () -> new MutableAlcoholDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
+            () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
 
     public static final RegistryObject<Block> A_FEDORA_BLOCK = BLOCKS.register("a_fedora",
             () -> new BasicDrinkBlock(Block.box(4, 0, 4, 12, 5, 12)));
 
     public static final RegistryObject<Block> SEPTWOLVES_BLOCK = BLOCKS.register("septwolves",
-            () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
+            () -> new SizedDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
     public static final RegistryObject<Block> ALARM_LAMP_BLOCK = BLOCKS.register("alarm_lamp",
             () -> new BasicDrinkBlock(Block.box(3, 0, 3, 13, 11, 13)));
     public static final RegistryObject<Block> SUPERB_BASKETBALL_BLOCK = BLOCKS.register("superb_basketball",

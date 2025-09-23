@@ -49,14 +49,18 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.sizedDrink(MHBlocks.BLEEDING_JANE_BLOCK.get());
         this.sizedDrink(MHBlocks.BLOOM_LIGHT_BLOCK.get());
         this.mutableAlcoholDrink(MHBlocks.BLUE_FAIRY_BLOCK.get());
-
+        this.sizedDrink(MHBlocks.BRANDTINI_BLOCK.get());
         this.sizedDrink(MHBlocks.COBALT_VELVET_BLOCK.get());
         this.mutableAlcoholDrink(MHBlocks.CREVICE_SPIKE_BLOCK.get());
         this.dropSelf(MHBlocks.FLAMING_MOAI_BLOCK.get());
         this.mutableAlcoholDrink(MHBlocks.FLUFFY_DREAM_BLOCK.get());
         this.sizedDrink(MHBlocks.FRINGE_WEAVER_BLOCK.get());
+        this.sizedDrink(MHBlocks.FROTHY_WATER_BLOCK.get());
         this.sizedDrink(MHBlocks.GRIZZLY_TEMPLE_BLOCK.get());
         this.mutableAlcoholDrink(MHBlocks.GUT_PUNCH_BLOCK.get());
+        this.dropSelf(MHBlocks.MARSBLAST_BLOCK.get());
+        this.sizedDrink(MHBlocks.MERCURYBLAST_BLOCK.get());
+        this.sizedDrink(MHBlocks.MOONBLAST_BLOCK.get());
 
         this.mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get());
 

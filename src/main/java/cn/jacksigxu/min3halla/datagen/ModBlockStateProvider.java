@@ -43,14 +43,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         sizedDrink(MHBlocks.BLEEDING_JANE_BLOCK.get(), file("block/bleeding_jane"), file("block/bleeding_jane_big"));
         sizedDrink(MHBlocks.BLOOM_LIGHT_BLOCK.get(), file("block/bloom_light"), file("block/bloom_light_big"));
         mutableAlcoholDrink(MHBlocks.BLUE_FAIRY_BLOCK.get(), file("block/blue_fairy"), file("block/blue_fairy_big"));
-
+        sizedDrink(MHBlocks.BRANDTINI_BLOCK.get(), file("block/bloom_light"), file("block/bloom_light_big"));
         sizedDrink(MHBlocks.COBALT_VELVET_BLOCK.get(), file("block/cobalt_velvet"), file("block/cobalt_velvet_big"));
         mutableAlcoholDrink(MHBlocks.CREVICE_SPIKE_BLOCK.get(), file("block/crevice_spike"), file("block/crevice_spike_big"));
         horizontalBlock(MHBlocks.FLAMING_MOAI_BLOCK.get(), file("block/flaming_moai"));
         mutableAlcoholDrink(MHBlocks.FLUFFY_DREAM_BLOCK.get(), file("block/fluffy_dream"), file("block/fluffy_dream_big"));
         sizedDrink(MHBlocks.FRINGE_WEAVER_BLOCK.get(), file("block/fringe_weaver"), file("block/fringe_weaver_big"));
+        sizedDrink(MHBlocks.FROTHY_WATER_BLOCK.get(), file("block/beer"), file("block/beer_big"));
         sizedDrink(MHBlocks.GRIZZLY_TEMPLE_BLOCK.get(), file("block/grizzly_temple"), file("block/grizzly_temple_big"));
         mutableAlcoholDrink(MHBlocks.GUT_PUNCH_BLOCK.get(), file("block/gut_punch"), file("block/gut_punch_big"));
+        horizontalBlock(MHBlocks.MARSBLAST_BLOCK.get(), file("block/marsblast"));
+        sizedDrink(MHBlocks.MERCURYBLAST_BLOCK.get(), file("block/mercury_blast"), file("block/mercury_blast_big"));
+        sizedDrink(MHBlocks.MOONBLAST_BLOCK.get(), file("block/moonblast"), file("block/moonblast_big"));
 
         mutableAlcoholDrink(MHBlocks.SUGAR_RUSH_BLOCK.get(), file("block/sugar_rush"), file("block/sugar_rush_big"));
 
