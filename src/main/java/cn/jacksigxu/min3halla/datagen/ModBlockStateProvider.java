@@ -63,7 +63,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         horizontalBlock(MHBlocks.MULAN_TEA_BLOCK.get(), file("block/mulan_tea"));
         horizontalBlock(MHBlocks.A_FEDORA_BLOCK.get(), file("block/a_fedora"));
-
+        horizontalBlock(MHBlocks.RUM_BLOCK.get(), file("block/rum"));
         horizontalBlock(MHBlocks.ABSINTHE_BLOCK.get(), file("block/absinthe"));
 
         sizedDrink(MHBlocks.SEPTWOLVES_BLOCK.get(), file("block/septwolves"), file("block/septwolves_big"));

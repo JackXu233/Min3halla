@@ -40,4 +40,27 @@ public class MHBlockShapes {
                 case WEST -> ABSINTHE_WEST;
             };
 
+    public static final VoxelShape RUM_NORTH = Shapes.or(
+            Block.box(1, 0, 1, 7, 8, 7),
+            Block.box(9, 0, 9, 15, 13, 15)
+    );
+    public static final VoxelShape RUM_WEST = Shapes.or(
+            Block.box(1, 0, 9, 7, 8, 15),
+            Block.box(9, 0, 1, 15, 13, 7)
+    );
+    public static final VoxelShape RUM_SOUTH = Shapes.or(
+            Block.box(1, 0, 1, 7, 13, 7),
+            Block.box(9, 0, 9, 15, 8, 15)
+    );
+    public static final VoxelShape RUM_EAST = Shapes.or(
+            Block.box(1, 0, 9, 7, 13, 15),
+            Block.box(9, 0, 1, 15, 8, 7)
+    );
+    public static final Function<BlockState, VoxelShape> RUM_SHAPE =
+            state -> switch (state.getValue(HorizontalDirectionalBlock.FACING)) {
+                default -> RUM_NORTH;
+                case EAST -> RUM_EAST;
+                case SOUTH -> RUM_SOUTH;
+                case WEST -> RUM_WEST;
+            };
 }

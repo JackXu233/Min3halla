@@ -80,7 +80,8 @@ public class MHBlocks {
             () -> new BasicDrinkBlock(Block.box(4.5, 0, 4.5, 11.5, 14, 11.5)));
     public static final RegistryObject<Block> A_FEDORA_BLOCK = BLOCKS.register("a_fedora",
             () -> new BasicDrinkBlock(Block.box(4, 0, 4, 12, 5, 12)));
-
+    public static final RegistryObject<Block> RUM_BLOCK = BLOCKS.register("rum",
+            () -> new BasicDrinkBlock(MHBlockShapes.RUM_SHAPE));
     public static final RegistryObject<Block> ABSINTHE_BLOCK = BLOCKS.register("absinthe",
             () -> new BasicDrinkBlock(MHBlockShapes.ABSINTHE_SHAPE));
 

@@ -14,10 +14,6 @@ import java.util.List;
 
 public class BottleDrinkItem extends DrinkItem {
 
-    public BottleDrinkItem(FoodProperties foodProperties, int alcohol) {
-        super(foodProperties, alcohol);
-    }
-
     public BottleDrinkItem(Block block, FoodProperties foodProperties) {
         this(block, foodProperties, 0);
     }

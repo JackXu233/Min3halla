@@ -87,9 +87,10 @@ public class MHItems {
             () -> new BottleDrinkItem(MHBlocks.MULAN_TEA_BLOCK.get(), MHFoodProperties.MULAN_TEA));
     public static final RegistryObject<Item> A_FEDORA = ITEMS.register("a_fedora",
             () -> new BottleDrinkItem(MHBlocks.A_FEDORA_BLOCK.get(), MHFoodProperties.A_FEDORA));
-    public static final RegistryObject<Item> RUM = ITEMS.register("rum", () -> new BottleDrinkItem(MHFoodProperties.RUM, 0));
+    public static final RegistryObject<Item> RUM = ITEMS.register("rum",
+            () -> new BottleDrinkItem(MHBlocks.RUM_BLOCK.get(), MHFoodProperties.RUM));
     public static final RegistryObject<Item> ABSINTHE = ITEMS.register("absinthe",
-            () -> new BottleDrinkItem(MHBlocks.ABSINTHE_BLOCK.get(), MHFoodProperties.ABSINTHE, 0));
+            () -> new BottleDrinkItem(MHBlocks.ABSINTHE_BLOCK.get(), MHFoodProperties.ABSINTHE));
 
     public static final RegistryObject<Item> ERROR_DRINK = ITEMS.register("error_drink", ErrorDrink::new);
 
