@@ -41,8 +41,10 @@ public class MHItems {
             () -> new DrinkItem(MHBlocks.BAD_TOUCH_BLOCK.get(), MHFoodProperties.BAD_TOUCH, 4));
     public static final RegistryObject<Item> BEER = ITEMS.register("beer",
             () -> new DrinkItem(MHBlocks.BEER_BLOCK.get(), MHFoodProperties.BEER, 4));
-    public static final RegistryObject<Item> BLEEDING_JANE = ITEMS.register("bleeding_jane", () -> new DrinkItem(MHFoodProperties.BLEEDING_JANE));
-    public static final RegistryObject<Item> BLOOM_LIGHT = ITEMS.register("bloom_light", () -> new DrinkItem(MHFoodProperties.BLOOM_LIGHT, 3));
+    public static final RegistryObject<Item> BLEEDING_JANE = ITEMS.register("bleeding_jane",
+            () -> new DrinkItem(MHBlocks.BLEEDING_JANE_BLOCK.get(), MHFoodProperties.BLEEDING_JANE));
+    public static final RegistryObject<Item> BLOOM_LIGHT = ITEMS.register("bloom_light",
+            () -> new DrinkItem(MHBlocks.BLOOM_LIGHT_BLOCK.get(), MHFoodProperties.BLOOM_LIGHT, 3));
     public static final RegistryObject<Item> BLUE_FAIRY = ITEMS.register("blue_fairy", () -> new DrinkItem(MHFoodProperties.BLUE_FAIRY, -1));
     public static final RegistryObject<Item> BRANDTINI = ITEMS.register("brandtini", () -> new DrinkItem(MHFoodProperties.BRANDTINI, 1));
     public static final RegistryObject<Item> COBALT_VELVET = ITEMS.register("cobalt_velvet", () -> new DrinkItem(MHFoodProperties.COBALT_VELVET, 5));

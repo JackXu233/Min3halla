@@ -12,6 +12,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class MHBlocks {
 
+    // TODO 有问题的方块: Bleeding Jane, Alarm Lamp
+
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MHMod.MOD_ID);
 
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);
@@ -33,7 +35,11 @@ public class MHBlocks {
     public static final RegistryObject<Block> BAD_TOUCH_BLOCK = BLOCKS.register("bad_touch",
             () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));
     public static final RegistryObject<Block> BEER_BLOCK = BLOCKS.register("beer",
-            () -> new SizedDrinkBlock(Block.box(2.5, 0, 2.5, 13.5, 16, 13.5), Block.box(0, 0, 0, 16, 16, 16)));
+            () -> new SizedDrinkBlock(Block.box(2.5, 0, 2.5, 13.5, 16, 13.5), Block.box(0, 0, 0, 16, 24, 16)));
+    public static final RegistryObject<Block> BLEEDING_JANE_BLOCK = BLOCKS.register("bleeding_jane",
+            () -> new SizedDrinkBlock(Block.box(5, 0, 5, 11, 16, 11), Block.box(3.5, 0, 3.5, 12.5, 24, 12.5)));
+    public static final RegistryObject<Block> BLOOM_LIGHT_BLOCK = BLOCKS.register("bloom_light",
+            () -> new SizedDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(2, 0, 2, 14, 24, 14)));
 
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
             () -> new MutableAlcoholDrinkBlock(Block.box(5, 0, 5, 11, 14, 11), Block.box(3.5, 0, 3.5, 12.5, 21, 12.5)));

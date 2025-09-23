@@ -34,6 +34,10 @@ public class DrinkItem extends PlaceableFoodItem {
         this(MHBlocks.FRIED_RICE_BLOCK.get(), foodProperties, 0);
     }
 
+    public DrinkItem(Block block, FoodProperties foodProperties) {
+        this(block, foodProperties, 0);
+    }
+
     public DrinkItem(FoodProperties foodProperties, int alcohol) {
         this(MHBlocks.FRIED_RICE_BLOCK.get(), foodProperties, alcohol);
     }
