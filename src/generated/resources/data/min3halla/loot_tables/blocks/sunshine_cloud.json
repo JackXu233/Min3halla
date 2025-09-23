@@ -32,7 +32,7 @@
                   "function": "min3halla:set_alcohol_nbt"
                 }
               ],
-              "name": "minecraft:air"
+              "name": "min3halla:sunshine_cloud"
             },
             {
               "type": "minecraft:item",
@@ -41,7 +41,7 @@
                   "function": "min3halla:set_alcohol_nbt"
                 }
               ],
-              "name": "minecraft:air"
+              "name": "min3halla:sunshine_cloud"
             }
           ]
         }

@@ -1,0 +1,634 @@
+{
+  "variants": {
+    "alcohol=0,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=0,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=0,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=0,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=0,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=0,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=0,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=0,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=1,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=1,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=1,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=1,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=1,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=1,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=1,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=1,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=10,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=10,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=10,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=10,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=10,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=10,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=10,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=10,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=11,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=11,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=11,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=11,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=11,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=11,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=11,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=11,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=12,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=12,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=12,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=12,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=12,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=12,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=12,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=12,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=13,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=13,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=13,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=13,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=13,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=13,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=13,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=13,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=14,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=14,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=14,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=14,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=14,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=14,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=14,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=14,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=15,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=15,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=15,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=15,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=15,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=15,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=15,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=15,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=16,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=16,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=16,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=16,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=16,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=16,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=16,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=16,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=17,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=17,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=17,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=17,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=17,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=17,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=17,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=17,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=18,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=18,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=18,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=18,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=18,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=18,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=18,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=18,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=19,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=19,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=19,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=19,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=19,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=19,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=19,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=19,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=2,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=2,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=2,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=2,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=2,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=2,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=2,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=2,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=20,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=20,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=20,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=20,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=20,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=20,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=20,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=20,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=3,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=3,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=3,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=3,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=3,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=3,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=3,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=3,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=4,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=4,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=4,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=4,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=4,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=4,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=4,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=4,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=5,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=5,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=5,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=5,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=5,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=5,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=5,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=5,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=6,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=6,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=6,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=6,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=6,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=6,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=6,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=6,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=7,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=7,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=7,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=7,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=7,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=7,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=7,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=7,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=8,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=8,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=8,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=8,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=8,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=8,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=8,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=8,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    },
+    "alcohol=9,double_ingredients=false,facing=east": {
+      "model": "min3halla:block/suplex",
+      "y": 90
+    },
+    "alcohol=9,double_ingredients=false,facing=north": {
+      "model": "min3halla:block/suplex"
+    },
+    "alcohol=9,double_ingredients=false,facing=south": {
+      "model": "min3halla:block/suplex",
+      "y": 180
+    },
+    "alcohol=9,double_ingredients=false,facing=west": {
+      "model": "min3halla:block/suplex",
+      "y": 270
+    },
+    "alcohol=9,double_ingredients=true,facing=east": {
+      "model": "min3halla:block/suplex_big",
+      "y": 90
+    },
+    "alcohol=9,double_ingredients=true,facing=north": {
+      "model": "min3halla:block/suplex_big"
+    },
+    "alcohol=9,double_ingredients=true,facing=south": {
+      "model": "min3halla:block/suplex_big",
+      "y": 180
+    },
+    "alcohol=9,double_ingredients=true,facing=west": {
+      "model": "min3halla:block/suplex_big",
+      "y": 270
+    }
+  }
+}
