@@ -90,8 +90,8 @@
 		},
 		{
 			"name": "cube_outline",
-			"from": [14, 3, 14],
-			"to": [2, 0, 2],
+			"from": [14.0075, 3.0075, 14.0075],
+			"to": [1.9925, -0.0075, 1.9925],
 			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 0, 6.5]},
 			"faces": {
 				"north": {"uv": [7, 3, 9, 3.5], "rotation": 180, "texture": "#4"},
