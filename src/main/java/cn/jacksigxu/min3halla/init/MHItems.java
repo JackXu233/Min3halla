@@ -50,8 +50,10 @@ public class MHItems {
     public static final RegistryObject<Item> BRANDTINI = ITEMS.register("brandtini", () -> new DrinkItem(MHFoodProperties.BRANDTINI, 1));
     public static final RegistryObject<Item> COBALT_VELVET = ITEMS.register("cobalt_velvet",
             () -> new DrinkItem(MHBlocks.COBALT_VELVET_BLOCK.get(), MHFoodProperties.COBALT_VELVET, 5));
-    public static final RegistryObject<Item> CREVICE_SPIKE = ITEMS.register("crevice_spike", () -> new DrinkItem(MHFoodProperties.CREVICE_SPIKE, -1));
-    public static final RegistryObject<Item> FLAMING_MOAI = ITEMS.register("flaming_moai", () -> new BigDrinkItem(MHFoodProperties.FLAMING_MOAI, 5));
+    public static final RegistryObject<Item> CREVICE_SPIKE = ITEMS.register("crevice_spike",
+            () -> new DrinkItem(MHBlocks.CREVICE_SPIKE_BLOCK.get(), MHFoodProperties.CREVICE_SPIKE, -1));
+    public static final RegistryObject<Item> FLAMING_MOAI = ITEMS.register("flaming_moai",
+            () -> new BigDrinkItem(MHBlocks.FLAMING_MOAI_BLOCK.get(), MHFoodProperties.FLAMING_MOAI, 5));
     public static final RegistryObject<Item> FLUFFY_DREAM = ITEMS.register("fluffy_dream", () -> new DrinkItem(MHFoodProperties.FLUFFY_DREAM, -1));
     public static final RegistryObject<Item> FRINGE_WEAVER = ITEMS.register("fringe_weaver", () -> new DrinkItem(MHFoodProperties.FRINGE_WEAVER, 9));
     public static final RegistryObject<Item> FROTHY_WATER = ITEMS.register("frothy_water", () -> new DrinkItem(MHFoodProperties.FROTHY_WATER));
