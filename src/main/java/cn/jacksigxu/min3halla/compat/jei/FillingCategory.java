@@ -21,6 +21,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+@SuppressWarnings("removal")
 public class FillingCategory implements IRecipeCategory<FillingRecipe> {
 
     public static final ResourceLocation TEXTURE = MHMod.loc("textures/gui/btc_filling_machine.png");

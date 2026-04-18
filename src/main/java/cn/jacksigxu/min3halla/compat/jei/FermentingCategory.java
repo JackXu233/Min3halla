@@ -21,6 +21,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
+@SuppressWarnings("removal")
 public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
 
     public static final ResourceLocation TEXTURE = MHMod.loc("textures/gui/ferment_barrel.png");
