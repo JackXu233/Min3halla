@@ -6,6 +6,7 @@ import cn.jacksigxu.min3halla.block.drink.BasicDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.MutableAlcoholDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -103,4 +104,6 @@ public class MHBlocks {
 
     public static final RegistryObject<Block> ERROR_DRINK_BLOCK = BLOCKS.register("error_drink",
             () -> new BasicDrinkBlock(Block.box(3, 0, 3, 13, 10, 13)));
+
+    public static final RegistryObject<LiquidBlock> ADELHYDE_FLUID_BLOCK = BLOCKS.register("adelhyde_fluid", AdelhydeFluidBlock::new);
 }

@@ -24,6 +24,7 @@ public class MHMod {
         MHTabs.register(modEventBus);
         MHBlocks.BLOCKS.register(modEventBus);
         MHBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);
+        MHFluid.register(modEventBus);
         MHMenuTypes.MENU_TYPES.register(modEventBus);
         MHRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         MHStats.STATS.register(modEventBus);

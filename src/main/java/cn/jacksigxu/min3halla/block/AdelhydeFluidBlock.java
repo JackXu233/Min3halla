@@ -1,0 +1,18 @@
+package cn.jacksigxu.min3halla.block;
+
+import cn.jacksigxu.min3halla.init.MHFluid;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE)
+public class AdelhydeFluidBlock extends LiquidBlock {
+
+    public AdelhydeFluidBlock() {
+        super(MHFluid.ADELHYDE_FLUID, BlockBehaviour.Properties.of().mapColor(MapColor.WATER).strength(100.0f)
+                .noCollission().noLootTable().liquid().pushReaction(PushReaction.DESTROY).replaceable().sound(SoundType.EMPTY));
+    }
+}

@@ -75,6 +75,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(MHItems.FOX_WINE);
 
         simpleItem(MHItems.FRIED_RICE);
+
+        // Fluid bucket
+        simpleItem(MHItems.ADELHYDE_BUCKET);
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {

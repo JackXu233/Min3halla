@@ -31,6 +31,8 @@ public class MHTabs {
                 pOutput.accept(MHItems.HYPER_ACID_X.get());
                 pOutput.accept(MHItems.GLITCH_LIQUID.get());
 
+                pOutput.accept(MHItems.ADELHYDE_BUCKET.get());
+
                 // Drinks
                 pOutput.accept(MHItems.BAD_TOUCH.get());
                 pOutput.accept(MHItems.BEER.get());

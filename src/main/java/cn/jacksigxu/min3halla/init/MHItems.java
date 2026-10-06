@@ -4,7 +4,9 @@ import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.item.*;
 import cn.jacksigxu.min3halla.item.ingredient.*;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -111,6 +113,8 @@ public class MHItems {
             () -> new BigDrinkItem(MHBlocks.FOX_WINE_BLOCK.get(), MHFoodProperties.FOX_WINE, 0));
 
     public static final RegistryObject<Item> FRIED_RICE = ITEMS.register("fried_rice", FriedRice::new);
+
+    public static final RegistryObject<Item> ADELHYDE_BUCKET = ITEMS.register("adelhyde_bucket", () -> new BucketItem(MHFluid.ADELHYDE_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
