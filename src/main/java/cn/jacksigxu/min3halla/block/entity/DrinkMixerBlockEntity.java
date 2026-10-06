@@ -179,26 +179,10 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
                 blockEntity.setChanged();
             }
         }
-        if (blockEntity.items.get(SLOT_ADELHYDE).isEmpty() && blockEntity.adeCount != 0) {
-            blockEntity.adeCount = 0;
-            blockEntity.setChanged();
-        }
-        if (blockEntity.items.get(SLOT_BRONSON_EXTRACT).isEmpty() && blockEntity.bexCount != 0) {
-            blockEntity.bexCount = 0;
-            blockEntity.setChanged();
-        }
-        if (blockEntity.items.get(SLOT_POWDERED_DELTA).isEmpty() && blockEntity.pwdCount != 0) {
-            blockEntity.pwdCount = 0;
-            blockEntity.setChanged();
-        }
-        if (blockEntity.items.get(SLOT_FLANERGIDE).isEmpty() && blockEntity.flaCount != 0) {
-            blockEntity.flaCount = 0;
-            blockEntity.setChanged();
-        }
-        if (blockEntity.items.get(SLOT_KARMOTRINE).isEmpty() && blockEntity.karCount != 0) {
-            blockEntity.karCount = 0;
-            blockEntity.setChanged();
-        }
+
+        // 计数不得超过槽内实际数量（原料被取走或减少时同步下调，整槽清空即归零）
+        blockEntity.clampCounts();
+
         if (blockEntity.items.get(SLOT_ICE).isEmpty() && blockEntity.useIce) {
             blockEntity.useIce = false;
             blockEntity.setChanged();
@@ -348,6 +332,8 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
     public void craftItem() {
         if (this.level == null) return;
 
+        clampCounts();
+
         Optional<MixingRecipe> currentRecipe = getCurrentRecipe();
         if (currentRecipe.isEmpty()) {
             if (canShakerPotInsertItem()) {
@@ -459,6 +445,24 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
         this.useDye = false;
         this.useExtra = false;
         this.setChanged();
+    }
+
+    private void clampCounts() {
+        this.adeCount = clampCount(SLOT_ADELHYDE, this.adeCount);
+        this.bexCount = clampCount(SLOT_BRONSON_EXTRACT, this.bexCount);
+        this.pwdCount = clampCount(SLOT_POWDERED_DELTA, this.pwdCount);
+        this.flaCount = clampCount(SLOT_FLANERGIDE, this.flaCount);
+        this.karCount = clampCount(SLOT_KARMOTRINE, this.karCount);
+    }
+
+    private int clampCount(int slot, int count) {
+        int available = this.items.get(slot).getCount();
+        if (count <= available) {
+            return count;
+        }
+
+        this.setChanged();
+        return available;
     }
 
     private Optional<MixingRecipe> getCurrentRecipe() {
