@@ -76,8 +76,12 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         simpleItem(MHItems.FRIED_RICE);
 
-        // Fluid bucket
+        // Fluid buckets
         simpleItem(MHItems.ADELHYDE_BUCKET);
+        simpleItem(MHItems.BRONSON_EXTRACT_BUCKET);
+        simpleItem(MHItems.POWDERED_DELTA_BUCKET);
+        simpleItem(MHItems.FLANERGIDE_BUCKET);
+        simpleItem(MHItems.KARMOTRINE_BUCKET);
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {

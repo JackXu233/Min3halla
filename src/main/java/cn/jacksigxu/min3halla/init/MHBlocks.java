@@ -106,4 +106,8 @@ public class MHBlocks {
             () -> new BasicDrinkBlock(Block.box(3, 0, 3, 13, 10, 13)));
 
     public static final RegistryObject<LiquidBlock> ADELHYDE_FLUID_BLOCK = BLOCKS.register("adelhyde_fluid", AdelhydeFluidBlock::new);
+    public static final RegistryObject<LiquidBlock> BRONSON_EXTRACT_FLUID_BLOCK = BLOCKS.register("bronson_extract_fluid", BronsonExtractFluidBlock::new);
+    public static final RegistryObject<LiquidBlock> POWDERED_DELTA_FLUID_BLOCK = BLOCKS.register("powdered_delta_fluid", PowderedDeltaFluidBlock::new);
+    public static final RegistryObject<LiquidBlock> FLANERGIDE_FLUID_BLOCK = BLOCKS.register("flanergide_fluid", FlanergideFluidBlock::new);
+    public static final RegistryObject<LiquidBlock> KARMOTRINE_FLUID_BLOCK = BLOCKS.register("karmotrine_fluid", KarmotrineFluidBlock::new);
 }

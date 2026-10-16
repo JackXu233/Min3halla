@@ -115,6 +115,10 @@ public class MHItems {
     public static final RegistryObject<Item> FRIED_RICE = ITEMS.register("fried_rice", FriedRice::new);
 
     public static final RegistryObject<Item> ADELHYDE_BUCKET = ITEMS.register("adelhyde_bucket", () -> new BucketItem(MHFluid.ADELHYDE_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final RegistryObject<Item> BRONSON_EXTRACT_BUCKET = ITEMS.register("bronson_extract_bucket", () -> new BucketItem(MHFluid.BRONSON_EXTRACT_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final RegistryObject<Item> POWDERED_DELTA_BUCKET = ITEMS.register("powdered_delta_bucket", () -> new BucketItem(MHFluid.POWDERED_DELTA_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final RegistryObject<Item> FLANERGIDE_BUCKET = ITEMS.register("flanergide_bucket", () -> new BucketItem(MHFluid.FLANERGIDE_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final RegistryObject<Item> KARMOTRINE_BUCKET = ITEMS.register("karmotrine_bucket", () -> new BucketItem(MHFluid.KARMOTRINE_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);
