@@ -36,6 +36,8 @@ public class MHTabs {
                 pOutput.accept(MHItems.POWDERED_DELTA_BUCKET.get());
                 pOutput.accept(MHItems.FLANERGIDE_BUCKET.get());
                 pOutput.accept(MHItems.KARMOTRINE_BUCKET.get());
+                pOutput.accept(MHItems.HYPER_ACID_X_BUCKET.get());
+                pOutput.accept(MHItems.GLITCH_LIQUID_BUCKET.get());
 
                 // Drinks
                 pOutput.accept(MHItems.BAD_TOUCH.get());

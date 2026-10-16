@@ -119,6 +119,8 @@ public class MHItems {
     public static final RegistryObject<Item> POWDERED_DELTA_BUCKET = ITEMS.register("powdered_delta_bucket", () -> new BucketItem(MHFluid.POWDERED_DELTA_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
     public static final RegistryObject<Item> FLANERGIDE_BUCKET = ITEMS.register("flanergide_bucket", () -> new BucketItem(MHFluid.FLANERGIDE_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
     public static final RegistryObject<Item> KARMOTRINE_BUCKET = ITEMS.register("karmotrine_bucket", () -> new BucketItem(MHFluid.KARMOTRINE_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final RegistryObject<Item> HYPER_ACID_X_BUCKET = ITEMS.register("hyper_acid_x_bucket", () -> new BucketItem(MHFluid.HYPER_ACID_X_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
+    public static final RegistryObject<Item> GLITCH_LIQUID_BUCKET = ITEMS.register("glitch_liquid_bucket", () -> new BucketItem(MHFluid.GLITCH_LIQUID_FLUID.get(), new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
 
     public static void register(IEventBus bus) {
         ITEMS.register(bus);

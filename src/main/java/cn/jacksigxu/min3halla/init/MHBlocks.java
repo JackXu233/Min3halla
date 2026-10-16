@@ -110,4 +110,6 @@ public class MHBlocks {
     public static final RegistryObject<LiquidBlock> POWDERED_DELTA_FLUID_BLOCK = BLOCKS.register("powdered_delta_fluid", PowderedDeltaFluidBlock::new);
     public static final RegistryObject<LiquidBlock> FLANERGIDE_FLUID_BLOCK = BLOCKS.register("flanergide_fluid", FlanergideFluidBlock::new);
     public static final RegistryObject<LiquidBlock> KARMOTRINE_FLUID_BLOCK = BLOCKS.register("karmotrine_fluid", KarmotrineFluidBlock::new);
+    public static final RegistryObject<LiquidBlock> HYPER_ACID_X_FLUID_BLOCK = BLOCKS.register("hyper_acid_x_fluid", HyperAcidXFluidBlock::new);
+    public static final RegistryObject<LiquidBlock> GLITCH_LIQUID_FLUID_BLOCK = BLOCKS.register("glitch_liquid_fluid", GlitchLiquidFluidBlock::new);
 }

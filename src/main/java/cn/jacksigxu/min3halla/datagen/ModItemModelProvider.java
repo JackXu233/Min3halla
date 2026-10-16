@@ -82,6 +82,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(MHItems.POWDERED_DELTA_BUCKET);
         simpleItem(MHItems.FLANERGIDE_BUCKET);
         simpleItem(MHItems.KARMOTRINE_BUCKET);
+        simpleItem(MHItems.HYPER_ACID_X_BUCKET);
+        simpleItem(MHItems.GLITCH_LIQUID_BUCKET);
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {
