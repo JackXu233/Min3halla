@@ -21,9 +21,9 @@ public class GlitchLiquidFluidBlock extends LiquidBlock {
     }
 
     @SubscribeEvent
-    public static void onPlayerInKarmotrine(TickEvent.PlayerTickEvent event) {
+    public static void onPlayerInGlitchLiquid(TickEvent.PlayerTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
-            if (event.player.isInFluidType(MHFluid.KARMOTRINE_FLUID_TYPE.get())) {
+            if (event.player.isInFluidType(MHFluid.GLITCH_LIQUID_FLUID_TYPE.get())) {
                 if (event.player.tickCount % 100 == 0 && !event.player.level().isClientSide) {
                     event.player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 40,0));
                     event.player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200,1));
