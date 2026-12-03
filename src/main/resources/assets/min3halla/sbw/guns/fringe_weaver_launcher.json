@@ -1,0 +1,25 @@
+{
+  "SlotIcon": "min3halla:textures/item/fringe_weaver_launcher_icon.png",
+  "AnimationController": "min3halla:fringe_weaver_launcher",
+  "Animation": {
+    "Idle": "animation.fringe_weaver_launcher.idle",
+    "Fire": "animation.fringe_weaver_launcher.throw",
+    "ReloadEmpty": "animation.fringe_weaver_launcher.reload",
+    "Edit": "animation.fringe_weaver_launcher.edit"
+  },
+  "Model": {
+    "Model": "min3halla:models/bedrock/gun/fringe_weaver_launcher.geo.json",
+    "Texture": "min3halla:textures/bedrock/gun/fringe_weaver_launcher.png",
+    "Animation": "min3halla:animations/bedrock/gun/fringe_weaver_launcher.animation.json"
+  },
+  "HasReflectionSound": false,
+  "HideCrosshairWhenZoom": false,
+  "MuzzleFx": {
+    "Flash": {"Enabled": false},
+    "Sparks": {"Probability": 0}
+  },
+  "ItemDisplay": {
+    "thirdperson_righthand": {"scale": [0.9, 0.9, 0.9]},
+    "thirdperson_lefthand": {"scale": [0.9, 0.9, 0.9]}
+  }
+}

@@ -154,5 +154,7 @@
   "advancement.min3halla.cyber_sommelier": "赛博品酒师",
   "advancement.min3halla.cyber_sommelier.des": "品尝所有来自VA-11 Hall-A的在售饮品",
   "advancement.min3halla.hidden_drink": "隐藏饮品",
-  "advancement.min3halla.hidden_drink.des": "制作出一杯Flaming Moai"
+  "advancement.min3halla.hidden_drink.des": "制作出一杯Flaming Moai",
+
+  "item.min3halla.fringe_weaver_launcher": "Fringe Weaver 发射器"
 }

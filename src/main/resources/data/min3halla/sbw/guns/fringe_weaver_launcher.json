@@ -1,0 +1,32 @@
+{
+  "GunType": "CurvedLauncher",
+  "ArmPose": "SingleHand",
+  "Damage": 5,
+  "ExplosionDamage": 20,
+  "ExplosionRadius": 3,
+  "Headshot": 1,
+  "DefaultFireMode": "Semi",
+  "AvailableFireModes": ["Semi"],
+  "Magazine": 1,
+  "AmmoType": "min3halla:fringe_weaver",
+  "EmptyReloadTime": 28,
+  "ActionSteps": [
+    {"Timeline": "RELOAD_EMPTY", "Progress": 0.01, "Action": "HIDE_BULLET_CHAIN", "Value": true},
+    {"Timeline": "RELOAD_EMPTY", "Progress": 0.5, "Action": "HIDE_BULLET_CHAIN", "Value": false}
+  ],
+  "AvailableAttachments": {
+    "Charm": ["#superbwarfare:attachment/charm"]
+  },
+  "DrawTime": 8,
+  "DefaultZoom": 1.0,
+  "ZoomTime": 6,
+  "ZoomReload": false,
+  "RPM": 120,
+  "Velocity": 1.25,
+  "Projectile": "superbwarfare:gun_grenade",
+  "Icon": "min3halla:textures/gun_icon/fringe_weaver_launcher_icon.png",
+  "SoundInfo": {
+    "Fire1P": "minecraft:entity.snowball.throw",
+    "Fire3P": "minecraft:entity.snowball.throw"
+  }
+}

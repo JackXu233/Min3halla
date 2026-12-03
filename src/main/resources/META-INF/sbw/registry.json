@@ -1,0 +1,9 @@
+{
+  "FormatVersion": 1,
+  "Guns": {
+    "fringe_weaver_launcher": {
+      "MaxStackSize": 1,
+      "ItemTabs": ["superbwarfare:guns"]
+    }
+  }
+}

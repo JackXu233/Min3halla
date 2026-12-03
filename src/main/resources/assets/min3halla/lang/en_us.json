@@ -154,5 +154,7 @@
   "advancement.min3halla.cyber_sommelier": "Cyber Sommelier",
   "advancement.min3halla.cyber_sommelier.des": "Taste all drinks on sale from VA-11 Hall-A",
   "advancement.min3halla.hidden_drink": "The Hidden Drink",
-  "advancement.min3halla.hidden_drink.des": "Make a Flaming Moai"
+  "advancement.min3halla.hidden_drink.des": "Make a Flaming Moai",
+
+  "item.min3halla.fringe_weaver_launcher": "Fringe Weaver Launcher"
 }

@@ -1,0 +1,22 @@
+{
+  "FormatVersion": 1,
+  "Base": "superbwarfare:default",
+  "Script": "min3halla:fringe_weaver_launcher",
+  "Tracks": [
+    {
+      "Id": "grip",
+      "After": "final",
+      "InitialState": "open",
+      "Select": [
+        {"When": "isTakingDrink", "To": "reload"},
+        {"When": "hasDrink", "To": "closed"},
+        {"To": "open"}
+      ],
+      "States": [
+        {"Id": "reload"},
+        {"Id": "open", "Clip": "animation.fringe_weaver_launcher.open_hand", "FadeInSeconds": 0.08},
+        {"Id": "closed", "Clip": "animation.fringe_weaver_launcher.closed_hand", "FadeInSeconds": 0.08}
+      ]
+    }
+  ]
+}
