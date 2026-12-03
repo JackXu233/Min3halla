@@ -15,11 +15,13 @@ import cn.jacksigxu.min3halla.fluid.KarmotrineFluid;
 import cn.jacksigxu.min3halla.fluid.KarmotrineFluidType;
 import cn.jacksigxu.min3halla.fluid.PowderedDeltaFluid;
 import cn.jacksigxu.min3halla.fluid.PowderedDeltaFluidType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fluids.FluidInteractionRegistry;
 import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -55,5 +57,163 @@ public class MHFluid {
     public static void register(IEventBus modEventBus) {
         FLUIDS.register(modEventBus);
         FLUID_TYPES.register(modEventBus);
+    }
+
+    public static void initInteractions() {
+        //Adelhyde
+        FluidInteractionRegistry.addInteraction(ADELHYDE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.HONEY_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ADELHYDE_FLUID_TYPE.get(),
+                fluidState -> Blocks.HONEY_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ADELHYDE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.LAVA_TYPE.get(),
+                fluidState -> Blocks.NETHERRACK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ADELHYDE_FLUID_TYPE.get(),
+                fluidState -> Blocks.NETHERRACK.defaultBlockState()
+        ));
+
+        //Bronson Extract
+        FluidInteractionRegistry.addInteraction(BRONSON_EXTRACT_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.SAND.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                BRONSON_EXTRACT_FLUID_TYPE.get(),
+                fluidState -> Blocks.SAND.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(BRONSON_EXTRACT_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.LAVA_TYPE.get(),
+                fluidState -> Blocks.WARPED_NYLIUM.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                BRONSON_EXTRACT_FLUID_TYPE.get(),
+                fluidState -> Blocks.WARPED_NYLIUM.defaultBlockState()
+        ));
+
+        //Powdered Delta
+        FluidInteractionRegistry.addInteraction(POWDERED_DELTA_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.BLUE_ICE.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                POWDERED_DELTA_FLUID_TYPE.get(),
+                fluidState -> Blocks.BLUE_ICE.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(POWDERED_DELTA_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.LAVA_TYPE.get(),
+                fluidState -> Blocks.GLOWSTONE.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                POWDERED_DELTA_FLUID_TYPE.get(),
+                fluidState -> Blocks.GLOWSTONE.defaultBlockState()
+        ));
+
+        //Flanergide
+        FluidInteractionRegistry.addInteraction(FLANERGIDE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.MOSS_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                FLANERGIDE_FLUID_TYPE.get(),
+                fluidState -> Blocks.MOSS_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(FLANERGIDE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.LAVA_TYPE.get(),
+                fluidState -> Blocks.CRIMSON_NYLIUM.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                FLANERGIDE_FLUID_TYPE.get(),
+                fluidState -> Blocks.CRIMSON_NYLIUM.defaultBlockState()
+        ));
+
+        //Karmotrine
+        FluidInteractionRegistry.addInteraction(KARMOTRINE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.CLAY.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                KARMOTRINE_FLUID_TYPE.get(),
+                fluidState -> Blocks.CLAY.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(KARMOTRINE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.LAVA_TYPE.get(),
+                fluidState -> Blocks.SOUL_SAND.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                KARMOTRINE_FLUID_TYPE.get(),
+                fluidState -> Blocks.SOUL_SAND.defaultBlockState()
+        ));
+
+        //Hyper Acid X
+        FluidInteractionRegistry.addInteraction(HYPER_ACID_X_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.SLIME_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                HYPER_ACID_X_FLUID_TYPE.get(),
+                fluidState -> Blocks.SLIME_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(HYPER_ACID_X_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.LAVA_TYPE.get(),
+                fluidState -> Blocks.SHROOMLIGHT.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                HYPER_ACID_X_FLUID_TYPE.get(),
+                fluidState -> Blocks.SHROOMLIGHT.defaultBlockState()
+        ));
+
+        //Glitch Liquid
+        FluidInteractionRegistry.addInteraction(GLITCH_LIQUID_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                ForgeMod.WATER_TYPE.get(),
+                fluidState -> Blocks.WET_SPONGE.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.WATER_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                GLITCH_LIQUID_FLUID_TYPE.get(),
+                fluidState -> Blocks.WET_SPONGE.defaultBlockState()
+        ));
+
+        // currentState 是本流体（将被替换的那格）的状态，旁边的流体需要用 relativePos 自查。
+        // 近岩浆的交互按注册顺序取第一个成功的：源头 -> 干草块，流动 -> 岩浆块。
+        FluidInteractionRegistry.addInteraction(GLITCH_LIQUID_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                (level, currentPos, relativePos, currentState) -> currentState.isSource()
+                        && level.getFluidState(relativePos).getFluidType() == ForgeMod.LAVA_TYPE.get(),
+                Blocks.HAY_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(GLITCH_LIQUID_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                (level, currentPos, relativePos, currentState) -> !currentState.isSource()
+                        && level.getFluidState(relativePos).getFluidType() == ForgeMod.LAVA_TYPE.get(),
+                Blocks.MAGMA_BLOCK.defaultBlockState()
+        ));
+
+        FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                GLITCH_LIQUID_FLUID_TYPE.get(),
+                fluidState -> Blocks.MAGMA_BLOCK.defaultBlockState()
+        ));
     }
 }

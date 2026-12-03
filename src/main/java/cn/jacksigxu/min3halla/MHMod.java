@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -29,9 +30,15 @@ public class MHMod {
         MHRecipes.RECIPE_SERIALIZERS.register(modEventBus);
         MHStats.STATS.register(modEventBus);
         MHLootFunctionTypes.TYPES.register(modEventBus);
+
+        modEventBus.addListener(this::onLoadComplete);
         MHNetwork.init();
 
         MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    private void onLoadComplete(final FMLLoadCompleteEvent event) {
+        event.enqueueWork(MHFluid::initInteractions);
     }
 
     public static ResourceLocation loc(String path) {
