@@ -23,7 +23,7 @@
   "ZoomReload": false,
   "RPM": 120,
   "Velocity": 1.25,
-  "Projectile": "superbwarfare:gun_grenade",
+  "Projectile": "min3halla:fringe_weaver_projectile",
   "Icon": "min3halla:textures/gun_icon/fringe_weaver_launcher_icon.png",
   "SoundInfo": {
     "Fire1P": "minecraft:entity.snowball.throw",

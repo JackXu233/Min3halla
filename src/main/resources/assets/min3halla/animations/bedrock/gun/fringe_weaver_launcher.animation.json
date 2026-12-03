@@ -163,15 +163,15 @@
         "righthand": {
           "position": {
             "0.0": {"post": [0, 0, 0], "lerp_mode": "catmullrom"},
-            "0.16": {"post": [2.1, 2.5, -0.6], "lerp_mode": "catmullrom"},
-            "0.34": {"post": [4.75, 4.2, -2.45], "lerp_mode": "catmullrom"},
-            "0.45": {"post": [4.55, 4.05, -2.3], "lerp_mode": "catmullrom"}
+            "0.16": {"post": [-0.45, 2.5, -0.6], "lerp_mode": "catmullrom"},
+            "0.34": {"post": [-1.2, 4.2, -2.45], "lerp_mode": "catmullrom"},
+            "0.45": {"post": [-1.05, 4.05, -2.3], "lerp_mode": "catmullrom"}
           },
           "rotation": {
             "0.0": {"post": [0, 0, 0], "lerp_mode": "catmullrom"},
-            "0.16": {"post": [-3, 18, -8], "lerp_mode": "catmullrom"},
-            "0.34": {"post": [-8, 41, -19], "lerp_mode": "catmullrom"},
-            "0.45": {"post": [-7, 38, -18], "lerp_mode": "catmullrom"}
+            "0.16": {"post": [-3, -21, 6], "lerp_mode": "catmullrom"},
+            "0.34": {"post": [-8, -47, 14], "lerp_mode": "catmullrom"},
+            "0.45": {"post": [-7, -43, 12], "lerp_mode": "catmullrom"}
           }
         }
       }

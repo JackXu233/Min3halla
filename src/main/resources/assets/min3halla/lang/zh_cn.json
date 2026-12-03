@@ -156,5 +156,6 @@
   "advancement.min3halla.hidden_drink": "隐藏饮品",
   "advancement.min3halla.hidden_drink.des": "制作出一杯Flaming Moai",
 
-  "item.min3halla.fringe_weaver_launcher": "Fringe Weaver 发射器"
+  "item.min3halla.fringe_weaver_launcher": "Fringe Weaver 发射器",
+  "entity.min3halla.fringe_weaver_projectile": "投掷出的 Fringe Weaver"
 }

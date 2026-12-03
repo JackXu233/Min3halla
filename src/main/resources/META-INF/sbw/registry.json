@@ -3,7 +3,14 @@
   "Guns": {
     "fringe_weaver_launcher": {
       "MaxStackSize": 1,
+      "Rarity": "virtual",
       "ItemTabs": ["superbwarfare:guns"]
+    }
+  },
+  "Projectiles": {
+    "fringe_weaver_projectile": {
+      "Width": 0.6875,
+      "Height": 1.078125
     }
   }
 }
