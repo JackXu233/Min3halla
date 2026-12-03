@@ -192,7 +192,7 @@ dependencies {
     compileOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
     runtimeOnly fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
 
-    jarJar(implementation(fg.deobf("com.github.mcmodderanchor:simplebedrockmodel:${sbm_version}-Forge-mc1.20.1"))) {
+    jarJar(implementation(fg.deobf("com.github.mcmodderanchor:simplebedrockmodel:${sbm_version}-forge-mc1.20.1"))) {
         jarJar.ranged(it, "[${sbm_version},)")
     }
     compileOnly("com.maydaymemory:mae:1.1.4") {
