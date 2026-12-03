@@ -94,12 +94,12 @@ public class MHFluid {
 
         FluidInteractionRegistry.addInteraction(BRONSON_EXTRACT_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
                 ForgeMod.LAVA_TYPE.get(),
-                fluidState -> Blocks.WARPED_NYLIUM.defaultBlockState()
+                fluidState -> Blocks.WARPED_WART_BLOCK.defaultBlockState()
         ));
 
         FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
                 BRONSON_EXTRACT_FLUID_TYPE.get(),
-                fluidState -> Blocks.WARPED_NYLIUM.defaultBlockState()
+                fluidState -> Blocks.WARPED_WART_BLOCK.defaultBlockState()
         ));
 
         //Powdered Delta
@@ -136,12 +136,12 @@ public class MHFluid {
 
         FluidInteractionRegistry.addInteraction(FLANERGIDE_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
                 ForgeMod.LAVA_TYPE.get(),
-                fluidState -> Blocks.CRIMSON_NYLIUM.defaultBlockState()
+                fluidState -> Blocks.NETHER_WART_BLOCK.defaultBlockState()
         ));
 
         FluidInteractionRegistry.addInteraction(ForgeMod.LAVA_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
                 FLANERGIDE_FLUID_TYPE.get(),
-                fluidState -> Blocks.CRIMSON_NYLIUM.defaultBlockState()
+                fluidState -> Blocks.NETHER_WART_BLOCK.defaultBlockState()
         ));
 
         //Karmotrine
