@@ -28,6 +28,7 @@ import java.util.function.Supplier;
 
 public class ShakerBlockEntity extends BlockEntity {
     public static final int FLUID_CAPACITY = 2800;
+    public static final String CONTENTS_TAG = "Contents";
 
     private static final int ICE_SLOT = 0;
     private static final int AGING_SLOT = 1;
@@ -134,13 +135,13 @@ public class ShakerBlockEntity extends BlockEntity {
         CompoundTag contents = new CompoundTag();
         contents.putIntArray("Fluids", fluidAmounts.clone());
         contents.put("Items", items.serializeNBT());
-        tag.put("Contents", contents);
+        tag.put(CONTENTS_TAG, contents);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        CompoundTag contents = tag.getCompound("Contents");
+        CompoundTag contents = tag.getCompound(CONTENTS_TAG);
         int[] storedAmounts = contents.getIntArray("Fluids");
         int remaining = FLUID_CAPACITY;
         for (int tank = 0; tank < fluidAmounts.length; tank++) {

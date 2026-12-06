@@ -2,20 +2,25 @@ package cn.jacksigxu.min3halla.datagen;
 
 import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
+import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.loot.SetAlcoholNbtFunction;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyNbtFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -30,6 +35,10 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         this.dropSelf(MHBlocks.DRINK_MIXER.get());
+        this.dropWithBlockEntityNbt(MHBlocks.SHAKER.get(), ShakerBlockEntity.CONTENTS_TAG,
+                BlockItem.BLOCK_ENTITY_TAG + "." + ShakerBlockEntity.CONTENTS_TAG);
+        this.dropWithBlockEntityNbt(MHBlocks.MEASURING_CUP.get(), FluidHandlerItemStack.FLUID_NBT_KEY,
+                FluidHandlerItemStack.FLUID_NBT_KEY);
         this.dropSelf(MHBlocks.FERMENT_BARREL.get());
         this.dropSelf(MHBlocks.BTC_FILLING_MACHINE.get());
 
@@ -81,6 +90,14 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.FOX_WINE_BLOCK.get());
 
         this.dropSelf(MHBlocks.ERROR_DRINK_BLOCK.get());
+    }
+
+    private void dropWithBlockEntityNbt(Block block, String source, String target) {
+        var copy = CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
+                .copy(source, target, CopyNbtFunction.MergeStrategy.REPLACE);
+        var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(block).apply(copy));
+        this.add(block, LootTable.lootTable().withPool(this.applyExplosionCondition(block, pool)));
     }
 
     public void ingredientBlock(Block block) {
