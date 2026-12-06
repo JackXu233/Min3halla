@@ -1,0 +1,96 @@
+package cn.jacksigxu.min3halla.block;
+
+import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.fluids.FluidActionResult;
+import net.minecraftforge.fluids.FluidUtil;
+
+@SuppressWarnings("deprecation")
+public class ShakerBlock extends Block implements EntityBlock {
+    public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
+
+    private static final VoxelShape OPEN_SHAPE = box(5, 0, 5, 11, 12, 11);
+    private static final VoxelShape CLOSED_SHAPE = box(4, 0, 4, 12, 15, 12);
+
+    public ShakerBlock() {
+        super(Properties.of().strength(0.6F).sound(SoundType.METAL).noOcclusion());
+        registerDefaultState(stateDefinition.any().setValue(OPEN, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(OPEN);
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return state.getValue(OPEN) ? OPEN_SHAPE : CLOSED_SHAPE;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ShakerBlockEntity(pos, state);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        if (held.isEmpty()) {
+            if (hand != InteractionHand.MAIN_HAND || !player.getOffhandItem().isEmpty()) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide) {
+                boolean opening = !state.getValue(OPEN);
+                level.setBlockAndUpdate(pos, state.setValue(OPEN, opening));
+                level.playSound(null, pos, opening ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE,
+                        SoundSource.BLOCKS, 0.35F, 1.3F);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        if (!FluidUtil.getFluidHandler(held).isPresent()) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (state.getValue(OPEN)) {
+            FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(tank ->
+                    player.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(inventory -> {
+                        FluidActionResult transfer = FluidUtil.getFluidContained(held).isPresent()
+                                ? FluidUtil.tryEmptyContainerAndStow(held, tank, inventory, Integer.MAX_VALUE, player, true)
+                                : FluidUtil.tryFillContainerAndStow(held, tank, inventory, Integer.MAX_VALUE, player, true);
+                        if (transfer.isSuccess()) {
+                            player.setItemInHand(hand, transfer.getResult());
+                        }
+                    }));
+        }
+        return InteractionResult.CONSUME;
+    }
+}

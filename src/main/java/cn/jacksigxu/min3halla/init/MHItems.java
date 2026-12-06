@@ -24,6 +24,8 @@ public class MHItems {
             () -> new BlockItem(MHBlocks.BTC_FILLING_MACHINE.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> SHAKER_POT = ITEMS.register("shaker_pot", ShakerPot::new);
+    public static final RegistryObject<Item> SHAKER = ITEMS.register("shaker",
+            () -> new ShakerItem(MHBlocks.SHAKER.get()));
     public static final RegistryObject<Item> WINE_GLASS = ITEMS.register("wine_glass", () -> new Item(new Item.Properties().stacksTo(16)));
 
     public static final RegistryObject<Item> ADELHYDE = ITEMS.register("adelhyde", Adelhyde::new);
