@@ -6,6 +6,8 @@
   "menu.min3halla.drink_mixer": "QT-SIS调饮台",
   "item.min3halla.shaker_pot": "雪克壶",
   "block.min3halla.shaker": "雪克壶",
+  "block.min3halla.measuring_cup": "量杯",
+  "tooltip.min3halla.measuring_cup.fluid": "%s（%s/%s mB）",
   "des.min3halla.shaker_pot.mix": "调制",
   "des.min3halla.shaker_pot.blend": "调和",
   "des.min3halla.shaker_pot.finished": "已完成",

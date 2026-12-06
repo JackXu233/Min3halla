@@ -1,10 +1,7 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
-import cn.jacksigxu.min3halla.block.entity.DrinkMixerBlockEntity;
-import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
-import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
+import cn.jacksigxu.min3halla.block.entity.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -20,6 +17,9 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<ShakerBlockEntity>> SHAKER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("shaker_block_entity",
                     () -> BlockEntityType.Builder.of(ShakerBlockEntity::new, MHBlocks.SHAKER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<MeasuringCupBlockEntity>> MEASURING_CUP_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("measuring_cup_block_entity",
+                    () -> BlockEntityType.Builder.of(MeasuringCupBlockEntity::new, MHBlocks.MEASURING_CUP.get()).build(null));
     public static final RegistryObject<BlockEntityType<FermentBarrelBlockEntity>> FERMENT_BARREL_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("ferment_barrel_block_entity",
                     () -> BlockEntityType.Builder.of(FermentBarrelBlockEntity::new, MHBlocks.FERMENT_BARREL.get()).build(null));

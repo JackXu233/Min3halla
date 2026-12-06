@@ -19,6 +19,7 @@ public class MHBlocks {
 
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);
     public static final RegistryObject<Block> SHAKER = BLOCKS.register("shaker", ShakerBlock::new);
+    public static final RegistryObject<Block> MEASURING_CUP = BLOCKS.register("measuring_cup", MeasuringCupBlock::new);
     public static final RegistryObject<Block> FERMENT_BARREL = BLOCKS.register("ferment_barrel", FermentBarrelBlock::new);
     public static final RegistryObject<Block> BTC_FILLING_MACHINE = BLOCKS.register("btc_filling_machine", BTCFillingMachineBlock::new);
 

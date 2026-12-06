@@ -15,12 +15,8 @@ import java.io.InputStream;
 import java.util.EnumMap;
 import java.util.Map;
 
-public final class ShakerModels {
-    private static final RenderType RENDER_TYPE = RenderType.entityCutoutNoCull(MHMod.loc("textures/bedrock/block/shaker_pot.png"));
+public final class MHBedrockModels {
     private static Map<Variant, BedrockModel> models = Map.of();
-
-    private ShakerModels() {
-    }
 
     public static void reload(ResourceManager resources) {
         Map<Variant, BedrockModel> loaded = new EnumMap<>(Variant.class);
@@ -29,7 +25,7 @@ public final class ShakerModels {
                 BedrockModelPOJO geometry = RawResourceLoaders.CLIENT_ONLY_LOADER.load(stream, BedrockModelPOJO.class);
                 loaded.put(variant, new BedrockModel(geometry));
             } catch (IOException | RuntimeException exception) {
-                throw new IllegalStateException("Failed to load shaker model " + variant.location, exception);
+                throw new IllegalStateException("Failed to load Bedrock model " + variant.location, exception);
             }
         }
         models = loaded;
@@ -38,19 +34,22 @@ public final class ShakerModels {
     public static void render(Variant variant, PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay) {
         BedrockModel model = models.get(variant);
         if (model != null) {
-            model.renderToBuffer(poseStack, buffers.getBuffer(RENDER_TYPE), packedLight, packedOverlay);
+            model.renderToBuffer(poseStack, buffers.getBuffer(variant.renderType), packedLight, packedOverlay);
         }
     }
 
     public enum Variant {
-        CLOSED("default"),
-        OPEN_BLOCK("open"),
-        OPEN_HAND("open_hand");
+        CLOSED("shaker_pot_default", "shaker_pot"),
+        OPEN_BLOCK("shaker_pot_open", "shaker_pot"),
+        OPEN_HAND("shaker_pot_open_hand", "shaker_pot"),
+        MEASURING_CUP("measuring_cup", "measuring_cup");
 
         private final ResourceLocation location;
+        private final RenderType renderType;
 
-        Variant(String name) {
-            location = MHMod.loc("models/bedrock/block/shaker_pot_" + name + ".geo.json");
+        Variant(String model, String texture) {
+            location = MHMod.loc("models/bedrock/block/" + model + ".geo.json");
+            renderType = RenderType.entityCutoutNoCull(MHMod.loc("textures/bedrock/block/" + texture + ".png"));
         }
     }
 }

@@ -13,12 +13,12 @@ public class ShakerBlockRenderer implements BlockEntityRenderer<ShakerBlockEntit
     public void render(ShakerBlockEntity shaker, float partialTick, PoseStack poseStack, MultiBufferSource buffers,
                        int packedLight, int packedOverlay) {
         BlockState state = shaker.getBlockState();
-        ShakerModels.Variant variant = state.getValue(ShakerBlock.OPEN)
-                ? ShakerModels.Variant.OPEN_BLOCK : ShakerModels.Variant.CLOSED;
+        MHBedrockModels.Variant variant = state.getValue(ShakerBlock.OPEN)
+                ? MHBedrockModels.Variant.OPEN_BLOCK : MHBedrockModels.Variant.CLOSED;
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.getValue(ShakerBlock.FACING).toYRot()));
-        ShakerModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
+        MHBedrockModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
         poseStack.popPose();
     }
 }

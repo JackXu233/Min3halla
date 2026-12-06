@@ -20,11 +20,11 @@ public class ShakerItemRenderer extends BlockEntityWithoutLevelRenderer {
             case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND -> true;
             default -> false;
         };
-        ShakerModels.Variant variant = held && ShakerItem.isOpen(stack)
-                ? ShakerModels.Variant.OPEN_HAND : ShakerModels.Variant.CLOSED;
+        MHBedrockModels.Variant variant = held && ShakerItem.isOpen(stack)
+                ? MHBedrockModels.Variant.OPEN_HAND : MHBedrockModels.Variant.CLOSED;
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
-        ShakerModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
+        MHBedrockModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
         poseStack.popPose();
     }
 }

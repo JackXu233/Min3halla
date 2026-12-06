@@ -6,6 +6,8 @@
   "menu.min3halla.drink_mixer": "QT-SIS Drink Mixer",
   "item.min3halla.shaker_pot": "Shaker Pot",
   "block.min3halla.shaker": "Shaker",
+  "block.min3halla.measuring_cup": "Measuring Cup",
+  "tooltip.min3halla.measuring_cup.fluid": "%s (%s/%s mB)",
   "des.min3halla.shaker_pot.mix": "Mix",
   "des.min3halla.shaker_pot.blend": "Blend",
   "des.min3halla.shaker_pot.finished": "Finished",
