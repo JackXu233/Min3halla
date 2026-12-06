@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidUtil;
 
 public class MeasuringCupRenderer extends BlockEntityWithoutLevelRenderer implements BlockEntityRenderer<MeasuringCupBlockEntity> {
     public MeasuringCupRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
@@ -24,6 +25,7 @@ public class MeasuringCupRenderer extends BlockEntityWithoutLevelRenderer implem
         poseStack.translate(0.5, 0, 0.5);
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - cup.getBlockState().getValue(MeasuringCupBlock.FACING).toYRot()));
         MHBedrockModels.render(MHBedrockModels.Variant.MEASURING_CUP, poseStack, buffers, packedLight, packedOverlay);
+        MeasuringCupFluidRenderer.render(cup.getFluid(), poseStack, buffers, packedLight, packedOverlay);
         poseStack.popPose();
     }
 
@@ -33,6 +35,8 @@ public class MeasuringCupRenderer extends BlockEntityWithoutLevelRenderer implem
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
         MHBedrockModels.render(MHBedrockModels.Variant.MEASURING_CUP, poseStack, buffers, packedLight, packedOverlay);
+        FluidUtil.getFluidHandler(stack).ifPresent(tank ->
+                MeasuringCupFluidRenderer.render(tank.getFluidInTank(0), poseStack, buffers, packedLight, packedOverlay));
         poseStack.popPose();
     }
 }

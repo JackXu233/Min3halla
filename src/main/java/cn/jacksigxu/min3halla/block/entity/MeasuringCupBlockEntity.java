@@ -5,7 +5,9 @@ import cn.jacksigxu.min3halla.init.MHItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
@@ -33,7 +35,7 @@ public class MeasuringCupBlockEntity extends BlockEntity {
 
         @Override
         protected void onContentsChanged() {
-            setChanged();
+            fluidChanged();
         }
     };
     private LazyOptional<IFluidHandler> fluidCapability = LazyOptional.of(() -> tank);
@@ -46,6 +48,10 @@ public class MeasuringCupBlockEntity extends BlockEntity {
         return level != null && !level.isClientSide && !isRemoved();
     }
 
+    public FluidStack getFluid() {
+        return tank.getFluid().copy();
+    }
+
     public ItemStack asItemStack() {
         ItemStack stack = new ItemStack(MHItems.MEASURING_CUP.get());
         if (!tank.isEmpty()) {
@@ -56,7 +62,17 @@ public class MeasuringCupBlockEntity extends BlockEntity {
 
     public void restoreFluid(FluidStack fluid) {
         tank.setFluid(new FluidStack(fluid, Math.min(fluid.getAmount(), CAPACITY)));
+        fluidChanged();
+    }
+
+    private void fluidChanged() {
         setChanged();
+        if (canTransfer()) {
+            BlockState state = getBlockState();
+            if (level != null) {
+                level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+            }
+        }
     }
 
     private void saveFluid(CompoundTag tag) {
@@ -76,6 +92,19 @@ public class MeasuringCupBlockEntity extends BlockEntity {
         super.load(tag);
         FluidStack fluid = FluidStack.loadFluidStackFromNBT(tag.getCompound(FluidHandlerItemStack.FLUID_NBT_KEY));
         tank.setFluid(new FluidStack(fluid, Math.min(fluid.getAmount(), CAPACITY)));
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        // Send the key even when the tank is empty so a drain clears the client's liquid surface.
+        tag.put(FluidHandlerItemStack.FLUID_NBT_KEY, tank.writeToNBT(new CompoundTag()));
+        return tag;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
