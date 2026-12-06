@@ -23,7 +23,7 @@ public class ShakerItemRenderer extends BlockEntityWithoutLevelRenderer {
         ShakerModels.Variant variant = held && ShakerItem.isOpen(stack)
                 ? ShakerModels.Variant.OPEN_HAND : ShakerModels.Variant.CLOSED;
         poseStack.pushPose();
-        poseStack.translate(0.5, 0, 0.5);
+        poseStack.translate(0.5, 0.5, 0.5);
         ShakerModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
         poseStack.popPose();
     }
