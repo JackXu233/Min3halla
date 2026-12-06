@@ -26,6 +26,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         evenSimplerBlockItem(MHBlocks.BTC_FILLING_MACHINE);
         withExistingParent(MHItems.SHAKER.getId().getPath(), modLoc("displaysettings/shaker"));
         withExistingParent(MHItems.MEASURING_CUP.getId().getPath(), modLoc("displaysettings/measuring_cup"));
+        withExistingParent(MHItems.ICE_SHOVEL.getId().getPath(), modLoc("displaysettings/ice_shovel"));
 
         simpleItem(MHItems.ADELHYDE);
         simpleItem(MHItems.BRONSON_EXTRACT);

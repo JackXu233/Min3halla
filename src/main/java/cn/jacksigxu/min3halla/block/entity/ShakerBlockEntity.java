@@ -102,6 +102,11 @@ public class ShakerBlockEntity extends BlockEntity {
         return level != null && !level.isClientSide && !isRemoved() && getBlockState().getValue(ShakerBlock.OPEN);
     }
 
+    /** Drops one ice cube into the ice slot. Returns whether the ice was accepted. */
+    public boolean tryAddIce() {
+        return items.insertItem(ICE_SLOT, new ItemStack(Items.ICE), false).isEmpty();
+    }
+
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
         if (!isRemoved() && side != Direction.DOWN) {

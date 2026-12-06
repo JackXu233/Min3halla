@@ -5,6 +5,7 @@ import cn.jacksigxu.min3halla.client.renderer.MHBedrockModels;
 import cn.jacksigxu.min3halla.client.renderer.MeasuringCupRenderer;
 import cn.jacksigxu.min3halla.client.renderer.ShakerBlockRenderer;
 import cn.jacksigxu.min3halla.client.resource.BedrockDrinkResources;
+import cn.jacksigxu.min3halla.client.resource.BedrockItemResources;
 import cn.jacksigxu.min3halla.client.tooltip.ClientImageTooltip;
 import cn.jacksigxu.min3halla.client.tooltip.ImageTooltip;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
@@ -32,6 +33,7 @@ public class ClientRenderHandler {
         ResourceManagerReloadListener bedrockModels = MHBedrockModels::reload;
         event.registerReloadListener(bedrockModels);
         event.registerReloadListener(BedrockDrinkResources.INSTANCE);
+        event.registerReloadListener(BedrockItemResources.INSTANCE);
     }
 
     @SubscribeEvent

@@ -1,0 +1,63 @@
+{
+	"format_version": "1.21.110",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 1.5,
+				"visible_bounds_offset": [0, 0.25, 0]
+			},
+			"bones": [
+				{
+					"name": "main",
+					"pivot": [0.5, -0.12132, -3.91421],
+					"cubes": [
+						{"origin": [-2, -0.62132, -2.82843], "size": [1, 1, 1.41422], "inflate": 0.005, "pivot": [0.5, -0.12132, -3.91421], "rotation": [45, 0, 0], "uv": [8, 15]},
+						{"origin": [-2, 0, -3.5], "size": [4, 1, 6], "uv": [0, 0]},
+						{"origin": [-2, 1, 1.5], "size": [4, 1, 1], "uv": [0, 13]},
+						{"origin": [-0.5, 0.5, 2.5], "size": [1, 1, 1], "pivot": [0, 1, 4.5], "rotation": [0, 0, -45], "uv": [12, 17]},
+						{"origin": [-1, 0, 3.5], "size": [2, 2, 4], "pivot": [0, 1, 4.5], "rotation": [0, 0, -45], "uv": [0, 7]},
+						{"origin": [1, 1, -2.5], "size": [1, 1, 4], "uv": [12, 12]},
+						{"origin": [1, -0.62132, -2.82843], "size": [1, 1, 1.41422], "inflate": 0.005, "pivot": [3.5, -0.12132, -3.91421], "rotation": [45, 0, 0], "uv": [8, 17]},
+						{"origin": [-2, 1, -2.5], "size": [1, 1, 4], "uv": [12, 7]}
+					]
+				},
+				{
+					"name": "ice",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "bone",
+					"parent": "ice",
+					"pivot": [0.1, 2, 0.5],
+					"cubes": [
+						{"origin": [-0.9, 3, -0.5], "size": [2, -2, 2], "inflate": 0.003, "uv": [2, 23]},
+						{"origin": [-0.9, 1, -0.5], "size": [2, 2, 2], "inflate": -0.005, "uv": [0, 15]}
+					]
+				},
+				{
+					"name": "bone2",
+					"parent": "ice",
+					"pivot": [0.1, 2, -1.5],
+					"cubes": [
+						{"origin": [-0.9, 3, -2.5], "size": [2, -2, 2], "inflate": 0.003, "uv": [2, 23]},
+						{"origin": [-0.9, 1, -2.5], "size": [2, 2, 2], "inflate": -0.005, "uv": [0, 15]}
+					]
+				},
+				{
+					"name": "bone3",
+					"parent": "ice",
+					"pivot": [0.1, 4, -0.5],
+					"rotation": [0, -22.5, 0],
+					"cubes": [
+						{"origin": [-0.9, 5, -1.5], "size": [2, -2, 2], "inflate": 0.003, "uv": [2, 23]},
+						{"origin": [-0.9, 3, -1.5], "size": [2, 2, 2], "inflate": -0.005, "uv": [0, 15]}
+					]
+				}
+			]
+		}
+	]
+}

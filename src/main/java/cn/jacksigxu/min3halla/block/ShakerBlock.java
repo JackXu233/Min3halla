@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.block;
 
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
+import cn.jacksigxu.min3halla.item.IceShovelItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -86,6 +87,17 @@ public class ShakerBlock extends Block implements EntityBlock {
                 level.setBlockAndUpdate(pos, state.setValue(OPEN, opening));
                 level.playSound(null, pos, opening ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE,
                         SoundSource.BLOCKS, 0.35F, 1.3F);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        if (held.getItem() instanceof IceShovelItem) {
+            if (!IceShovelItem.isFilled(held) || !state.getValue(OPEN)) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker && shaker.tryAddIce()) {
+                IceShovelItem.setFilled(held, false);
+                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6F, 1.4F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
