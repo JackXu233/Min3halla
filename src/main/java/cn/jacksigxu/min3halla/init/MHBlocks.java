@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.init;
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.block.*;
 import cn.jacksigxu.min3halla.block.drink.BasicDrinkBlock;
+import cn.jacksigxu.min3halla.block.drink.BedrockDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.MutableAlcoholDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import net.minecraft.world.level.block.Block;
@@ -78,7 +79,7 @@ public class MHBlocks {
     public static final RegistryObject<Block> SPARKLE_STAR_BLOCK = BLOCKS.register("sparkle_star",
             () -> new MutableAlcoholDrinkBlock(Block.box(4, 0, 4, 12, 16, 12), Block.box(1, 0, 1, 15, 24, 15)));
     public static final RegistryObject<Block> SUGAR_RUSH_BLOCK = BLOCKS.register("sugar_rush",
-            () -> new MutableAlcoholDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
+            () -> new BedrockDrinkBlock(MHBlockShapes.BAD_TOUCH, MHBlockShapes.BAD_TOUCH_BIG));
     public static final RegistryObject<Block> SUNSHINE_CLOUD_BLOCK = BLOCKS.register("sunshine_cloud",
             () -> new MutableAlcoholDrinkBlock(Block.box(3, 0, 3, 13, 9, 13), Block.box(0.5, 0, 0.5, 15.5, 13.5, 15.5)));
     public static final RegistryObject<Block> SUPLEX_BLOCK = BLOCKS.register("suplex",
