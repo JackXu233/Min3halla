@@ -43,6 +43,7 @@ public final class MHBedrockModels {
         OPEN_BLOCK("shaker_pot_open", "shaker_pot"),
         OPEN_HAND("shaker_pot_open_hand", "shaker_pot"),
         MEASURING_CUP("measuring_cup", "measuring_cup"),
+        JIGGER("jigger", "jigger"),
         INGREDIENT_TANK("ingredient_tank", "ingredient_tank");
 
         private final ResourceLocation location;

@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.block;
 
 import cn.jacksigxu.min3halla.block.entity.MeasuringCupBlockEntity;
+import cn.jacksigxu.min3halla.block.entity.SingleFluidBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -32,7 +33,11 @@ public class MeasuringCupBlock extends Block implements EntityBlock, LiquidBlock
     private static final VoxelShape SHAPE = box(4, 0, 4, 12, 11, 12);
 
     public MeasuringCupBlock() {
-        super(Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion());
+        this(Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion());
+    }
+
+    protected MeasuringCupBlock(Properties properties) {
+        super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -83,7 +88,7 @@ public class MeasuringCupBlock extends Block implements EntityBlock, LiquidBlock
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MeasuringCupBlockEntity cup) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof SingleFluidBlockEntity cup) {
             FluidUtil.getFluidContained(stack).ifPresent(cup::restoreFluid);
         }
     }
@@ -93,7 +98,7 @@ public class MeasuringCupBlock extends Block implements EntityBlock, LiquidBlock
         if (!player.isShiftKeyDown() || !player.getItemInHand(hand).isEmpty()) {
             return InteractionResult.PASS;
         }
-        if (!(level.getBlockEntity(pos) instanceof MeasuringCupBlockEntity cup)) {
+        if (!(level.getBlockEntity(pos) instanceof SingleFluidBlockEntity cup)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {

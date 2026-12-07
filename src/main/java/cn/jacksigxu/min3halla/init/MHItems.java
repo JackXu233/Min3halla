@@ -28,6 +28,7 @@ public class MHItems {
             () -> new ShakerItem(MHBlocks.SHAKER.get()));
     public static final RegistryObject<Item> MEASURING_CUP = ITEMS.register("measuring_cup",
             () -> new MeasuringCupItem(MHBlocks.MEASURING_CUP.get()));
+    public static final RegistryObject<Item> JIGGER = ITEMS.register("jigger", () -> new JiggerItem(MHBlocks.JIGGER.get()));
     public static final RegistryObject<Item> INGREDIENT_TANK = ITEMS.register("ingredient_tank",
             () -> new IngredientTankItem(MHBlocks.INGREDIENT_TANK.get()));
     public static final RegistryObject<Item> ICE_SHOVEL = ITEMS.register("ice_shovel", IceShovelItem::new);

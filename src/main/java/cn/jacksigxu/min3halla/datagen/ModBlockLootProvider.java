@@ -4,6 +4,7 @@ import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.init.MHBlocks;
+import cn.jacksigxu.min3halla.item.JiggerItem;
 import cn.jacksigxu.min3halla.loot.SetAlcoholNbtFunction;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -39,6 +40,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 BlockItem.BLOCK_ENTITY_TAG + "." + ShakerBlockEntity.CONTENTS_TAG);
         this.dropWithBlockEntityNbt(MHBlocks.MEASURING_CUP.get(), FluidHandlerItemStack.FLUID_NBT_KEY,
                 FluidHandlerItemStack.FLUID_NBT_KEY);
+        this.dropWithBlockEntityNbt(MHBlocks.JIGGER.get(), FluidHandlerItemStack.FLUID_NBT_KEY,
+                FluidHandlerItemStack.FLUID_NBT_KEY, JiggerItem.SMALL_END_TAG);
         this.dropWithBlockEntityNbt(MHBlocks.INGREDIENT_TANK.get(), FluidHandlerItemStack.FLUID_NBT_KEY,
                 FluidHandlerItemStack.FLUID_NBT_KEY);
         this.dropSelf(MHBlocks.FERMENT_BARREL.get());
@@ -94,9 +97,12 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.ERROR_DRINK_BLOCK.get());
     }
 
-    private void dropWithBlockEntityNbt(Block block, String source, String target) {
+    private void dropWithBlockEntityNbt(Block block, String source, String target, String... additionalKeys) {
         var copy = CopyNbtFunction.copyData(ContextNbtProvider.BLOCK_ENTITY)
                 .copy(source, target, CopyNbtFunction.MergeStrategy.REPLACE);
+        for (String key : additionalKeys) {
+            copy.copy(key, key, CopyNbtFunction.MergeStrategy.REPLACE);
+        }
         var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                 .add(LootItem.lootTableItem(block).apply(copy));
         this.add(block, LootTable.lootTable().withPool(this.applyExplosionCondition(block, pool)));

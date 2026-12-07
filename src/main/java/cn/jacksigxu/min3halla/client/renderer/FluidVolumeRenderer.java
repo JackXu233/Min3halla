@@ -18,18 +18,34 @@ public final class FluidVolumeRenderer {
     private static final RenderType RENDER_TYPE = RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS);
 
     public static void render(FluidStack fluid, Volume volume, PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        LiquidVertices vertices = fluidVertices(fluid, poseStack, buffers, packedLight, packedOverlay);
+        if (vertices != null) {
+            renderVolume(vertices, volume, fluid.getAmount());
+        }
+    }
+
+    public static void renderSurface(FluidStack fluid, float halfWidth, float height, PoseStack poseStack,
+                                     MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        LiquidVertices vertices = fluidVertices(fluid, poseStack, buffers, packedLight, packedOverlay);
+        if (vertices != null) {
+            renderTop(vertices, halfWidth, height);
+        }
+    }
+
+    private static LiquidVertices fluidVertices(FluidStack fluid, PoseStack poseStack, MultiBufferSource buffers,
+                                               int packedLight, int packedOverlay) {
         if (fluid.isEmpty()) {
-            return;
+            return null;
         }
 
         IClientFluidTypeExtensions appearance = IClientFluidTypeExtensions.of(fluid.getFluid());
         ResourceLocation texture = appearance.getStillTexture(fluid);
         if (texture == null) {
-            return;
+            return null;
         }
         int light = LightTexture.pack(Math.max(LightTexture.block(packedLight), fluid.getFluid().getFluidType().getLightLevel(fluid)),
                 LightTexture.sky(packedLight));
-        render(texture, appearance.getTintColor(fluid), fluid.getAmount(), volume, poseStack, buffers, light, packedOverlay);
+        return liquidVertices(texture, appearance.getTintColor(fluid), poseStack, buffers, light, packedOverlay);
     }
 
     public static void render(ResourceLocation texture, int tint, int amount, Volume volume, PoseStack poseStack,
@@ -37,9 +53,13 @@ public final class FluidVolumeRenderer {
         if (amount <= 0) {
             return;
         }
+        renderVolume(liquidVertices(texture, tint, poseStack, buffers, packedLight, packedOverlay), volume, amount);
+    }
+
+    private static LiquidVertices liquidVertices(ResourceLocation texture, int tint, PoseStack poseStack,
+                                                 MultiBufferSource buffers, int packedLight, int packedOverlay) {
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
-        var vertices = new LiquidVertices(poseStack.last(), sprite.wrap(buffers.getBuffer(RENDER_TYPE)), tint, packedLight, packedOverlay);
-        renderVolume(vertices, volume, amount);
+        return new LiquidVertices(poseStack.last(), sprite.wrap(buffers.getBuffer(RENDER_TYPE)), tint, packedLight, packedOverlay);
     }
 
     private static void renderVolume(LiquidVertices vertices, Volume volume, int amount) {
@@ -47,17 +67,20 @@ public final class FluidVolumeRenderer {
         float top = Mth.lerp(ratio, volume.bottom(), volume.full());
         float min = -volume.halfWidth();
         float max = volume.halfWidth();
-        float width = max - min;
-
-        vertices.vertex(Direction.UP, min, top, max, 0, width);
-        vertices.vertex(Direction.UP, max, top, max, width, width);
-        vertices.vertex(Direction.UP, max, top, min, width, 0);
-        vertices.vertex(Direction.UP, min, top, min, 0, 0);
+        renderTop(vertices, max, top);
 
         vertices.side(Direction.NORTH, min, min, max, min, volume, top);
         vertices.side(Direction.EAST, max, min, max, max, volume, top);
         vertices.side(Direction.SOUTH, max, max, min, max, volume, top);
         vertices.side(Direction.WEST, min, max, min, min, volume, top);
+    }
+
+    private static void renderTop(LiquidVertices vertices, float halfWidth, float height) {
+        float width = 2 * halfWidth;
+        vertices.vertex(Direction.UP, -halfWidth, height, halfWidth, 0, width);
+        vertices.vertex(Direction.UP, halfWidth, height, halfWidth, width, width);
+        vertices.vertex(Direction.UP, halfWidth, height, -halfWidth, width, 0);
+        vertices.vertex(Direction.UP, -halfWidth, height, -halfWidth, 0, 0);
     }
 
     public record Volume(int capacity, float halfWidth, float bottom, float full) {

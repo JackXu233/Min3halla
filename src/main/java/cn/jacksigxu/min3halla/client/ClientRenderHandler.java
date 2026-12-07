@@ -22,6 +22,8 @@ public class ClientRenderHandler {
         event.registerBlockEntityRenderer(MHBlockEntityTypes.SHAKER_BLOCK_ENTITY.get(), context -> new ShakerBlockRenderer());
         event.registerBlockEntityRenderer(MHBlockEntityTypes.MEASURING_CUP_BLOCK_ENTITY.get(),
                 context -> new MeasuringCupRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
+        event.registerBlockEntityRenderer(MHBlockEntityTypes.JIGGER_BLOCK_ENTITY.get(),
+                context -> new JiggerRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.INGREDIENT_TANK_BLOCK_ENTITY.get(),
                 context -> new IngredientTankRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.BEDROCK_DRINK_BLOCK_ENTITY.get(), context -> new BedrockDrinkRenderer());

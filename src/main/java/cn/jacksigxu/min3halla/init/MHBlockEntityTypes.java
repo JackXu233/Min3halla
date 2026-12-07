@@ -22,6 +22,9 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<MeasuringCupBlockEntity>> MEASURING_CUP_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("measuring_cup_block_entity",
                     () -> BlockEntityType.Builder.of(MeasuringCupBlockEntity::new, MHBlocks.MEASURING_CUP.get()).build(null));
+    public static final RegistryObject<BlockEntityType<JiggerBlockEntity>> JIGGER_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("jigger_block_entity",
+                    () -> BlockEntityType.Builder.of(JiggerBlockEntity::new, MHBlocks.JIGGER.get()).build(null));
     public static final RegistryObject<BlockEntityType<IngredientTankBlockEntity>> INGREDIENT_TANK_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("ingredient_tank_block_entity",
                     () -> BlockEntityType.Builder.of(IngredientTankBlockEntity::new, MHBlocks.INGREDIENT_TANK.get()).build(null));
