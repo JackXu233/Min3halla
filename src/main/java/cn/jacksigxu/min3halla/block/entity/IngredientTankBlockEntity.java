@@ -32,17 +32,20 @@ public class IngredientTankBlockEntity extends SingleFluidBlockEntity {
         setChanged();
     }
 
-    public void drawInto(IFluidHandler destination) {
+    public int drawInto(IFluidHandler destination) {
         if (level == null || level.isClientSide || isRemoved()) {
-            return;
+            return 0;
         }
         long tick = level.getGameTime();
         if (tick != lastDrawTick) {
             lastDrawTick = tick;
             drawnThisTick = 0;
         }
-        getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(source ->
-                drawnThisTick += FluidPouring.transfer(source, destination, getDrawRate() - drawnThisTick));
+        return getCapability(ForgeCapabilities.FLUID_HANDLER).map(source -> {
+            int transferred = FluidPouring.transfer(source, destination, getDrawRate() - drawnThisTick);
+            drawnThisTick += transferred;
+            return transferred;
+        }).orElse(0);
     }
 
     @Override

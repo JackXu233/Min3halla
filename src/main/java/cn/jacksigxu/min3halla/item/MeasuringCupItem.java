@@ -79,7 +79,13 @@ public class MeasuringCupItem extends BlockItem {
             player.stopUsingItem();
             return;
         }
-        FluidUtil.getFluidHandler(stack).ifPresent(tank::drawInto);
+        FluidUtil.getFluidHandler(stack).ifPresent(cup -> {
+            if (tank.drawInto(cup) > 0) {
+                var fluid = cup.getFluidInTank(0);
+                player.displayClientMessage(Component.translatable("subtitle.min3halla.measuring_cup.drawing",
+                        fluid.getDisplayName(), fluid.getAmount(), cup.getTankCapacity(0)), true);
+            }
+        });
     }
 
     private static boolean isPlacing(UseOnContext context) {
