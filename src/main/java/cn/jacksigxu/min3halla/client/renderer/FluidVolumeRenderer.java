@@ -1,6 +1,5 @@
 package cn.jacksigxu.min3halla.client.renderer;
 
-import cn.jacksigxu.min3halla.block.entity.MeasuringCupBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -15,17 +14,10 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.fluids.FluidStack;
 
-public final class MeasuringCupFluidRenderer {
+public final class FluidVolumeRenderer {
     private static final RenderType RENDER_TYPE = RenderType.entityTranslucentCull(InventoryMenu.BLOCK_ATLAS);
 
-    private static final float HALF_WIDTH = 3.0F / 16;
-    private static final float LOWER_EDGE = -HALF_WIDTH;
-    private static final float UPPER_EDGE = HALF_WIDTH;
-    private static final float WIDTH = 2 * HALF_WIDTH;
-    private static final float BOTTOM = 1.0F / 16;
-    private static final float FULL = 10.5F / 16;
-
-    public static void render(FluidStack fluid, PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay) {
+    public static void render(FluidStack fluid, Volume volume, PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay) {
         if (fluid.isEmpty()) {
             return;
         }
@@ -40,33 +32,41 @@ public final class MeasuringCupFluidRenderer {
                 LightTexture.sky(packedLight));
         var vertices = new LiquidVertices(poseStack.last(), sprite.wrap(buffers.getBuffer(RENDER_TYPE)),
                 appearance.getTintColor(fluid), light, packedOverlay);
-        renderVolume(vertices, fluid.getAmount());
+        renderVolume(vertices, volume, fluid.getAmount());
     }
 
-    private static void renderVolume(LiquidVertices vertices, int amount) {
-        float ratio = Mth.clamp(amount / (float) MeasuringCupBlockEntity.CAPACITY, 0.0F, 1.0F);
-        float top = Mth.lerp(ratio, BOTTOM, FULL);
+    private static void renderVolume(LiquidVertices vertices, Volume volume, int amount) {
+        float ratio = Mth.clamp(amount / (float) volume.capacity(), 0.0F, 1.0F);
+        float top = Mth.lerp(ratio, volume.bottom(), volume.full());
+        float min = -volume.halfWidth();
+        float max = volume.halfWidth();
+        float width = max - min;
 
-        vertices.vertex(Direction.UP, LOWER_EDGE, top, UPPER_EDGE, 0, WIDTH);
-        vertices.vertex(Direction.UP, UPPER_EDGE, top, UPPER_EDGE, WIDTH, WIDTH);
-        vertices.vertex(Direction.UP, UPPER_EDGE, top, LOWER_EDGE, WIDTH, 0);
-        vertices.vertex(Direction.UP, LOWER_EDGE, top, LOWER_EDGE, 0, 0);
+        vertices.vertex(Direction.UP, min, top, max, 0, width);
+        vertices.vertex(Direction.UP, max, top, max, width, width);
+        vertices.vertex(Direction.UP, max, top, min, width, 0);
+        vertices.vertex(Direction.UP, min, top, min, 0, 0);
 
-        vertices.side(Direction.NORTH, LOWER_EDGE, LOWER_EDGE, UPPER_EDGE, LOWER_EDGE, top);
-        vertices.side(Direction.EAST, UPPER_EDGE, LOWER_EDGE, UPPER_EDGE, UPPER_EDGE, top);
-        vertices.side(Direction.SOUTH, UPPER_EDGE, UPPER_EDGE, LOWER_EDGE, UPPER_EDGE, top);
-        vertices.side(Direction.WEST, LOWER_EDGE, UPPER_EDGE, LOWER_EDGE, LOWER_EDGE, top);
+        vertices.side(Direction.NORTH, min, min, max, min, volume, top);
+        vertices.side(Direction.EAST, max, min, max, max, volume, top);
+        vertices.side(Direction.SOUTH, max, max, min, max, volume, top);
+        vertices.side(Direction.WEST, min, max, min, min, volume, top);
+    }
+
+    public record Volume(int capacity, float halfWidth, float bottom, float full) {
     }
 
     private record LiquidVertices(PoseStack.Pose pose, VertexConsumer consumer, int tint, int light, int overlay) {
-        private void side(Direction direction, float x0, float z0, float x1, float z1, float top) {
+        private void side(Direction direction, float x0, float z0, float x1, float z1, Volume volume, float top) {
             // Crop the side texture as the level changes so a small amount does not squash a full sprite.
-            float bottomV = FULL - BOTTOM;
-            float topV = FULL - top;
-            vertex(direction, x0, BOTTOM, z0, 0, bottomV);
+            float bottom = volume.bottom();
+            float width = 2 * volume.halfWidth();
+            float bottomV = volume.full() - bottom;
+            float topV = volume.full() - top;
+            vertex(direction, x0, bottom, z0, 0, bottomV);
             vertex(direction, x0, top, z0, 0, topV);
-            vertex(direction, x1, top, z1, WIDTH, topV);
-            vertex(direction, x1, BOTTOM, z1, WIDTH, bottomV);
+            vertex(direction, x1, top, z1, width, topV);
+            vertex(direction, x1, bottom, z1, width, bottomV);
         }
 
         private void vertex(Direction direction, float x, float y, float z, float u, float v) {

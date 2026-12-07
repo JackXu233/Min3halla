@@ -1,9 +1,6 @@
 package cn.jacksigxu.min3halla.client;
 
-import cn.jacksigxu.min3halla.client.renderer.BedrockDrinkRenderer;
-import cn.jacksigxu.min3halla.client.renderer.MHBedrockModels;
-import cn.jacksigxu.min3halla.client.renderer.MeasuringCupRenderer;
-import cn.jacksigxu.min3halla.client.renderer.ShakerBlockRenderer;
+import cn.jacksigxu.min3halla.client.renderer.*;
 import cn.jacksigxu.min3halla.client.resource.BedrockDrinkResources;
 import cn.jacksigxu.min3halla.client.resource.BedrockItemResources;
 import cn.jacksigxu.min3halla.client.tooltip.ClientImageTooltip;
@@ -25,6 +22,8 @@ public class ClientRenderHandler {
         event.registerBlockEntityRenderer(MHBlockEntityTypes.SHAKER_BLOCK_ENTITY.get(), context -> new ShakerBlockRenderer());
         event.registerBlockEntityRenderer(MHBlockEntityTypes.MEASURING_CUP_BLOCK_ENTITY.get(),
                 context -> new MeasuringCupRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
+        event.registerBlockEntityRenderer(MHBlockEntityTypes.INGREDIENT_TANK_BLOCK_ENTITY.get(),
+                context -> new IngredientTankRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.BEDROCK_DRINK_BLOCK_ENTITY.get(), context -> new BedrockDrinkRenderer());
     }
 

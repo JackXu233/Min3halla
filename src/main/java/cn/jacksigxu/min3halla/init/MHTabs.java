@@ -23,6 +23,7 @@ public class MHTabs {
                 pOutput.accept(MHItems.SHAKER_POT.get());
                 pOutput.accept(MHItems.SHAKER.get());
                 pOutput.accept(MHItems.MEASURING_CUP.get());
+                pOutput.accept(MHItems.INGREDIENT_TANK.get());
                 pOutput.accept(MHItems.ICE_SHOVEL.get());
                 pOutput.accept(MHItems.WINE_GLASS.get());
                 pOutput.accept(MHItems.ADELHYDE.get());

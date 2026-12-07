@@ -39,6 +39,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 BlockItem.BLOCK_ENTITY_TAG + "." + ShakerBlockEntity.CONTENTS_TAG);
         this.dropWithBlockEntityNbt(MHBlocks.MEASURING_CUP.get(), FluidHandlerItemStack.FLUID_NBT_KEY,
                 FluidHandlerItemStack.FLUID_NBT_KEY);
+        this.dropWithBlockEntityNbt(MHBlocks.INGREDIENT_TANK.get(), FluidHandlerItemStack.FLUID_NBT_KEY,
+                FluidHandlerItemStack.FLUID_NBT_KEY);
         this.dropSelf(MHBlocks.FERMENT_BARREL.get());
         this.dropSelf(MHBlocks.BTC_FILLING_MACHINE.get());
 

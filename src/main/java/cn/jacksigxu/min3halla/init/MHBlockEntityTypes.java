@@ -22,6 +22,9 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<MeasuringCupBlockEntity>> MEASURING_CUP_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("measuring_cup_block_entity",
                     () -> BlockEntityType.Builder.of(MeasuringCupBlockEntity::new, MHBlocks.MEASURING_CUP.get()).build(null));
+    public static final RegistryObject<BlockEntityType<IngredientTankBlockEntity>> INGREDIENT_TANK_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("ingredient_tank_block_entity",
+                    () -> BlockEntityType.Builder.of(IngredientTankBlockEntity::new, MHBlocks.INGREDIENT_TANK.get()).build(null));
     public static final RegistryObject<BlockEntityType<BedrockDrinkBlockEntity>> BEDROCK_DRINK_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("bedrock_drink_block_entity",
                     () -> BlockEntityType.Builder.of(BedrockDrinkBlockEntity::new, MHBlocks.BLOCKS.getEntries().stream()

@@ -15,15 +15,21 @@ public final class FluidPouring {
                     if (context.getLevel().isClientSide) {
                         return InteractionResult.SUCCESS;
                     }
-                    FluidStack offered = source.drain(maxAmount, FluidAction.SIMULATE);
-                    if (!offered.isEmpty()) {
-                        // A container may accept only part of the pour, so deduct its actual fill amount.
-                        int filled = destination.fill(offered.copy(), FluidAction.EXECUTE);
-                        if (filled > 0) {
-                            source.drain(new FluidStack(offered, Math.min(filled, offered.getAmount())), FluidAction.EXECUTE);
-                        }
-                    }
+                    transfer(source, destination, maxAmount);
                     return InteractionResult.CONSUME;
                 }).orElse(InteractionResult.PASS);
+    }
+
+    /** Moves fluid from a source that supports partial draining. */
+    public static int transfer(IFluidHandler source, IFluidHandler destination, int maxAmount) {
+        if (maxAmount <= 0) {
+            return 0;
+        }
+        FluidStack offered = source.drain(maxAmount, FluidAction.SIMULATE);
+        if (offered.isEmpty()) {
+            return 0;
+        }
+        int accepted = Math.min(destination.fill(offered.copy(), FluidAction.EXECUTE), offered.getAmount());
+        return accepted > 0 ? source.drain(new FluidStack(offered, accepted), FluidAction.EXECUTE).getAmount() : 0;
     }
 }
