@@ -50,7 +50,7 @@ public class IngredientTankItem extends BlockItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         FluidUtil.getFluidContained(stack).ifPresent(fluid -> tooltip.add(Component.translatable(
-                "tooltip.min3halla.ingredient_tank.fluid", fluid.getDisplayName(), fluid.getAmount(), IngredientTankBlockEntity.CAPACITY)));
+                "des.min3halla.ingredient_tank.fluid", fluid.getDisplayName(), fluid.getAmount(), IngredientTankBlockEntity.CAPACITY)));
     }
 
     @Override

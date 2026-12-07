@@ -74,11 +74,11 @@ public class MHJadePlugin implements IWailaPlugin {
                     total += fluid.getAmount();
                     var jadeFluid = JadeFluidObject.of(fluid.getFluid(), fluid.getAmount(), fluid.getTag());
                     segments.add(new FluidSegment(elements.fluid(jadeFluid), fluid.getAmount()));
-                    tooltip.add(Component.translatable("tooltip.min3halla.shaker.fluid", fluid.getDisplayName(), fluid.getAmount()));
+                    tooltip.add(Component.translatable("des.min3halla.shaker.fluid", fluid.getDisplayName(), fluid.getAmount()));
                 }
             }
             int capacity = ShakerBlockEntity.FLUID_CAPACITY;
-            var label = Component.translatable("tooltip.min3halla.shaker.fluid_total", total, capacity);
+            var label = Component.translatable("des.min3halla.shaker.fluid_total", total, capacity);
             var style = elements.progressStyle().overlay(new FluidSegments(segments, total));
             tooltip.add(elements.progress((float) total / capacity, label, style, BoxStyle.DEFAULT, true));
         }

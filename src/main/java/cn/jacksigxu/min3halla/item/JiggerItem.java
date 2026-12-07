@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.item;
 
 import cn.jacksigxu.min3halla.client.renderer.JiggerRenderer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
@@ -79,8 +80,9 @@ public class JiggerItem extends FluidMeasureItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         boolean smallEnd = isSmallEnd(stack);
-        tooltip.add(Component.translatable(smallEnd ? "tooltip.min3halla.jigger.small_end" : "tooltip.min3halla.jigger.large_end",
-                capacity(smallEnd)));
+        tooltip.add(Component.translatable("des.min3halla.jigger").withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable(smallEnd ? "des.min3halla.jigger.small_end" : "des.min3halla.jigger.large_end",
+                capacity(smallEnd)).withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
     }
 

@@ -79,6 +79,19 @@ public class ShakerBlock extends Block implements EntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
         if (held.isEmpty()) {
+            if (player.isShiftKeyDown()) {
+                if (!(level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker)) {
+                    return InteractionResult.PASS;
+                }
+                if (!level.isClientSide) {
+                    ItemStack pickedUp = shaker.asItemStack();
+                    if (!level.removeBlock(pos, false)) {
+                        return InteractionResult.FAIL;
+                    }
+                    player.setItemInHand(hand, pickedUp);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             if (hand != InteractionHand.MAIN_HAND || !player.getOffhandItem().isEmpty()) {
                 return InteractionResult.PASS;
             }

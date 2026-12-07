@@ -92,7 +92,7 @@ public abstract class FluidMeasureItem extends BlockItem {
         FluidUtil.getFluidHandler(stack).ifPresent(handler -> {
             var fluid = handler.getFluidInTank(0);
             if (!fluid.isEmpty()) {
-                tooltip.add(Component.translatable("tooltip.min3halla.measuring_cup.fluid",
+                tooltip.add(Component.translatable("des.min3halla.measuring_cup.fluid",
                         fluid.getDisplayName(), fluid.getAmount(), handler.getTankCapacity(0)));
             }
         });

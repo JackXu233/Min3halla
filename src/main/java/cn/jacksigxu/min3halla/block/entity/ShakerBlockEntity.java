@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -94,6 +95,16 @@ public class ShakerBlockEntity extends BlockEntity {
 
     public ShakerBlockEntity(BlockPos pos, BlockState state) {
         super(MHBlockEntityTypes.SHAKER_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    public ItemStack asItemStack() {
+        BlockState state = getBlockState();
+        ItemStack stack = new ItemStack(state.getBlock());
+        saveToItem(stack);
+        if (state.getValue(ShakerBlock.OPEN)) {
+            stack.getOrCreateTagElement(BlockItem.BLOCK_STATE_TAG).putString(ShakerBlock.OPEN.getName(), "true");
+        }
+        return stack;
     }
 
     @Override
