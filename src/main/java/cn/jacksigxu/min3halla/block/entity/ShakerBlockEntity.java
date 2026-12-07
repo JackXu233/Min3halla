@@ -7,6 +7,7 @@ import cn.jacksigxu.min3halla.recipe.MixingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.BlockItem;
@@ -35,16 +36,19 @@ public class ShakerBlockEntity extends BlockEntity {
     public static final String CONTENTS_TAG = "Contents";
     private static final String FLUIDS_TAG = "Fluids";
 
-    private static final int ICE_SLOT = 0;
-    private static final int AGING_SLOT = 1;
-    private static final int DYE_SLOT = 2;
-    private static final int EXTRA_SLOT = 3;
-    private static final int ITEM_SLOTS = 4;
+    private static final String ICE_TAG = "HasIce";
+    private static final String AGED_TAG = "Aged";
+    private static final String ITEMS_TAG = "Items";
+    private static final int DYE_SLOT = 0;
+    private static final int EXTRA_SLOT = 1;
+    private static final int ITEM_SLOTS = 2;
     private static final List<Supplier<? extends Fluid>> INGREDIENT_FLUIDS = List.of(
             MHFluid.ADELHYDE_FLUID, MHFluid.BRONSON_EXTRACT_FLUID, MHFluid.POWDERED_DELTA_FLUID,
             MHFluid.FLANERGIDE_FLUID, MHFluid.KARMOTRINE_FLUID);
 
     private final int[] fluidAmounts = new int[INGREDIENT_FLUIDS.size()];
+    private boolean hasIce;
+    private boolean aged;
     private final IFluidHandler fluids = new ShakerFluidHandler();
     private final ItemStackHandler items = new ItemStackHandler(ITEM_SLOTS) {
         @Override
@@ -58,8 +62,6 @@ public class ShakerBlockEntity extends BlockEntity {
                 return false;
             }
             return switch (slot) {
-                case ICE_SLOT -> stack.is(Items.ICE);
-                case AGING_SLOT -> stack.is(Items.REDSTONE);
                 case DYE_SLOT, EXTRA_SLOT -> level != null && level.getRecipeManager()
                         .getAllRecipesFor(MixingRecipe.Type.INSTANCE).stream()
                         .anyMatch(recipe -> (slot == DYE_SLOT ? recipe.dye : recipe.extra).test(stack));
@@ -107,19 +109,65 @@ public class ShakerBlockEntity extends BlockEntity {
         return stack;
     }
 
-    public static void pourItemFluids(ItemStack stack, IFluidHandler destination) {
+    public VisualContents getVisualContents() {
+        return new VisualContents(fluidAmounts.clone(), hasIce);
+    }
+
+    public static VisualContents getItemVisualContents(ItemStack stack) {
         CompoundTag data = BlockItem.getBlockEntityData(stack);
-        if (data == null) {
-            return;
+        CompoundTag contents = data == null ? new CompoundTag() : data.getCompound(CONTENTS_TAG);
+        boolean ice = contents.getBoolean(ICE_TAG);
+        if (!contents.contains(ICE_TAG, Tag.TAG_BYTE)) {
+            ice = contents.getCompound(ITEMS_TAG).getList(ITEMS_TAG, Tag.TAG_COMPOUND).stream()
+                    .map(CompoundTag.class::cast)
+                    .anyMatch(item -> item.getInt("Slot") == 0 && ItemStack.of(item).is(Items.ICE));
+        }
+        return new VisualContents(contents.getIntArray(FLUIDS_TAG).clone(), ice);
+    }
+
+    public record VisualContents(int[] fluidAmounts, boolean hasIce) {
+        public Fluid getFluid(int tank) {
+            return INGREDIENT_FLUIDS.get(tank).get();
+        }
+
+        public int tankCount() {
+            return Math.min(fluidAmounts.length, INGREDIENT_FLUIDS.size());
+        }
+    }
+
+    public int getFluidAmount() {
+        return Arrays.stream(fluidAmounts).sum();
+    }
+
+    public boolean isAged() {
+        return aged;
+    }
+
+    public static ItemStack emptyItemInto(ItemStack stack, IFluidHandler destination) {
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
+            return ItemStack.EMPTY;
         }
         CompoundTag contents = data.getCompound(CONTENTS_TAG);
         int[] amounts = contents.getIntArray(FLUIDS_TAG);
+        boolean hasRemainingFluid = false;
         for (int tank = 0; tank < Math.min(amounts.length, INGREDIENT_FLUIDS.size()); tank++) {
             if (amounts[tank] > 0) {
                 var fluid = new FluidStack(INGREDIENT_FLUIDS.get(tank).get(), amounts[tank]);
                 amounts[tank] -= destination.fill(fluid, IFluidHandler.FluidAction.EXECUTE);
+                hasRemainingFluid |= amounts[tank] > 0;
             }
         }
+        if (hasRemainingFluid) {
+            return ItemStack.EMPTY;
+        }
+
+        migrateItemSlots(contents);
+        ItemStackHandler storedItems = new ItemStackHandler(ITEM_SLOTS);
+        storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
+        ItemStack extra = storedItems.getStackInSlot(EXTRA_SLOT);
+        data.remove(CONTENTS_TAG);
+        return extra;
     }
 
     @Override
@@ -132,9 +180,22 @@ public class ShakerBlockEntity extends BlockEntity {
         return level != null && !level.isClientSide && !isRemoved() && getBlockState().getValue(ShakerBlock.OPEN);
     }
 
-    /** Drops one ice cube into the ice slot. Returns whether the ice was accepted. */
     public boolean tryAddIce() {
-        return items.insertItem(ICE_SLOT, new ItemStack(Items.ICE), false).isEmpty();
+        if (!canAccessContents() || hasIce) {
+            return false;
+        }
+        hasIce = true;
+        contentsChanged();
+        return true;
+    }
+
+    public boolean tryAddAging() {
+        if (!canAccessContents() || aged) {
+            return false;
+        }
+        aged = true;
+        contentsChanged();
+        return true;
     }
 
     @Override
@@ -169,30 +230,59 @@ public class ShakerBlockEntity extends BlockEntity {
         super.saveAdditional(tag);
         CompoundTag contents = new CompoundTag();
         contents.putIntArray(FLUIDS_TAG, fluidAmounts.clone());
-        contents.put("Items", items.serializeNBT());
+        contents.putBoolean(ICE_TAG, hasIce);
+        contents.putBoolean(AGED_TAG, aged);
+        contents.put(ITEMS_TAG, items.serializeNBT());
         tag.put(CONTENTS_TAG, contents);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        CompoundTag contents = tag.getCompound(CONTENTS_TAG);
+        CompoundTag contents = tag.getCompound(CONTENTS_TAG).copy();
+        migrateItemSlots(contents);
         loadFluidAmounts(contents.getIntArray(FLUIDS_TAG));
-        CompoundTag itemData = contents.getCompound("Items").copy();
-        itemData.putInt("Size", ITEM_SLOTS);
-        items.deserializeNBT(itemData);
+        hasIce = contents.getBoolean(ICE_TAG);
+        aged = contents.getBoolean(AGED_TAG);
+        items.deserializeNBT(readItemData(contents, ITEM_SLOTS));
+    }
+
+    private static CompoundTag readItemData(CompoundTag contents, int slots) {
+        CompoundTag itemData = contents.getCompound(ITEMS_TAG).copy();
+        itemData.putInt("Size", slots);
+        return itemData;
+    }
+
+    private static void migrateItemSlots(CompoundTag contents) {
+        if (!contents.contains(ITEMS_TAG, Tag.TAG_COMPOUND)
+                || contents.contains(ICE_TAG, Tag.TAG_BYTE) || contents.contains(AGED_TAG, Tag.TAG_BYTE)) {
+            return;
+        }
+        // Old shakers store ice, redstone, dye, and extra in slots 0 through 3.
+        ItemStackHandler oldItems = new ItemStackHandler(4);
+        oldItems.deserializeNBT(readItemData(contents, 4));
+        contents.putBoolean(ICE_TAG, oldItems.getStackInSlot(0).is(Items.ICE));
+        contents.putBoolean(AGED_TAG, oldItems.getStackInSlot(1).is(Items.REDSTONE));
+        ItemStackHandler ingredients = new ItemStackHandler(ITEM_SLOTS);
+        ingredients.setStackInSlot(DYE_SLOT, oldItems.getStackInSlot(2));
+        ingredients.setStackInSlot(EXTRA_SLOT, oldItems.getStackInSlot(3));
+        contents.put(ITEMS_TAG, ingredients.serializeNBT());
     }
 
     @Override
     public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
         tag.putIntArray(FLUIDS_TAG, fluidAmounts.clone());
+        tag.putBoolean(ICE_TAG, hasIce);
+        tag.putBoolean(AGED_TAG, aged);
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag) {
         loadFluidAmounts(tag.getIntArray(FLUIDS_TAG));
+        hasIce = tag.getBoolean(ICE_TAG);
+        aged = tag.getBoolean(AGED_TAG);
     }
 
     @Override
@@ -217,7 +307,7 @@ public class ShakerBlockEntity extends BlockEntity {
         }
     }
 
-    private void fluidChanged() {
+    private void contentsChanged() {
         setChanged();
         if (level != null) {
             BlockState state = getBlockState();
@@ -257,10 +347,10 @@ public class ShakerBlockEntity extends BlockEntity {
             if (tank < 0) {
                 return 0;
             }
-            int transferred = Math.min(resource.getAmount(), FLUID_CAPACITY - Arrays.stream(fluidAmounts).sum());
+            int transferred = Math.min(resource.getAmount(), FLUID_CAPACITY - getFluidAmount());
             if (action.execute() && transferred > 0) {
                 fluidAmounts[tank] += transferred;
-                fluidChanged();
+                contentsChanged();
             }
             return transferred;
         }
@@ -302,7 +392,7 @@ public class ShakerBlockEntity extends BlockEntity {
             }
             if (action.execute()) {
                 fluidAmounts[tank] -= transferred;
-                fluidChanged();
+                contentsChanged();
             }
             return new FluidStack(INGREDIENT_FLUIDS.get(tank).get(), transferred);
         }

@@ -6,13 +6,18 @@ import cn.jacksigxu.min3halla.init.MHFluid;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Map;
@@ -40,22 +45,23 @@ public class ShakerBlockRenderer implements BlockEntityRenderer<ShakerBlockEntit
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.getValue(ShakerBlock.FACING).toYRot()));
         MHBedrockModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
         if (open) {
-            shaker.getCapability(ForgeCapabilities.FLUID_HANDLER)
-                    .ifPresent(fluids -> renderMixture(fluids, poseStack, buffers, packedLight, packedOverlay));
+            Level level = shaker.getLevel();
+            float time = level == null ? 0 : level.getGameTime() % 2400 + partialTick;
+            renderContents(shaker.getVisualContents(), time, poseStack, buffers, packedLight, packedOverlay);
         }
         poseStack.popPose();
     }
 
-    private static void renderMixture(IFluidHandler fluids, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+    static void renderContents(ShakerBlockEntity.VisualContents contents, float time, PoseStack poseStack,
+                               MultiBufferSource buffers, int light, int overlay) {
         int total = 0;
         int red = 0;
         int green = 0;
         int blue = 0;
-        for (int tank = 0; tank < fluids.getTanks(); tank++) {
-            FluidStack fluid = fluids.getFluidInTank(tank);
-            if (!fluid.isEmpty()) {
-                int amount = fluid.getAmount();
-                int color = INGREDIENT_COLORS.getOrDefault(ForgeRegistries.FLUIDS.getKey(fluid.getFluid()), 0xFFFFFF);
+        for (int tank = 0; tank < contents.tankCount(); tank++) {
+            int amount = contents.fluidAmounts()[tank];
+            if (amount > 0) {
+                int color = INGREDIENT_COLORS.getOrDefault(ForgeRegistries.FLUIDS.getKey(contents.getFluid(tank)), 0xFFFFFF);
                 total += amount;
                 red += ((color >> 16) & 0xFF) * amount;
                 green += ((color >> 8) & 0xFF) * amount;
@@ -65,6 +71,46 @@ public class ShakerBlockRenderer implements BlockEntityRenderer<ShakerBlockEntit
         if (total > 0) {
             int tint = 0xFF000000 | ((red / total) << 16) | ((green / total) << 8) | (blue / total);
             FluidVolumeRenderer.render(MIXTURE_TEXTURE, tint, total, VOLUME, poseStack, buffers, light, overlay);
+        }
+        if (contents.hasIce()) {
+            float surface = liquidSurface(total);
+            renderIceCube(poseStack, buffers, light, overlay, -0.90F, -0.46F, 1.16F, 23, surface, time, 0);
+            renderIceCube(poseStack, buffers, light, overlay, 0.86F, 0.58F, 0.98F, -31, surface, time, 2.4F);
+        }
+    }
+
+    private static float liquidSurface(int amount) {
+        return Mth.lerp(Mth.clamp((float) amount / VOLUME.capacity(), 0, 1), VOLUME.bottom(), VOLUME.full());
+    }
+
+    private static void renderIceCube(PoseStack poseStack, MultiBufferSource buffers, int light, int overlay,
+                                      float x, float z, float size, float rotation, float surface, float time, float phase) {
+        float bob = Mth.sin(time * Mth.TWO_PI / 48 + phase) * 0.15F / 16;
+        float center = Math.max(surface + bob, VOLUME.bottom() + size * 0.5F / 16);
+        poseStack.pushPose();
+        poseStack.translate(x / 16, center, z / 16);
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+        poseStack.scale(size / 16, size / 16, size / 16);
+        poseStack.translate(-0.5, -0.5, -0.5);
+        Minecraft.getInstance().getBlockRenderer()
+                .renderSingleBlock(Blocks.ICE.defaultBlockState(), poseStack, buffers, light, overlay);
+        poseStack.popPose();
+    }
+
+    public static void addAgingBubble(BlockPos pos, RandomSource random, int amount) {
+        Minecraft client = Minecraft.getInstance();
+        ParticleStatus status = client.options.particles().get();
+        if (status == ParticleStatus.MINIMAL || (status == ParticleStatus.DECREASED && random.nextInt(3) == 0)) {
+            return;
+        }
+        double x = pos.getX() + 0.5 + (random.nextFloat() - 0.5F) * 0.12F;
+        double y = pos.getY() + liquidSurface(amount) + 0.02;
+        double z = pos.getZ() + 0.5 + (random.nextFloat() - 0.5F) * 0.12F;
+        if (client.gameRenderer.getMainCamera().getPosition().distanceToSqr(x, y, z) <= 32 * 32) {
+            var bubble = client.particleEngine.createParticle(ParticleTypes.BUBBLE_POP, x, y, z, 0, 0.023, 0);
+            if (bubble != null) {
+                bubble.scale(0.45F);
+            }
         }
     }
 }

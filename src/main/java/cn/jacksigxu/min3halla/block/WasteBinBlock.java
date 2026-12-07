@@ -67,8 +67,12 @@ public class WasteBinBlock extends Block implements EntityBlock {
         }
         if (held.getItem() instanceof ShakerItem) {
             if (!level.isClientSide && ShakerItem.isOpen(held)) {
-                FluidUtil.getFluidHandler(level, pos, hit.getDirection())
-                        .ifPresent(intake -> ShakerBlockEntity.pourItemFluids(held, intake));
+                FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(intake -> {
+                    ItemStack extra = ShakerBlockEntity.emptyItemInto(held, intake);
+                    if (!extra.isEmpty() && !player.addItem(extra)) {
+                        player.drop(extra, false);
+                    }
+                });
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

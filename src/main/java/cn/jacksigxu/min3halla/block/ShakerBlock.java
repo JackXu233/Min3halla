@@ -1,15 +1,18 @@
 package cn.jacksigxu.min3halla.block;
 
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
+import cn.jacksigxu.min3halla.client.renderer.ShakerBlockRenderer;
 import cn.jacksigxu.min3halla.item.IceShovelItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -76,6 +79,16 @@ public class ShakerBlock extends Block implements EntityBlock {
     }
 
     @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(OPEN) && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker && shaker.isAged()) {
+            int amount = shaker.getFluidAmount();
+            if (amount > 0) {
+                ShakerBlockRenderer.addAgingBubble(pos, random, amount);
+            }
+        }
+    }
+
+    @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
         if (held.isEmpty()) {
@@ -111,6 +124,14 @@ public class ShakerBlock extends Block implements EntityBlock {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker && shaker.tryAddIce()) {
                 IceShovelItem.setFilled(held, false);
                 level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6F, 1.4F);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        if (held.is(Items.REDSTONE) && state.getValue(OPEN)) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker
+                    && shaker.tryAddAging() && !player.getAbilities().instabuild) {
+                held.shrink(1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

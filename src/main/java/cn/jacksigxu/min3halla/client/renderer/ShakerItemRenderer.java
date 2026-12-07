@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.client.renderer;
 
+import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.item.ShakerItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -20,11 +21,18 @@ public class ShakerItemRenderer extends BlockEntityWithoutLevelRenderer {
             case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND, THIRD_PERSON_RIGHT_HAND -> true;
             default -> false;
         };
-        MHBedrockModels.Variant variant = held && ShakerItem.isOpen(stack)
+        boolean open = held && ShakerItem.isOpen(stack);
+        MHBedrockModels.Variant variant = open
                 ? MHBedrockModels.Variant.OPEN_HAND : MHBedrockModels.Variant.CLOSED;
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
         MHBedrockModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
+        if (open) {
+            Minecraft client = Minecraft.getInstance();
+            float time = client.level == null ? 0 : client.level.getGameTime() % 2400 + client.getFrameTime();
+            ShakerBlockRenderer.renderContents(ShakerBlockEntity.getItemVisualContents(stack), time,
+                    poseStack, buffers, packedLight, packedOverlay);
+        }
         poseStack.popPose();
     }
 }
