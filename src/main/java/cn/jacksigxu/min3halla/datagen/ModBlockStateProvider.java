@@ -30,6 +30,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", mcLoc("block/iron_block")));
         simpleBlock(MHBlocks.INGREDIENT_TANK.get(), models().getBuilder("ingredient_tank_particles")
                 .texture("particle", mcLoc("block/iron_block")));
+        simpleBlock(MHBlocks.WASTE_BIN.get(), models().getBuilder("waste_bin_particles")
+                .texture("particle", mcLoc("block/iron_block")));
         simpleBlockWithItem(MHBlocks.FERMENT_BARREL.get(), models().cubeBottomTop("ferment_barrel", MHMod.loc("block/ferment_barrel_side"),
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));

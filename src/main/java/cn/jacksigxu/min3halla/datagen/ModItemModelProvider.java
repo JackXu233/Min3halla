@@ -28,6 +28,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent(MHItems.MEASURING_CUP.getId().getPath(), modLoc("displaysettings/measuring_cup"));
         withExistingParent(MHItems.JIGGER.getId().getPath(), modLoc("displaysettings/jigger"));
         withExistingParent(MHItems.INGREDIENT_TANK.getId().getPath(), modLoc("displaysettings/ingredient_tank"));
+        withExistingParent(MHItems.WASTE_BIN.getId().getPath(), modLoc("displaysettings/waste_bin"));
         withExistingParent(MHItems.ICE_SHOVEL.getId().getPath(), modLoc("displaysettings/ice_shovel"));
 
         simpleItem(MHItems.ADELHYDE);

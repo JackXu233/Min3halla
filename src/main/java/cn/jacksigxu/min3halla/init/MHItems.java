@@ -31,6 +31,8 @@ public class MHItems {
     public static final RegistryObject<Item> JIGGER = ITEMS.register("jigger", () -> new JiggerItem(MHBlocks.JIGGER.get()));
     public static final RegistryObject<Item> INGREDIENT_TANK = ITEMS.register("ingredient_tank",
             () -> new IngredientTankItem(MHBlocks.INGREDIENT_TANK.get()));
+    public static final RegistryObject<Item> WASTE_BIN = ITEMS.register("waste_bin",
+            () -> new WasteBinItem(MHBlocks.WASTE_BIN.get()));
     public static final RegistryObject<Item> ICE_SHOVEL = ITEMS.register("ice_shovel", IceShovelItem::new);
     public static final RegistryObject<Item> WINE_GLASS = ITEMS.register("wine_glass", () -> new Item(new Item.Properties().stacksTo(16)));
 

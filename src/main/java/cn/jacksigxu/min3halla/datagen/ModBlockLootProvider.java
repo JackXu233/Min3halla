@@ -95,6 +95,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.dropSelf(MHBlocks.FOX_WINE_BLOCK.get());
 
         this.dropSelf(MHBlocks.ERROR_DRINK_BLOCK.get());
+        this.dropSelf(MHBlocks.WASTE_BIN.get());
     }
 
     private void dropWithBlockEntityNbt(Block block, String source, String target, String... additionalKeys) {

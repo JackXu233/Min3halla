@@ -27,6 +27,7 @@ public class ClientRenderHandler {
         event.registerBlockEntityRenderer(MHBlockEntityTypes.INGREDIENT_TANK_BLOCK_ENTITY.get(),
                 context -> new IngredientTankRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.BEDROCK_DRINK_BLOCK_ENTITY.get(), context -> new BedrockDrinkRenderer());
+        event.registerBlockEntityRenderer(MHBlockEntityTypes.WASTE_BIN_BLOCK_ENTITY.get(), context -> new WasteBinRenderer());
     }
 
     @SubscribeEvent

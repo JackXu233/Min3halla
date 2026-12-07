@@ -107,6 +107,21 @@ public class ShakerBlockEntity extends BlockEntity {
         return stack;
     }
 
+    public static void pourItemFluids(ItemStack stack, IFluidHandler destination) {
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        if (data == null) {
+            return;
+        }
+        CompoundTag contents = data.getCompound(CONTENTS_TAG);
+        int[] amounts = contents.getIntArray(FLUIDS_TAG);
+        for (int tank = 0; tank < Math.min(amounts.length, INGREDIENT_FLUIDS.size()); tank++) {
+            if (amounts[tank] > 0) {
+                var fluid = new FluidStack(INGREDIENT_FLUIDS.get(tank).get(), amounts[tank]);
+                amounts[tank] -= destination.fill(fluid, IFluidHandler.FluidAction.EXECUTE);
+            }
+        }
+    }
+
     @Override
     public AABB getRenderBoundingBox() {
         // The open lid extends beyond the footprint, and the closed cap is 17 pixels high.
