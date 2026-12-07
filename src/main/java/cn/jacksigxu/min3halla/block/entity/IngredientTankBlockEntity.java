@@ -5,6 +5,8 @@ import cn.jacksigxu.min3halla.tool.FluidPouring;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -13,10 +15,12 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 public class IngredientTankBlockEntity extends SingleFluidBlockEntity {
     public static final int CAPACITY = 5000;
     private static final int DEFAULT_DRAW_RATE = 5;
+    private static final int DRAW_SOUND_INTERVAL_TICKS = 30;
     private static final String DRAW_RATE_TAG = "DrawRate";
 
     private int drawRate = DEFAULT_DRAW_RATE;
     private long lastDrawTick = Long.MIN_VALUE;
+    private long nextDrawSoundTick;
     private int drawnThisTick;
 
     public IngredientTankBlockEntity(BlockPos pos, BlockState state) {
@@ -44,6 +48,10 @@ public class IngredientTankBlockEntity extends SingleFluidBlockEntity {
         return getCapability(ForgeCapabilities.FLUID_HANDLER).map(source -> {
             int transferred = FluidPouring.transfer(source, destination, getDrawRate() - drawnThisTick);
             drawnThisTick += transferred;
+            if (transferred > 0 && tick >= nextDrawSoundTick) {
+                nextDrawSoundTick = tick + DRAW_SOUND_INTERVAL_TICKS;
+                level.playSound(null, getBlockPos(), SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, 0.4F, 1.0F);
+            }
             return transferred;
         }).orElse(0);
     }

@@ -1,21 +1,33 @@
 package cn.jacksigxu.min3halla.tool;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
+import org.jetbrains.annotations.Nullable;
 
 public final class FluidPouring {
     /** Pours from a container that supports partial draining, such as a measuring cup or one end of a jigger. */
     public static InteractionResult pourIntoBlock(UseOnContext context, IFluidHandler source, int maxAmount) {
-        return FluidUtil.getFluidHandler(context.getLevel(), context.getClickedPos(), context.getClickedFace())
+        return pourIntoBlock(context, source, maxAmount, null);
+    }
+
+    public static InteractionResult pourIntoBlock(UseOnContext context, IFluidHandler source, int maxAmount, @Nullable SoundEvent sound) {
+        var level = context.getLevel();
+        var pos = context.getClickedPos();
+        return FluidUtil.getFluidHandler(level, pos, context.getClickedFace())
                 .map(destination -> {
-                    if (context.getLevel().isClientSide) {
+                    if (level.isClientSide) {
                         return InteractionResult.SUCCESS;
                     }
-                    transfer(source, destination, maxAmount);
+                    int transferred = transfer(source, destination, maxAmount);
+                    if (transferred > 0 && sound != null) {
+                        level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    }
                     return InteractionResult.CONSUME;
                 }).orElse(InteractionResult.PASS);
     }

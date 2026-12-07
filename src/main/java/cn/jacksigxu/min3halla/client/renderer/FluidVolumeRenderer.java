@@ -27,12 +27,19 @@ public final class FluidVolumeRenderer {
         if (texture == null) {
             return;
         }
-        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
         int light = LightTexture.pack(Math.max(LightTexture.block(packedLight), fluid.getFluid().getFluidType().getLightLevel(fluid)),
                 LightTexture.sky(packedLight));
-        var vertices = new LiquidVertices(poseStack.last(), sprite.wrap(buffers.getBuffer(RENDER_TYPE)),
-                appearance.getTintColor(fluid), light, packedOverlay);
-        renderVolume(vertices, volume, fluid.getAmount());
+        render(texture, appearance.getTintColor(fluid), fluid.getAmount(), volume, poseStack, buffers, light, packedOverlay);
+    }
+
+    public static void render(ResourceLocation texture, int tint, int amount, Volume volume, PoseStack poseStack,
+                              MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        if (amount <= 0) {
+            return;
+        }
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
+        var vertices = new LiquidVertices(poseStack.last(), sprite.wrap(buffers.getBuffer(RENDER_TYPE)), tint, packedLight, packedOverlay);
+        renderVolume(vertices, volume, amount);
     }
 
     private static void renderVolume(LiquidVertices vertices, Volume volume, int amount) {

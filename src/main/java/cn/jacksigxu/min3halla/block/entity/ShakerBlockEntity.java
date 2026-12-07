@@ -7,8 +7,11 @@ import cn.jacksigxu.min3halla.recipe.MixingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -29,6 +32,7 @@ import java.util.function.Supplier;
 public class ShakerBlockEntity extends BlockEntity {
     public static final int FLUID_CAPACITY = 2800;
     public static final String CONTENTS_TAG = "Contents";
+    private static final String FLUIDS_TAG = "Fluids";
 
     private static final int ICE_SLOT = 0;
     private static final int AGING_SLOT = 1;
@@ -138,7 +142,7 @@ public class ShakerBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         CompoundTag contents = new CompoundTag();
-        contents.putIntArray("Fluids", fluidAmounts.clone());
+        contents.putIntArray(FLUIDS_TAG, fluidAmounts.clone());
         contents.put("Items", items.serializeNBT());
         tag.put(CONTENTS_TAG, contents);
     }
@@ -147,16 +151,52 @@ public class ShakerBlockEntity extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         CompoundTag contents = tag.getCompound(CONTENTS_TAG);
-        int[] storedAmounts = contents.getIntArray("Fluids");
+        loadFluidAmounts(contents.getIntArray(FLUIDS_TAG));
+        CompoundTag itemData = contents.getCompound("Items").copy();
+        itemData.putInt("Size", ITEM_SLOTS);
+        items.deserializeNBT(itemData);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putIntArray(FLUIDS_TAG, fluidAmounts.clone());
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        loadFluidAmounts(tag.getIntArray(FLUIDS_TAG));
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
+        CompoundTag tag = packet.getTag();
+        if (tag != null) {
+            handleUpdateTag(tag);
+        }
+    }
+
+    private void loadFluidAmounts(int[] storedAmounts) {
         int remaining = FLUID_CAPACITY;
         for (int tank = 0; tank < fluidAmounts.length; tank++) {
             int stored = tank < storedAmounts.length ? storedAmounts[tank] : 0;
             fluidAmounts[tank] = Math.min(Math.max(0, stored), remaining);
             remaining -= fluidAmounts[tank];
         }
-        CompoundTag itemData = contents.getCompound("Items").copy();
-        itemData.putInt("Size", ITEM_SLOTS);
-        items.deserializeNBT(itemData);
+    }
+
+    private void fluidChanged() {
+        setChanged();
+        if (level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        }
     }
 
     private class ShakerFluidHandler implements IFluidHandler {
@@ -194,7 +234,7 @@ public class ShakerBlockEntity extends BlockEntity {
             int transferred = Math.min(resource.getAmount(), FLUID_CAPACITY - Arrays.stream(fluidAmounts).sum());
             if (action.execute() && transferred > 0) {
                 fluidAmounts[tank] += transferred;
-                setChanged();
+                fluidChanged();
             }
             return transferred;
         }
@@ -236,7 +276,7 @@ public class ShakerBlockEntity extends BlockEntity {
             }
             if (action.execute()) {
                 fluidAmounts[tank] -= transferred;
-                setChanged();
+                fluidChanged();
             }
             return new FluidStack(INGREDIENT_FLUIDS.get(tank).get(), transferred);
         }

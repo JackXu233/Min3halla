@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.item;
 
+import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.block.entity.IngredientTankBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.MeasuringCupBlockEntity;
 import cn.jacksigxu.min3halla.client.renderer.MeasuringCupRenderer;
@@ -8,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -40,6 +42,10 @@ public class MeasuringCupItem extends BlockItem {
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        boolean shaker = context.getLevel().getBlockState(context.getClickedPos()).getBlock() instanceof ShakerBlock;
+        if (shaker && FluidUtil.getFluidContained(stack).isEmpty()) {
+            return InteractionResult.FAIL;
+        }
         if (isPlacing(context)) {
             return InteractionResult.PASS;
         }
@@ -49,7 +55,8 @@ public class MeasuringCupItem extends BlockItem {
             return InteractionResult.CONSUME;
         }
         return FluidUtil.getFluidHandler(stack)
-                .map(source -> FluidPouring.pourIntoBlock(context, source, MeasuringCupBlockEntity.CAPACITY))
+                .map(source -> FluidPouring.pourIntoBlock(context, source, MeasuringCupBlockEntity.CAPACITY,
+                        shaker ? SoundEvents.BOTTLE_EMPTY : null))
                 .orElse(InteractionResult.PASS);
     }
 
