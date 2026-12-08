@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.item;
 import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.block.entity.IngredientTankBlockEntity;
 import cn.jacksigxu.min3halla.tool.FluidPouring;
+import cn.jacksigxu.min3halla.tool.TooltipTool;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
@@ -92,8 +93,7 @@ public abstract class FluidMeasureItem extends BlockItem {
         FluidUtil.getFluidHandler(stack).ifPresent(handler -> {
             var fluid = handler.getFluidInTank(0);
             if (!fluid.isEmpty()) {
-                tooltip.add(Component.translatable("des.min3halla.measuring_cup.fluid",
-                        fluid.getDisplayName(), fluid.getAmount(), handler.getTankCapacity(0)));
+                tooltip.add(TooltipTool.fluidTooltip(fluid, handler.getTankCapacity(0)));
             }
         });
     }

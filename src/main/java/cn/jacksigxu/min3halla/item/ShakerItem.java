@@ -11,8 +11,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
 import java.util.function.Consumer;
@@ -36,11 +38,26 @@ public class ShakerItem extends BlockItem {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide) {
-            boolean opening = !isOpen(stack);
-            stack.getOrCreateTagElement(BLOCK_STATE_TAG).putString(ShakerBlock.OPEN.getName(), Boolean.toString(opening));
+        if (player.isShiftKeyDown()) {
+            if (getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE).getType() != HitResult.Type.MISS) {
+                return InteractionResultHolder.pass(stack);
+            }
+            if (!level.isClientSide) {
+                boolean opening = !isOpen(stack);
+                stack.getOrCreateTagElement(BLOCK_STATE_TAG).putString(ShakerBlock.OPEN.getName(), Boolean.toString(opening));
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        if (isOpen(stack)) {
+            return InteractionResultHolder.pass(stack);
+        }
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return 72000;
     }
 
     @Override

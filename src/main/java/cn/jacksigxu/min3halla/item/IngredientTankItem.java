@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.item;
 import cn.jacksigxu.min3halla.block.entity.IngredientTankBlockEntity;
 import cn.jacksigxu.min3halla.client.renderer.IngredientTankRenderer;
 import cn.jacksigxu.min3halla.tool.FluidPouring;
+import cn.jacksigxu.min3halla.tool.TooltipTool;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
@@ -49,8 +50,8 @@ public class IngredientTankItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        FluidUtil.getFluidContained(stack).ifPresent(fluid -> tooltip.add(Component.translatable(
-                "des.min3halla.ingredient_tank.fluid", fluid.getDisplayName(), fluid.getAmount(), IngredientTankBlockEntity.CAPACITY)));
+        FluidUtil.getFluidContained(stack)
+                .ifPresent(fluid -> tooltip.add(TooltipTool.fluidTooltip(fluid, IngredientTankBlockEntity.CAPACITY)));
     }
 
     @Override
