@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.block.entity;
 import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import cn.jacksigxu.min3halla.init.MHFluid;
+import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.recipe.MixingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,9 +11,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -163,6 +166,48 @@ public class ShakerBlockEntity extends BlockEntity {
 
     public ItemStack getExtraIngredient() {
         return items.getStackInSlot(EXTRA_SLOT).copy();
+    }
+
+    public static ItemStack mixItem(ItemStack stack, Level level, boolean blended) {
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
+            return ItemStack.EMPTY;
+        }
+        CompoundTag contents = data.getCompound(CONTENTS_TAG).copy();
+        migrateItemSlots(contents);
+        ItemStackHandler storedItems = new ItemStackHandler(ITEM_SLOTS);
+        storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
+        ItemStack dye = storedItems.getStackInSlot(DYE_SLOT);
+        ItemStack extra = storedItems.getStackInSlot(EXTRA_SLOT);
+        boolean ice = contents.getBoolean(ICE_TAG);
+        boolean aged = contents.getBoolean(AGED_TAG);
+        int[] fluids = contents.getIntArray(FLUIDS_TAG);
+        if (!ice && !aged && dye.isEmpty() && extra.isEmpty() && Arrays.stream(fluids).noneMatch(amount -> amount > 0)) {
+            return ItemStack.EMPTY;
+        }
+
+        int[] amounts = new int[INGREDIENT_FLUIDS.size()];
+        for (int tank = 0; tank < Math.min(amounts.length, fluids.length); tank++) {
+            amounts[tank] = (Mth.clamp(fluids[tank], 0, FLUID_CAPACITY) + 62) / 125;
+        }
+        boolean needsBlend = false;
+        for (MixingRecipe recipe : level.getRecipeManager().getAllRecipesFor(MixingRecipe.Type.INSTANCE)) {
+            if (!recipe.matchesIngredients(amounts, ice, aged, dye, extra)) {
+                continue;
+            }
+            if (recipe.blend == blended) {
+                ItemStack drink = recipe.getResultItem(level.registryAccess()).copy();
+                if (recipe.kar == -1) {
+                    drink.getOrCreateTag().putInt("Alcohol", amounts[4]);
+                }
+                if (recipe.big) {
+                    drink.getOrCreateTag().putBoolean("Big", true);
+                }
+                return drink;
+            }
+            needsBlend |= recipe.blend;
+        }
+        return needsBlend ? ItemStack.EMPTY : new ItemStack(MHItems.ERROR_DRINK.get());
     }
 
     public static ItemStack emptyItemInto(ItemStack stack, IFluidHandler destination) {

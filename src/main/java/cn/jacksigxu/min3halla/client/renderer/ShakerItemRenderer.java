@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.client.renderer;
 
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
+import cn.jacksigxu.min3halla.client.ShakerMixingClient;
 import cn.jacksigxu.min3halla.item.ShakerItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -22,9 +23,10 @@ public class ShakerItemRenderer extends BlockEntityWithoutLevelRenderer {
             default -> false;
         };
         boolean open = held && ShakerItem.isOpen(stack);
-        MHBedrockModels.Variant variant = open
-                ? MHBedrockModels.Variant.OPEN_HAND : MHBedrockModels.Variant.CLOSED;
+        MHBedrockModels.Variant variant = ShakerItem.isPourOpen(stack) ? MHBedrockModels.Variant.POUR
+                : open ? MHBedrockModels.Variant.OPEN_HAND : MHBedrockModels.Variant.CLOSED;
         poseStack.pushPose();
+        ShakerMixingClient.transformHeldShaker(context, poseStack);
         poseStack.translate(0.5, 0.5, 0.5);
         MHBedrockModels.render(variant, poseStack, buffers, packedLight, packedOverlay);
         if (open) {

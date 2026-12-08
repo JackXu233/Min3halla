@@ -120,7 +120,7 @@ public class ShakerBlock extends Block implements EntityBlock {
                 level.playSound(null, pos, opening ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE,
                         SoundSource.BLOCKS, 0.35F, 1.3F);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.CONSUME;
         }
 
         if (held.getItem() instanceof IceShovelItem) {

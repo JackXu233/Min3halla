@@ -54,20 +54,22 @@ public class MixingRecipe implements Recipe<SimpleContainer> {
             return false;
         }
 
-        return matchMixIngredient(ade, 0, pContainer) &&
-                matchMixIngredient(bex, 1, pContainer) &&
-                matchMixIngredient(pwd, 2, pContainer) &&
-                matchMixIngredient(fla, 3, pContainer) &&
-                matchMixIngredient(kar, 4, pContainer) &&
-                ice == !pContainer.getItem(5).isEmpty() &&
-                age == !pContainer.getItem(6).isEmpty() &&
-                dye.test(pContainer.getItem(7)) &&
-                extra.test(pContainer.getItem(8));
+        int[] amounts = new int[5];
+        for (int ingredient = 0; ingredient < amounts.length; ingredient++) {
+            amounts[ingredient] = pContainer.getItem(ingredient).getCount();
+        }
+        return matchesIngredients(amounts, !pContainer.getItem(5).isEmpty(), !pContainer.getItem(6).isEmpty(),
+                pContainer.getItem(7), pContainer.getItem(8));
     }
 
-    private boolean matchMixIngredient(int count, int index, SimpleContainer pContainer) {
-        if (count == -1) return true;
-        return count == pContainer.getItem(index).getCount();
+    public boolean matchesIngredients(int[] amounts, boolean hasIce, boolean aged, ItemStack dyeStack, ItemStack extraStack) {
+        return matchesAmount(ade, amounts[0]) && matchesAmount(bex, amounts[1]) && matchesAmount(pwd, amounts[2])
+                && matchesAmount(fla, amounts[3]) && matchesAmount(kar, amounts[4])
+                && ice == hasIce && age == aged && dye.test(dyeStack) && extra.test(extraStack);
+    }
+
+    private static boolean matchesAmount(int expected, int actual) {
+        return expected == -1 || expected == actual;
     }
 
     @Override

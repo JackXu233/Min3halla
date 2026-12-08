@@ -6,6 +6,8 @@
   "menu.min3halla.drink_mixer": "QT-SIS Drink Mixer",
   "item.min3halla.shaker_pot": "Shaker Pot",
   "block.min3halla.shaker": "Shaker",
+  "hud.min3halla.shaker.mix": "Mix %s",
+  "hud.min3halla.shaker.blend": "Blend %s",
   "block.min3halla.measuring_cup": "Measuring Cup",
   "block.min3halla.jigger": "Jigger",
   "des.min3halla.jigger": "Right-click while sneaking to switch L/S End",

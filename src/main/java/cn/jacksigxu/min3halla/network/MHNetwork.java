@@ -1,12 +1,12 @@
 package cn.jacksigxu.min3halla.network;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.network.message.IngredientAdjustMessage;
-import cn.jacksigxu.min3halla.network.message.IngredientSelectMessage;
-import cn.jacksigxu.min3halla.network.message.MixMessage;
-import cn.jacksigxu.min3halla.network.message.ResetMessage;
+import cn.jacksigxu.min3halla.network.message.*;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.Optional;
 
 public class MHNetwork {
 
@@ -19,5 +19,7 @@ public class MHNetwork {
         CHANNEL.registerMessage(1, ResetMessage.class, ResetMessage::encode, ResetMessage::decode, ResetMessage::handler);
         CHANNEL.registerMessage(2, IngredientAdjustMessage.class, IngredientAdjustMessage::encode, IngredientAdjustMessage::decode, IngredientAdjustMessage::handler);
         CHANNEL.registerMessage(3, IngredientSelectMessage.class, IngredientSelectMessage::encode, IngredientSelectMessage::decode, IngredientSelectMessage::handler);
+        CHANNEL.registerMessage(4, ShakerStrokeMessage.class, ShakerStrokeMessage::encode, ShakerStrokeMessage::decode,
+                ShakerStrokeMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 }

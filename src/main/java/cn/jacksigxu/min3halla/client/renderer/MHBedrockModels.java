@@ -42,6 +42,7 @@ public final class MHBedrockModels {
         CLOSED("shaker_pot_default", "shaker_pot"),
         OPEN_BLOCK("shaker_pot_open", "shaker_pot"),
         OPEN_HAND("shaker_pot_open_hand", "shaker_pot"),
+        POUR("shaker_pot_pour", "shaker_pot"),
         MEASURING_CUP("measuring_cup", "measuring_cup"),
         JIGGER("jigger", "jigger"),
         INGREDIENT_TANK("ingredient_tank", "ingredient_tank"),
