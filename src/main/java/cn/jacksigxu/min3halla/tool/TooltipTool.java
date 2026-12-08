@@ -5,7 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.fluids.FluidStack;
 
 public final class TooltipTool {
-    private static final int FLUID_BAR_LENGTH = 20;
+    private static final int FLUID_BAR_LENGTH = 50;
 
     public static Component fluidTooltip(FluidStack fluid, int capacity) {
         int amount = fluid.getAmount();

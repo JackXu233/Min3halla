@@ -2,6 +2,7 @@ package cn.jacksigxu.min3halla.block;
 
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.client.renderer.ShakerBlockRenderer;
+import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.item.IceShovelItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -97,6 +98,11 @@ public class ShakerBlock extends Block implements EntityBlock {
                     return InteractionResult.PASS;
                 }
                 if (!level.isClientSide) {
+                    ItemStack ingredient = shaker.takeIngredient();
+                    if (!ingredient.isEmpty()) {
+                        player.setItemInHand(hand, ingredient);
+                        return InteractionResult.CONSUME;
+                    }
                     ItemStack pickedUp = shaker.asItemStack();
                     if (!level.removeBlock(pos, false)) {
                         return InteractionResult.FAIL;
@@ -134,6 +140,19 @@ public class ShakerBlock extends Block implements EntityBlock {
                 held.shrink(1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        if (state.getValue(OPEN) && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker) {
+            if (held.is(MHItems.STIRRING_SPOON.get())) {
+                shaker.swapIngredients();
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+            if (shaker.acceptsIngredient(held)) {
+                if (shaker.tryAddIngredient(held) && !player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
         }
 
         if (!FluidUtil.getFluidHandler(held).isPresent()) {

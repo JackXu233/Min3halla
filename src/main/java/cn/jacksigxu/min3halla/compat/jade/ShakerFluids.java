@@ -8,6 +8,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec2;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
@@ -27,6 +28,11 @@ enum ShakerFluids implements IServerDataProvider<BlockAccessor>, IBlockComponent
 
     private static final ResourceLocation UID = MHMod.loc("shaker_fluids");
     private static final String FLUIDS_TAG = "ShakerFluids";
+    private static final String ADDITIONS_TAG = "ShakerAdditions";
+    private static final String ICE_TAG = "HasIce";
+    private static final String AGED_TAG = "Aged";
+    private static final String DYE_TAG = "Dye";
+    private static final String EXTRA_TAG = "Extra";
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
@@ -41,6 +47,12 @@ enum ShakerFluids implements IServerDataProvider<BlockAccessor>, IBlockComponent
                 }
                 data.put(FLUIDS_TAG, fluids);
             });
+            CompoundTag additions = new CompoundTag();
+            additions.putBoolean(ICE_TAG, shaker.hasIce());
+            additions.putBoolean(AGED_TAG, shaker.isAged());
+            additions.put(DYE_TAG, shaker.getDye().save(new CompoundTag()));
+            additions.put(EXTRA_TAG, shaker.getExtraIngredient().save(new CompoundTag()));
+            data.put(ADDITIONS_TAG, additions);
         }
     }
 
@@ -68,6 +80,23 @@ enum ShakerFluids implements IServerDataProvider<BlockAccessor>, IBlockComponent
         var label = Component.translatable("des.min3halla.shaker.fluid_total", total, capacity);
         var style = elements.progressStyle().overlay(new FluidSegments(segments, total));
         tooltip.add(elements.progress((float) total / capacity, label, style, BoxStyle.DEFAULT, true));
+
+        if (data.contains(ADDITIONS_TAG, Tag.TAG_COMPOUND)) {
+            CompoundTag additions = data.getCompound(ADDITIONS_TAG);
+            if (additions.getBoolean(ICE_TAG)) {
+                tooltip.add(Component.translatable("des.min3halla.shaker.ice"));
+            }
+            if (additions.getBoolean(AGED_TAG)) {
+                tooltip.add(Component.translatable("des.min3halla.shaker.aged"));
+            }
+            tooltip.add(Component.translatable("des.min3halla.shaker.dye", ingredientName(additions, DYE_TAG)));
+            tooltip.add(Component.translatable("des.min3halla.shaker.extra", ingredientName(additions, EXTRA_TAG)));
+        }
+    }
+
+    private static Component ingredientName(CompoundTag additions, String slot) {
+        ItemStack stack = ItemStack.of(additions.getCompound(slot));
+        return stack.isEmpty() ? Component.translatable("des.min3halla.shaker.empty_slot") : stack.getHoverName();
     }
 
     @Override

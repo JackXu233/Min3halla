@@ -27,6 +27,7 @@ public class MHTabs {
                 pOutput.accept(MHItems.INGREDIENT_TANK.get());
                 pOutput.accept(MHItems.WASTE_BIN.get());
                 pOutput.accept(MHItems.ICE_SHOVEL.get());
+                pOutput.accept(MHItems.STIRRING_SPOON.get());
                 pOutput.accept(MHItems.WINE_GLASS.get());
                 pOutput.accept(MHItems.ADELHYDE.get());
                 pOutput.accept(MHItems.BRONSON_EXTRACT.get());

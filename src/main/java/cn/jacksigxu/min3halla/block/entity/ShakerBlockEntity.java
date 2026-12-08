@@ -50,7 +50,17 @@ public class ShakerBlockEntity extends BlockEntity {
     private boolean hasIce;
     private boolean aged;
     private final IFluidHandler fluids = new ShakerFluidHandler();
-    private final ItemStackHandler items = new ItemStackHandler(ITEM_SLOTS) {
+    private final ShakerItemHandler items = new ShakerItemHandler();
+
+    private class ShakerItemHandler extends ItemStackHandler {
+        private ShakerItemHandler() {
+            super(ITEM_SLOTS);
+        }
+
+        private void setIngredient(int slot, ItemStack stack) {
+            super.setStackInSlot(slot, stack);
+        }
+
         @Override
         public int getSlotLimit(int slot) {
             return 1;
@@ -90,7 +100,7 @@ public class ShakerBlockEntity extends BlockEntity {
         protected void onContentsChanged(int slot) {
             setChanged();
         }
-    };
+    }
 
     private LazyOptional<IFluidHandler> fluidCapability = LazyOptional.of(() -> fluids);
     private LazyOptional<IItemHandler> itemCapability = LazyOptional.of(() -> items);
@@ -139,8 +149,20 @@ public class ShakerBlockEntity extends BlockEntity {
         return Arrays.stream(fluidAmounts).sum();
     }
 
+    public boolean hasIce() {
+        return hasIce;
+    }
+
     public boolean isAged() {
         return aged;
+    }
+
+    public ItemStack getDye() {
+        return items.getStackInSlot(DYE_SLOT).copy();
+    }
+
+    public ItemStack getExtraIngredient() {
+        return items.getStackInSlot(EXTRA_SLOT).copy();
     }
 
     public static ItemStack emptyItemInto(ItemStack stack, IFluidHandler destination) {
@@ -178,6 +200,36 @@ public class ShakerBlockEntity extends BlockEntity {
 
     private boolean canAccessContents() {
         return level != null && !level.isClientSide && !isRemoved() && getBlockState().getValue(ShakerBlock.OPEN);
+    }
+
+    public boolean acceptsIngredient(ItemStack stack) {
+        return items.isItemValid(DYE_SLOT, stack) || items.isItemValid(EXTRA_SLOT, stack);
+    }
+
+    public boolean tryAddIngredient(ItemStack stack) {
+        int slot = items.getStackInSlot(DYE_SLOT).isEmpty() ? DYE_SLOT : EXTRA_SLOT;
+        if (!canAccessContents() || !items.getStackInSlot(slot).isEmpty() || !acceptsIngredient(stack)) {
+            return false;
+        }
+        items.setIngredient(slot, stack.copyWithCount(1));
+        return true;
+    }
+
+    public void swapIngredients() {
+        if (!canAccessContents()) {
+            return;
+        }
+        ItemStack dye = items.getStackInSlot(DYE_SLOT);
+        ItemStack extra = items.getStackInSlot(EXTRA_SLOT);
+        if (!dye.isEmpty() || !extra.isEmpty()) {
+            items.setIngredient(DYE_SLOT, extra);
+            items.setIngredient(EXTRA_SLOT, dye);
+        }
+    }
+
+    public ItemStack takeIngredient() {
+        int slot = items.getStackInSlot(EXTRA_SLOT).isEmpty() ? DYE_SLOT : EXTRA_SLOT;
+        return items.extractItem(slot, 1, false);
     }
 
     public boolean tryAddIce() {

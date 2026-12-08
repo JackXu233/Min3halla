@@ -34,6 +34,7 @@ public class MHItems {
     public static final RegistryObject<Item> WASTE_BIN = ITEMS.register("waste_bin",
             () -> new WasteBinItem(MHBlocks.WASTE_BIN.get()));
     public static final RegistryObject<Item> ICE_SHOVEL = ITEMS.register("ice_shovel", IceShovelItem::new);
+    public static final RegistryObject<Item> STIRRING_SPOON = ITEMS.register("stirring_spoon", StirringSpoonItem::new);
     public static final RegistryObject<Item> WINE_GLASS = ITEMS.register("wine_glass", () -> new Item(new Item.Properties().stacksTo(16)));
 
     public static final RegistryObject<Item> ADELHYDE = ITEMS.register("adelhyde", Adelhyde::new);

@@ -30,6 +30,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent(MHItems.INGREDIENT_TANK.getId().getPath(), modLoc("displaysettings/ingredient_tank"));
         withExistingParent(MHItems.WASTE_BIN.getId().getPath(), modLoc("displaysettings/waste_bin"));
         withExistingParent(MHItems.ICE_SHOVEL.getId().getPath(), modLoc("displaysettings/ice_shovel"));
+        withExistingParent(MHItems.STIRRING_SPOON.getId().getPath(), modLoc("displaysettings/stirring_spoon"));
 
         simpleItem(MHItems.ADELHYDE);
         simpleItem(MHItems.BRONSON_EXTRACT);
