@@ -21,7 +21,6 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = MHMod.MOD_ID, value = Dist.CLIENT)
 public final class ShakerMixingClient {
-    private static final double STROKE_THRESHOLD = 18;
     private static int direction;
     private static int sentDirection;
     private static double distance;
@@ -68,10 +67,10 @@ public final class ShakerMixingClient {
             distance = 0;
             direction = nextDirection;
         }
-        distance = Math.min(STROKE_THRESHOLD, distance + Math.abs(movement));
+        distance = Math.min(ShakerItem.STRONG_STROKE_DISTANCE, distance + Math.abs(movement));
         long tick = player.level().getGameTime();
-        if (distance >= STROKE_THRESHOLD && direction != sentDirection && tick >= lastSentTick + 2) {
-            MHNetwork.CHANNEL.sendToServer(new ShakerStrokeMessage(direction));
+        if (distance >= ShakerItem.MIN_STROKE_DISTANCE && direction != sentDirection && tick >= lastSentTick + 2) {
+            MHNetwork.CHANNEL.sendToServer(new ShakerStrokeMessage(direction, (int) Math.round(distance)));
             lastSentTick = tick;
             sentDirection = direction;
         }
@@ -123,13 +122,13 @@ public final class ShakerMixingClient {
         if (player == null) return;
 
         var graphics = event.getGuiGraphics();
-        int progress = Mth.clamp(ShakerItem.getShakeProgress(player.getItemInHand(player.getUsedItemHand())),
-                0, ShakerItem.BLEND_PROGRESS);
+        int progress = ShakerItem.getShakeProgress(player.getItemInHand(player.getUsedItemHand()));
+        int filled = Mth.clamp(progress, 0, ShakerItem.MAX_PROGRESS);
         int center = graphics.guiWidth() / 2;
         int left = center - 60;
         int top = graphics.guiHeight() / 2 + 24;
-        int mixed = Math.min(progress, ShakerItem.MIX_PROGRESS);
-        int blended = Math.max(0, progress - ShakerItem.MIX_PROGRESS);
+        int mixed = Math.min(filled, ShakerItem.MIX_PROGRESS);
+        int blended = Mth.clamp(filled - ShakerItem.MIX_PROGRESS, 0, ShakerItem.MIX_PROGRESS);
         graphics.fill(left - 1, top - 1, center + 61, top + 6, 0xD0202020);
         graphics.fill(left, top, left + mixed * 60 / ShakerItem.MIX_PROGRESS, top + 5, 0xFFEBB957);
         graphics.fill(center, top, center + blended * 60 / ShakerItem.MIX_PROGRESS, top + 5, 0xFF55C4B0);

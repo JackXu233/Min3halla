@@ -4,9 +4,11 @@ import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.client.renderer.ShakerArmPose;
 import cn.jacksigxu.min3halla.client.renderer.ShakerItemRenderer;
+import cn.jacksigxu.min3halla.init.MHItems;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -28,7 +30,14 @@ import java.util.function.Consumer;
 public class ShakerItem extends BlockItem {
     public static final int MIX_PROGRESS = 100;
     public static final int BLEND_PROGRESS = 200;
-    private static final int PROGRESS_PER_REVERSAL = 10;
+    public static final int PERFECT_RANGE = 25;
+    public static final int MAX_PROGRESS = 300;
+    public static final int NO_MIX_PROGRESS = 50;
+    public static final int MIN_STROKE_DISTANCE = 18;
+    public static final int STRONG_STROKE_DISTANCE = 36;
+
+    private static final int MIN_PROGRESS_PER_REVERSAL = 2;
+    private static final int MAX_PROGRESS_PER_REVERSAL = 5;
     private static final String PROGRESS_TAG = "ShakeProgress";
     private static final String RESULT_TAG = "Result";
     private static final String POUR_OPEN_TAG = "PourOpen";
@@ -84,7 +93,7 @@ public class ShakerItem extends BlockItem {
             }
             return InteractionResultHolder.consume(stack);
         }
-        if (isOpen(stack)) {
+        if (isOpen(stack) || !ShakerBlockEntity.hasContents(stack)) {
             return InteractionResultHolder.pass(stack);
         }
         player.startUsingItem(hand);
@@ -95,7 +104,7 @@ public class ShakerItem extends BlockItem {
         return InteractionResultHolder.consume(stack);
     }
 
-    public static void recordShake(Player player, int direction) {
+    public static void recordShake(Player player, int direction, int strength) {
         if (player.level().isClientSide || !player.isUsingItem() || direction == 0 || direction < -2 || direction > 2) {
             return;
         }
@@ -108,12 +117,19 @@ public class ShakerItem extends BlockItem {
         if (session.direction == direction || tick < session.lastTick + 2) {
             return;
         }
-        if (session.direction == -direction && session.progress < BLEND_PROGRESS) {
-            session.progress += PROGRESS_PER_REVERSAL;
+        if (session.direction == -direction && session.progress < MAX_PROGRESS) {
+            session.progress = Math.min(MAX_PROGRESS, session.progress + progressStep(strength));
             stack.getOrCreateTag().putInt(PROGRESS_TAG, session.progress);
         }
         session.direction = direction;
         session.lastTick = tick;
+    }
+
+    private static int progressStep(int strength) {
+        float factor = Mth.clamp((strength - MIN_STROKE_DISTANCE)
+                / (float) (STRONG_STROKE_DISTANCE - MIN_STROKE_DISTANCE), 0.0F, 1.0F);
+        return MIN_PROGRESS_PER_REVERSAL
+                + Math.round(factor * (MAX_PROGRESS_PER_REVERSAL - MIN_PROGRESS_PER_REVERSAL));
     }
 
     @Override
@@ -122,18 +138,29 @@ public class ShakerItem extends BlockItem {
             return;
         }
         ShakeSession session = SESSIONS.get(player);
-        if (session == null || session.stack != stack || player.getItemInHand(player.getUsedItemHand()) != stack
-                || session.progress < MIX_PROGRESS) {
+        if (session == null || session.stack != stack || player.getItemInHand(player.getUsedItemHand()) != stack) {
             return;
         }
-        ItemStack drink = ShakerBlockEntity.mixItem(stack, level, session.progress >= BLEND_PROGRESS);
-        if (!drink.isEmpty()) {
-            CompoundTag data = BlockItem.getBlockEntityData(stack);
-            if (data != null) {
-                data.remove(ShakerBlockEntity.CONTENTS_TAG);
-            }
-            stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
+        ShakeOutcome outcome = ShakeOutcome.of(session.progress);
+        if (outcome == ShakeOutcome.NONE || !ShakerBlockEntity.hasContents(stack)) {
+            return;
         }
+        ItemStack drink;
+        if (outcome.isValid()) {
+            // TODO 品阶：现在只判断调制 / 调和是否成立。后续评级要以 MIX_PROGRESS / BLEND_PROGRESS 为完美值，
+            //  偏差越大评级越低，所以评级所需的进度偏差要在这里（进度被丢弃前）写进产物。
+            drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended());
+        } else {
+            drink = ItemStack.EMPTY;
+        }
+        if (drink.isEmpty()) {
+            drink = new ItemStack(MHItems.ERROR_DRINK.get());
+        }
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        if (data != null) {
+            data.remove(ShakerBlockEntity.CONTENTS_TAG);
+        }
+        stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
     }
 
     @Override
@@ -153,6 +180,34 @@ public class ShakerItem extends BlockItem {
     @Override
     public int getUseDuration(ItemStack stack) {
         return 72000;
+    }
+
+    public enum ShakeOutcome {
+        NONE,
+        MIX,
+        BLEND,
+        RUINED;
+
+        public static ShakeOutcome of(int progress) {
+            if (progress <= NO_MIX_PROGRESS) {
+                return NONE;
+            }
+            if (Math.abs(progress - MIX_PROGRESS) <= PERFECT_RANGE) {
+                return MIX;
+            }
+            if (Math.abs(progress - BLEND_PROGRESS) <= PERFECT_RANGE) {
+                return BLEND;
+            }
+            return RUINED;
+        }
+
+        public boolean isValid() {
+            return this == MIX || this == BLEND;
+        }
+
+        public boolean isBlended() {
+            return this == BLEND;
+        }
     }
 
     private static class ShakeSession {
@@ -179,10 +234,6 @@ public class ShakerItem extends BlockItem {
                 return renderer;
             }
 
-            /**
-             * Third person only: while the shake is held, the arm uses the shaking pose instead of the
-             * idle holding pose. First person keeps the custom renderer, so no use animation is set.
-             */
             @Override
             public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
                 return entity.isUsingItem() && entity.getUsedItemHand() == hand && !isOpen(stack) && !isFinished(stack)

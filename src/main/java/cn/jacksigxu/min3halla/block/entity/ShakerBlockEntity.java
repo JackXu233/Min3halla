@@ -182,7 +182,7 @@ public class ShakerBlockEntity extends BlockEntity {
         boolean ice = contents.getBoolean(ICE_TAG);
         boolean aged = contents.getBoolean(AGED_TAG);
         int[] fluids = contents.getIntArray(FLUIDS_TAG);
-        if (!ice && !aged && dye.isEmpty() && extra.isEmpty() && Arrays.stream(fluids).noneMatch(amount -> amount > 0)) {
+        if (isEmptyContents(ice, aged, dye, extra, fluids)) {
             return ItemStack.EMPTY;
         }
 
@@ -208,6 +208,26 @@ public class ShakerBlockEntity extends BlockEntity {
             needsBlend |= recipe.blend;
         }
         return needsBlend ? ItemStack.EMPTY : new ItemStack(MHItems.ERROR_DRINK.get());
+    }
+
+    /** 壶里是否还有原料，用来区分“摇坏了”和“空壶乱摇”。 */
+    public static boolean hasContents(ItemStack stack) {
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
+            return false;
+        }
+        CompoundTag contents = data.getCompound(CONTENTS_TAG).copy();
+        migrateItemSlots(contents);
+        ItemStackHandler storedItems = new ItemStackHandler(ITEM_SLOTS);
+        storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
+        return !isEmptyContents(contents.getBoolean(ICE_TAG), contents.getBoolean(AGED_TAG),
+                storedItems.getStackInSlot(DYE_SLOT), storedItems.getStackInSlot(EXTRA_SLOT),
+                contents.getIntArray(FLUIDS_TAG));
+    }
+
+    private static boolean isEmptyContents(boolean ice, boolean aged, ItemStack dye, ItemStack extra, int[] fluids) {
+        return !ice && !aged && dye.isEmpty() && extra.isEmpty()
+                && Arrays.stream(fluids).noneMatch(amount -> amount > 0);
     }
 
     public static ItemStack emptyItemInto(ItemStack stack, IFluidHandler destination) {

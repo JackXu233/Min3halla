@@ -6,13 +6,14 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.function.Supplier;
 
-public record ShakerStrokeMessage(int direction) {
+public record ShakerStrokeMessage(int direction, int strength) {
     public static void encode(ShakerStrokeMessage message, FriendlyByteBuf buffer) {
         buffer.writeByte(message.direction());
+        buffer.writeVarInt(message.strength());
     }
 
     public static ShakerStrokeMessage decode(FriendlyByteBuf buffer) {
-        return new ShakerStrokeMessage(buffer.readByte());
+        return new ShakerStrokeMessage(buffer.readByte(), buffer.readVarInt());
     }
 
     public static void handler(ShakerStrokeMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
@@ -20,7 +21,7 @@ public record ShakerStrokeMessage(int direction) {
         context.enqueueWork(() -> {
             var player = context.getSender();
             if (player != null) {
-                ShakerItem.recordShake(player, message.direction());
+                ShakerItem.recordShake(player, message.direction(), message.strength());
             }
         });
         context.setPacketHandled(true);
