@@ -1,6 +1,8 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.item.IceBucketItem;
+import cn.jacksigxu.min3halla.item.IceShovelItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -27,6 +29,9 @@ public class MHTabs {
                 pOutput.accept(MHItems.INGREDIENT_TANK.get());
                 pOutput.accept(MHItems.WASTE_BIN.get());
                 pOutput.accept(MHItems.ICE_SHOVEL.get());
+                pOutput.accept(IceShovelItem.createFullStack());
+                pOutput.accept(MHItems.ICE_BUCKET.get());
+                pOutput.accept(IceBucketItem.createFullStack());
                 pOutput.accept(MHItems.STIRRING_SPOON.get());
                 pOutput.accept(MHItems.WINE_GLASS.get());
                 pOutput.accept(MHItems.ADELHYDE.get());

@@ -3,10 +3,13 @@ package cn.jacksigxu.min3halla.block;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.WasteBinBlockEntity;
 import cn.jacksigxu.min3halla.init.MHItems;
+import cn.jacksigxu.min3halla.item.IceShovelItem;
 import cn.jacksigxu.min3halla.item.IngredientTankItem;
 import cn.jacksigxu.min3halla.item.ShakerItem;
 import cn.jacksigxu.min3halla.tool.FluidPouring;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -20,13 +23,17 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
 @SuppressWarnings("deprecation")
 public class WasteBinBlock extends Block implements EntityBlock {
+    private static final int ICE_WASTE_AMOUNT = 250;
     private static final VoxelShape SHAPE = box(2, 0, 2, 14, 16, 14);
 
     public WasteBinBlock() {
@@ -58,6 +65,19 @@ public class WasteBinBlock extends Block implements EntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof IceShovelItem && IceShovelItem.isFilled(held)) {
+            if (!level.isClientSide) {
+                FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(intake -> {
+                    var meltedIce = new FluidStack(Fluids.WATER, ICE_WASTE_AMOUNT);
+                    if (intake.fill(meltedIce, FluidAction.SIMULATE) == ICE_WASTE_AMOUNT
+                            && intake.fill(meltedIce, FluidAction.EXECUTE) == ICE_WASTE_AMOUNT) {
+                        IceShovelItem.setFilled(held, false);
+                        playPourSound(level, pos);
+                    }
+                });
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (held.is(MHItems.WINE_GLASS.get())) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof WasteBinBlockEntity bin && bin.tryFillGlass()) {
                 ItemStack drink = new ItemStack(MHItems.ERROR_DRINK.get());
@@ -68,9 +88,13 @@ public class WasteBinBlock extends Block implements EntityBlock {
         if (held.getItem() instanceof ShakerItem) {
             if (!level.isClientSide && ShakerItem.isOpen(held)) {
                 FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(intake -> {
-                    ItemStack extra = ShakerBlockEntity.emptyItemInto(held, intake);
+                    var result = ShakerBlockEntity.emptyItemInto(held, intake);
+                    ItemStack extra = result.extra();
                     if (!extra.isEmpty() && !player.addItem(extra)) {
                         player.drop(extra, false);
+                    }
+                    if (result.poured() > 0) {
+                        playPourSound(level, pos);
                     }
                 });
             }
@@ -79,8 +103,11 @@ public class WasteBinBlock extends Block implements EntityBlock {
         if (held.getItem() instanceof IngredientTankItem) {
             if (!level.isClientSide) {
                 FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(intake ->
-                        FluidUtil.getFluidHandler(held)
-                                .ifPresent(source -> FluidPouring.transfer(source, intake, Integer.MAX_VALUE)));
+                        FluidUtil.getFluidHandler(held).ifPresent(source -> {
+                            if (FluidPouring.transfer(source, intake, Integer.MAX_VALUE) > 0) {
+                                playPourSound(level, pos);
+                            }
+                        }));
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -91,5 +118,9 @@ public class WasteBinBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    private static void playPourSound(Level level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 }

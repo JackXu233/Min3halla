@@ -19,6 +19,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MHBlocks.DRINK_MIXER.get(), MHBlocks.FERMENT_BARREL.get(), MHBlocks.BTC_FILLING_MACHINE.get());
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(MHBlocks.DRINK_MIXER.get(), MHBlocks.FERMENT_BARREL.get(),
+                MHBlocks.BTC_FILLING_MACHINE.get(), MHBlocks.SHAKER.get(), MHBlocks.MEASURING_CUP.get(),
+                MHBlocks.JIGGER.get(), MHBlocks.INGREDIENT_TANK.get(), MHBlocks.WASTE_BIN.get(), MHBlocks.ICE_BUCKET.get());
     }
 }

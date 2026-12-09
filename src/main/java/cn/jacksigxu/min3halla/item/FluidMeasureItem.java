@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.item;
 
 import cn.jacksigxu.min3halla.block.ShakerBlock;
+import cn.jacksigxu.min3halla.block.WasteBinBlock;
 import cn.jacksigxu.min3halla.block.entity.IngredientTankBlockEntity;
 import cn.jacksigxu.min3halla.tool.FluidPouring;
 import cn.jacksigxu.min3halla.tool.TooltipTool;
@@ -29,7 +30,8 @@ public abstract class FluidMeasureItem extends BlockItem {
 
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-        boolean shaker = context.getLevel().getBlockState(context.getClickedPos()).getBlock() instanceof ShakerBlock;
+        Block target = context.getLevel().getBlockState(context.getClickedPos()).getBlock();
+        boolean shaker = target instanceof ShakerBlock;
         if (shaker && FluidUtil.getFluidContained(stack).isEmpty()) {
             return InteractionResult.FAIL;
         }
@@ -41,9 +43,9 @@ public abstract class FluidMeasureItem extends BlockItem {
             player.startUsingItem(context.getHand());
             return InteractionResult.CONSUME;
         }
+        var sound = shaker ? SoundEvents.BOTTLE_EMPTY : target instanceof WasteBinBlock ? SoundEvents.BUCKET_EMPTY : null;
         return FluidUtil.getFluidHandler(stack)
-                .map(source -> FluidPouring.pourIntoBlock(context, source, source.getTankCapacity(0),
-                        shaker ? SoundEvents.BOTTLE_EMPTY : null))
+                .map(source -> FluidPouring.pourIntoBlock(context, source, source.getTankCapacity(0), sound))
                 .orElse(InteractionResult.PASS);
     }
 

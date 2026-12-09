@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.item;
 
 import cn.jacksigxu.min3halla.client.renderer.IceShovelItemRenderer;
+import cn.jacksigxu.min3halla.init.MHItems;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
@@ -19,6 +20,12 @@ public class IceShovelItem extends Item {
     public static boolean isFilled(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag != null && tag.getBoolean(FILLED_TAG);
+    }
+
+    public static ItemStack createFullStack() {
+        ItemStack stack = new ItemStack(MHItems.ICE_SHOVEL.get());
+        setFilled(stack, true);
+        return stack;
     }
 
     public static void setFilled(ItemStack stack, boolean filled) {

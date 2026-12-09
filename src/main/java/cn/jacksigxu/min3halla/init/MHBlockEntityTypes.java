@@ -31,6 +31,9 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<WasteBinBlockEntity>> WASTE_BIN_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("waste_bin_block_entity",
                     () -> BlockEntityType.Builder.of(WasteBinBlockEntity::new, MHBlocks.WASTE_BIN.get()).build(null));
+    public static final RegistryObject<BlockEntityType<IceBucketBlockEntity>> ICE_BUCKET_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("ice_bucket_block_entity",
+                    () -> BlockEntityType.Builder.of(IceBucketBlockEntity::new, MHBlocks.ICE_BUCKET.get()).build(null));
     public static final RegistryObject<BlockEntityType<BedrockDrinkBlockEntity>> BEDROCK_DRINK_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("bedrock_drink_block_entity",
                     () -> BlockEntityType.Builder.of(BedrockDrinkBlockEntity::new, MHBlocks.BLOCKS.getEntries().stream()

@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.datagen;
 
+import cn.jacksigxu.min3halla.block.IceBucketBlock;
 import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
@@ -15,9 +16,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
 import net.minecraft.world.level.storage.loot.functions.CopyNbtFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
+import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.nbt.ContextNbtProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -96,6 +99,14 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
         this.dropSelf(MHBlocks.ERROR_DRINK_BLOCK.get());
         this.dropSelf(MHBlocks.WASTE_BIN.get());
+        Block iceBucket = MHBlocks.ICE_BUCKET.get();
+        var emptyBucket = LootItemBlockStatePropertyCondition.hasBlockStateProperties(iceBucket)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(IceBucketBlock.ICE, 0));
+        var copyIce = CopyBlockState.copyState(iceBucket).copy(IceBucketBlock.ICE)
+                .when(InvertedLootItemCondition.invert(emptyBucket));
+        this.add(iceBucket, LootTable.lootTable().withPool(this.applyExplosionCondition(iceBucket, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(iceBucket).apply(copyIce)))));
     }
 
     private void dropWithBlockEntityNbt(Block block, String source, String target, String... additionalKeys) {

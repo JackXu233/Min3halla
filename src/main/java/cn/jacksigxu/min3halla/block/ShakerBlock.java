@@ -129,7 +129,7 @@ public class ShakerBlock extends Block implements EntityBlock {
             }
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker && shaker.tryAddIce()) {
                 IceShovelItem.setFilled(held, false);
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.6F, 1.4F);
+                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 0.8F, 1.15F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

@@ -230,23 +230,26 @@ public class ShakerBlockEntity extends BlockEntity {
                 && Arrays.stream(fluids).noneMatch(amount -> amount > 0);
     }
 
-    public static ItemStack emptyItemInto(ItemStack stack, IFluidHandler destination) {
+    public static EmptyingResult emptyItemInto(ItemStack stack, IFluidHandler destination) {
         CompoundTag data = BlockItem.getBlockEntityData(stack);
         if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
-            return ItemStack.EMPTY;
+            return new EmptyingResult(ItemStack.EMPTY, 0);
         }
         CompoundTag contents = data.getCompound(CONTENTS_TAG);
         int[] amounts = contents.getIntArray(FLUIDS_TAG);
         boolean hasRemainingFluid = false;
+        int poured = 0;
         for (int tank = 0; tank < Math.min(amounts.length, INGREDIENT_FLUIDS.size()); tank++) {
             if (amounts[tank] > 0) {
                 var fluid = new FluidStack(INGREDIENT_FLUIDS.get(tank).get(), amounts[tank]);
-                amounts[tank] -= destination.fill(fluid, IFluidHandler.FluidAction.EXECUTE);
+                int accepted = destination.fill(fluid, IFluidHandler.FluidAction.EXECUTE);
+                amounts[tank] -= accepted;
+                poured += accepted;
                 hasRemainingFluid |= amounts[tank] > 0;
             }
         }
         if (hasRemainingFluid) {
-            return ItemStack.EMPTY;
+            return new EmptyingResult(ItemStack.EMPTY, poured);
         }
 
         migrateItemSlots(contents);
@@ -254,8 +257,10 @@ public class ShakerBlockEntity extends BlockEntity {
         storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
         ItemStack extra = storedItems.getStackInSlot(EXTRA_SLOT);
         data.remove(CONTENTS_TAG);
-        return extra;
+        return new EmptyingResult(extra, poured);
     }
+
+    public record EmptyingResult(ItemStack extra, int poured) {}
 
     @Override
     public AABB getRenderBoundingBox() {

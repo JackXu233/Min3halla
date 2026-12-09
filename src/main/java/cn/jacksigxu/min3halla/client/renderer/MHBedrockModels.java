@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.client.renderer;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.IceBucketBlock;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.model.BedrockModel;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockModelPOJO;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.resource.RawResourceLoaders;
@@ -38,6 +39,20 @@ public final class MHBedrockModels {
         }
     }
 
+    public static void renderIceBucket(int ice, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+        BedrockModel model = models.get(Variant.ICE_BUCKET);
+        if (model == null) {
+            return;
+        }
+        for (int index = 1; index <= IceBucketBlock.CAPACITY; index++) {
+            var bone = model.getBone("ice" + index);
+            if (bone != null) {
+                bone.visible = index > IceBucketBlock.CAPACITY - ice;
+            }
+        }
+        render(Variant.ICE_BUCKET, poseStack, buffers, light, overlay);
+    }
+
     public enum Variant {
         CLOSED("shaker_pot_default", "shaker_pot"),
         OPEN_BLOCK("shaker_pot_open", "shaker_pot"),
@@ -46,7 +61,8 @@ public final class MHBedrockModels {
         MEASURING_CUP("measuring_cup", "measuring_cup"),
         JIGGER("jigger", "jigger"),
         INGREDIENT_TANK("ingredient_tank", "ingredient_tank"),
-        WASTE_BIN("waste_bin", "waste_bin");
+        WASTE_BIN("waste_bin", "waste_bin"),
+        ICE_BUCKET("ice_bucket", "ice_bucket");
 
         private final ResourceLocation location;
         private final RenderType renderType;

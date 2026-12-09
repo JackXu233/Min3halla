@@ -2,6 +2,12 @@
   "values": [
     "min3halla:drink_mixer",
     "min3halla:ferment_barrel",
-    "min3halla:btc_filling_machine"
+    "min3halla:btc_filling_machine",
+    "min3halla:shaker",
+    "min3halla:measuring_cup",
+    "min3halla:jigger",
+    "min3halla:ingredient_tank",
+    "min3halla:waste_bin",
+    "min3halla:ice_bucket"
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "min3halla:ice_bucket",
+              "conditions": [
+                {
+                  "condition": "minecraft:inverted",
+                  "term": {
+                    "block": "min3halla:ice_bucket",
+                    "condition": "minecraft:block_state_property",
+                    "properties": {
+                      "ice": "0"
+                    }
+                  }
+                }
+              ],
+              "properties": [
+                "ice"
+              ]
+            }
+          ],
+          "name": "min3halla:ice_bucket"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "min3halla:blocks/ice_bucket"
+}

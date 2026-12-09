@@ -34,6 +34,7 @@ public class ClientRenderHandler {
                 context -> new IngredientTankRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.BEDROCK_DRINK_BLOCK_ENTITY.get(), context -> new BedrockDrinkRenderer());
         event.registerBlockEntityRenderer(MHBlockEntityTypes.WASTE_BIN_BLOCK_ENTITY.get(), context -> new WasteBinRenderer());
+        event.registerBlockEntityRenderer(MHBlockEntityTypes.ICE_BUCKET_BLOCK_ENTITY.get(), context -> new IceBucketRenderer());
     }
 
     @SubscribeEvent
