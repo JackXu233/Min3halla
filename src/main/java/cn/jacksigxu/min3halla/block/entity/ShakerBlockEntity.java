@@ -4,6 +4,7 @@ import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import cn.jacksigxu.min3halla.init.MHFluid;
 import cn.jacksigxu.min3halla.init.MHItems;
+import cn.jacksigxu.min3halla.item.DrinkItem;
 import cn.jacksigxu.min3halla.recipe.MixingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +36,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class ShakerBlockEntity extends BlockEntity {
-    public static final int FLUID_CAPACITY = 2800;
+    public static final int FLUID_CAPACITY = 3000;
     public static final String CONTENTS_TAG = "Contents";
     private static final String FLUIDS_TAG = "Fluids";
 
@@ -189,7 +190,7 @@ public class ShakerBlockEntity extends BlockEntity {
         return ingredientSwapStartAngle * (1 - (float) Mth.smoothstep(progress));
     }
 
-    public static ItemStack mixItem(ItemStack stack, Level level, boolean blended) {
+    public static ItemStack mixItem(ItemStack stack, Level level, boolean blended, int progress) {
         ItemContents contents = getItemContents(stack);
         if (contents.isEmpty()) {
             return ItemStack.EMPTY;
@@ -211,11 +212,31 @@ public class ShakerBlockEntity extends BlockEntity {
                 if (recipe.big) {
                     drink.getOrCreateTag().putBoolean("Big", true);
                 }
+                int[] targets = {recipe.ade, recipe.bex, recipe.pwd, recipe.fla, recipe.kar};
+                int score = 0;
+                for (int i = 0; i < targets.length; i++) {
+                    // An unrestricted ingredient has no target deviation.
+                    int difference = targets[i] == -1 ? 0 : Math.abs(contents.amount(i) - targets[i] * 125);
+                    score += ingredientScore(difference);
+                }
+                score += techniqueScore(Math.abs(progress - (blended ? 200 : 100)));
+                drink.getOrCreateTag().remove(DrinkItem.STANDARD_TAG);
+                drink.getOrCreateTag().putShort(DrinkItem.SCORE_TAG, (short) score);
                 return drink;
             }
             needsBlend |= recipe.blend;
         }
         return needsBlend ? ItemStack.EMPTY : new ItemStack(MHItems.ERROR_DRINK.get());
+    }
+
+    public static int ingredientScore(int difference) {
+        int deviation = Math.abs(difference);
+        return deviation == 0 ? 2 : deviation <= 10 ? 1 : deviation <= 20 ? 0 : deviation <= 30 ? -1 : -2;
+    }
+
+    public static int techniqueScore(int difference) {
+        int deviation = Math.abs(difference);
+        return deviation == 0 ? 2 : deviation <= 5 ? 1 : deviation <= 15 ? 0 : -1;
     }
 
     /** 壶里是否还有原料，用来区分“摇坏了”和“空壶乱摇”。 */

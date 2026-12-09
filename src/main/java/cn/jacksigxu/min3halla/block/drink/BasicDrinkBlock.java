@@ -29,6 +29,50 @@ public class BasicDrinkBlock extends Block {
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
+    // Zero denotes a standard product; 1..24 encode hand-mixed scores -11..12.
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty QUALITY_SCORE =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("quality_score", 0, 24);
+
+    protected BlockState applyQuality(BlockState state, net.minecraft.world.item.ItemStack stack) {
+        var tag = stack.getTag();
+        int encoded = 0;
+        if (tag != null && !tag.getBoolean(cn.jacksigxu.min3halla.item.DrinkItem.STANDARD_TAG)
+                && tag.contains(cn.jacksigxu.min3halla.item.DrinkItem.SCORE_TAG, net.minecraft.nbt.Tag.TAG_SHORT)) {
+            encoded = net.minecraft.util.Mth.clamp(tag.getShort(cn.jacksigxu.min3halla.item.DrinkItem.SCORE_TAG), -11, 12) + 12;
+        }
+        return state.setValue(QUALITY_SCORE, encoded);
+    }
+
+    @Override
+    public net.minecraft.world.item.ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+        var stack = super.getCloneItemStack(level, pos, state);
+        restoreQuality(stack, state);
+        return stack;
+    }
+
+    private static void restoreQuality(net.minecraft.world.item.ItemStack stack, BlockState state) {
+        int encoded = state.getValue(QUALITY_SCORE);
+        if (encoded > 0) {
+            stack.getOrCreateTag().remove(cn.jacksigxu.min3halla.item.DrinkItem.STANDARD_TAG);
+            stack.getOrCreateTag().putShort(cn.jacksigxu.min3halla.item.DrinkItem.SCORE_TAG, (short) (encoded - 12));
+        } else {
+            stack.getOrCreateTag().remove(cn.jacksigxu.min3halla.item.DrinkItem.SCORE_TAG);
+            stack.getOrCreateTag().putBoolean(cn.jacksigxu.min3halla.item.DrinkItem.STANDARD_TAG, true);
+        }
+    }
+
+    @Override
+    public java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        var drops = super.getDrops(state, builder);
+        for (var stack : drops) {
+            if (stack.getItem() == asItem()) {
+                restoreQuality(stack, state);
+            }
+        }
+        return drops;
+    }
+
     protected final Function<BlockState, VoxelShape> shapeFunction;
 
     public BasicDrinkBlock(VoxelShape shape) {
@@ -69,13 +113,13 @@ public class BasicDrinkBlock extends Block {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING);
+        pBuilder.add(FACING).add(QUALITY_SCORE);
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
-        return this.defaultBlockState().setValue(FACING, pContext.getHorizontalDirection().getOpposite());
+        return applyQuality(this.defaultBlockState().setValue(FACING, pContext.getHorizontalDirection().getOpposite()), pContext.getItemInHand());
     }
 
     @Override

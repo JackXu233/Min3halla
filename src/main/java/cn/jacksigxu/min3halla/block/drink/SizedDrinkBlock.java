@@ -50,7 +50,7 @@ public class SizedDrinkBlock extends BasicDrinkBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING).add(DOUBLE_INGREDIENTS);
+        pBuilder.add(FACING).add(DOUBLE_INGREDIENTS).add(QUALITY_SCORE);
     }
 
     @Nullable
@@ -61,7 +61,7 @@ public class SizedDrinkBlock extends BasicDrinkBlock {
         if (item.getItem() instanceof DrinkItem && !(item.getItem() instanceof BigDrinkItem)) {
             state = state.setValue(DOUBLE_INGREDIENTS, item.getTag() != null && item.getTag().contains("Big") && item.getTag().getBoolean("Big"));
         }
-        return state;
+        return applyQuality(state, item);
     }
 
     @Override

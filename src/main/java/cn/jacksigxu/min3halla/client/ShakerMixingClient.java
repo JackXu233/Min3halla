@@ -146,10 +146,15 @@ public final class ShakerMixingClient {
         int left = center - 60;
         int top = graphics.guiHeight() / 2 + 24;
         int span = 120;
-        int boundary = (ShakerItem.MIX_PROGRESS + ShakerItem.BLEND_PROGRESS) / 2;
+        int boundary = ShakerItem.MIX_PROGRESS + ShakerItem.PERFECT_RANGE;
         int divider = left + span * boundary / ShakerItem.MAX_PROGRESS;
         int fillEnd = left + span * filled / ShakerItem.MAX_PROGRESS;
         graphics.fill(left - 1, top - 1, center + 61, top + 6, 0xD0202020);
+        for (int target : new int[]{ShakerItem.MIX_PROGRESS, ShakerItem.BLEND_PROGRESS}) {
+            int start = left + span * (target - ShakerItem.PERFECT_RANGE) / ShakerItem.MAX_PROGRESS;
+            int end = left + span * (target + ShakerItem.PERFECT_RANGE) / ShakerItem.MAX_PROGRESS;
+            graphics.fill(start, top - 2, end + 1, top + 7, 0x806E9B78);
+        }
         graphics.fill(left, top, Math.min(divider, fillEnd), top + 5, 0xFFEBB957);
         if (fillEnd > divider) {
             graphics.fill(divider, top, fillEnd, top + 5, 0xFF55C4B0);
@@ -158,8 +163,7 @@ public final class ShakerMixingClient {
         int blendTarget = left + span * ShakerItem.BLEND_PROGRESS / ShakerItem.MAX_PROGRESS;
         graphics.fill(mixTarget, top, mixTarget + 1, top + 5, 0xC0FFFFFF);
         graphics.fill(blendTarget, top, blendTarget + 1, top + 5, 0xC0FFFFFF);
-        graphics.fill(divider, top - 1, divider + 1, top + 6, 0xFFFFFFFF);
-        String label = filled >= boundary ? "hud.min3halla.shaker.blend" : "hud.min3halla.shaker.mix";
-        graphics.drawCenteredString(client.font, Component.translatable(label), center, top - 12, 0xFFFFFF);
+        String label = filled > boundary ? "hud.min3halla.shaker.blend" : "hud.min3halla.shaker.mix";
+        graphics.drawCenteredString(client.font, Component.translatable(label, progress + "%"), center, top - 12, 0xFFFFFF);
     }
 }

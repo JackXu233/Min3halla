@@ -261,14 +261,15 @@ public class ShakerItem extends BlockItem {
         }
         ItemStack drink;
         if (outcome.isValid()) {
-            // TODO 品阶：现在只判断调制 / 调和是否成立。后续评级要以 MIX_PROGRESS / BLEND_PROGRESS 为完美值，
-            //  偏差越大评级越低，所以评级所需的进度偏差要在这里（进度被丢弃前）写进产物。
-            drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended());
+            drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended(), session.progress);
         } else {
             drink = ItemStack.EMPTY;
         }
         if (drink.isEmpty()) {
             drink = new ItemStack(MHItems.ERROR_DRINK.get());
+        }
+        if (drink.is(MHItems.ERROR_DRINK.get())) {
+            drink.getOrCreateTag().putShort(DrinkItem.SCORE_TAG, (short) -11);
         }
         clearIngredients(stack);
         stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));

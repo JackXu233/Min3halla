@@ -46,7 +46,7 @@ public class MutableAlcoholDrinkBlock extends SizedDrinkBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
-        pBuilder.add(FACING).add(DOUBLE_INGREDIENTS).add(ALCOHOL);
+        pBuilder.add(FACING).add(DOUBLE_INGREDIENTS).add(ALCOHOL).add(QUALITY_SCORE);
     }
 
     @Nullable

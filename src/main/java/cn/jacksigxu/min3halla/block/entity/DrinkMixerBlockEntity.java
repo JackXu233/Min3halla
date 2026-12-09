@@ -352,6 +352,7 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
         if (result == null) {
             makeFailOutput();
         } else if (canShakerPotInsertItem()) {
+            result.getOrCreateTag().putBoolean(cn.jacksigxu.min3halla.item.DrinkItem.STANDARD_TAG, true);
             stack.getOrCreateTag().put("Result", result.serializeNBT());
             stack.getOrCreateTag().putBoolean("Blend", recipe.blend);
             if (recipe.kar == -1) {

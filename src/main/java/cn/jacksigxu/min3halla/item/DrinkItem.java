@@ -5,6 +5,7 @@ import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvent;
@@ -25,6 +26,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DrinkItem extends PlaceableFoodItem {
+
+    public static final String SCORE_TAG = "Score";
+    public static final String STANDARD_TAG = "Standard";
 
     // 默认为0，设置为-1表示这是任意酒精度的饮品
     protected int alcohol;
@@ -98,6 +102,7 @@ public class DrinkItem extends PlaceableFoodItem {
             pTooltipComponents.add(Component.translatable("des.min3halla.big").withStyle(ChatFormatting.WHITE));
         }
 
+        pTooltipComponents.add(Component.translatable("des.min3halla.quality", getQuality(pStack)).withStyle(ChatFormatting.GOLD));
         makeTagTooltip(pStack, pTooltipComponents);
 
         if (this.alcohol == -1) {
@@ -105,6 +110,30 @@ public class DrinkItem extends PlaceableFoodItem {
                 pTooltipComponents.add(Component.translatable("des.min3halla.alcohol", pStack.getTag().getInt("Alcohol")).withStyle(ChatFormatting.AQUA));
             }
         }
+    }
+
+    public static MutableComponent getQuality(ItemStack stack) {
+        var tag = stack.getTag();
+        if (tag == null || tag.getBoolean(STANDARD_TAG) || !tag.contains(SCORE_TAG, Tag.TAG_SHORT)) {
+            return Component.translatable("des.min3halla.quality.standard").withStyle(ChatFormatting.AQUA);
+        }
+        short score = tag.getShort(SCORE_TAG);
+        String quality = "superb";
+        var color = ChatFormatting.RED;
+        if (score < 0) {
+            quality = "poor";
+            color = ChatFormatting.WHITE;
+        } else if (score <= 3) {
+            quality = "normal";
+            color = ChatFormatting.AQUA;
+        } else if (score <= 7) {
+            quality = "fine";
+            color = ChatFormatting.LIGHT_PURPLE;
+        } else if (score <= 10) {
+            quality = "premium";
+            color = ChatFormatting.GOLD;
+        }
+        return Component.translatable("des.min3halla.quality." + quality).withStyle(color);
     }
 
     protected void makeTagTooltip(ItemStack stack, List<Component> tooltips) {
