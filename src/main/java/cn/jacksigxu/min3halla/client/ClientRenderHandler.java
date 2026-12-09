@@ -6,6 +6,9 @@ import cn.jacksigxu.min3halla.client.resource.BedrockItemResources;
 import cn.jacksigxu.min3halla.client.tooltip.ClientImageTooltip;
 import cn.jacksigxu.min3halla.client.tooltip.ImageTooltip;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
+import cn.jacksigxu.min3halla.init.MHBlocks;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -21,6 +24,7 @@ public class ClientRenderHandler {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ShakerArmPose::init);
+        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(MHBlocks.WINE_GLASS.get(), RenderType.cutout()));
     }
 
     @SubscribeEvent

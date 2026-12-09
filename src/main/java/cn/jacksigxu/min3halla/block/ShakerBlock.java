@@ -144,12 +144,17 @@ public class ShakerBlock extends Block implements EntityBlock {
 
         if (state.getValue(OPEN) && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker) {
             if (held.is(MHItems.STIRRING_SPOON.get())) {
-                shaker.swapIngredients();
+                if (shaker.swapIngredients()) {
+                    level.playSound(null, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 0.65F, 1.3F);
+                }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
             if (shaker.acceptsIngredient(held)) {
-                if (shaker.tryAddIngredient(held) && !player.getAbilities().instabuild) {
-                    held.shrink(1);
+                if (shaker.tryAddIngredient(held)) {
+                    if (!player.getAbilities().instabuild) {
+                        held.shrink(1);
+                    }
+                    level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7F, 1.25F);
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }

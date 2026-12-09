@@ -169,30 +169,17 @@ public class ShakerBlockEntity extends BlockEntity {
     }
 
     public static ItemStack mixItem(ItemStack stack, Level level, boolean blended) {
-        CompoundTag data = BlockItem.getBlockEntityData(stack);
-        if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
+        ItemContents contents = getItemContents(stack);
+        if (contents.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        CompoundTag contents = data.getCompound(CONTENTS_TAG).copy();
-        migrateItemSlots(contents);
-        ItemStackHandler storedItems = new ItemStackHandler(ITEM_SLOTS);
-        storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
-        ItemStack dye = storedItems.getStackInSlot(DYE_SLOT);
-        ItemStack extra = storedItems.getStackInSlot(EXTRA_SLOT);
-        boolean ice = contents.getBoolean(ICE_TAG);
-        boolean aged = contents.getBoolean(AGED_TAG);
-        int[] fluids = contents.getIntArray(FLUIDS_TAG);
-        if (isEmptyContents(ice, aged, dye, extra, fluids)) {
-            return ItemStack.EMPTY;
-        }
-
-        int[] amounts = new int[INGREDIENT_FLUIDS.size()];
-        for (int tank = 0; tank < Math.min(amounts.length, fluids.length); tank++) {
-            amounts[tank] = (Mth.clamp(fluids[tank], 0, FLUID_CAPACITY) + 62) / 125;
+        int[] amounts = new int[contents.tankCount()];
+        for (int tank = 0; tank < amounts.length; tank++) {
+            amounts[tank] = contents.portions(tank);
         }
         boolean needsBlend = false;
         for (MixingRecipe recipe : level.getRecipeManager().getAllRecipesFor(MixingRecipe.Type.INSTANCE)) {
-            if (!recipe.matchesIngredients(amounts, ice, aged, dye, extra)) {
+            if (!recipe.matchesIngredients(amounts, contents.hasIce(), contents.aged(), contents.dye(), contents.extra())) {
                 continue;
             }
             if (recipe.blend == blended) {
@@ -212,22 +199,43 @@ public class ShakerBlockEntity extends BlockEntity {
 
     /** 壶里是否还有原料，用来区分“摇坏了”和“空壶乱摇”。 */
     public static boolean hasContents(ItemStack stack) {
+        return !getItemContents(stack).isEmpty();
+    }
+
+    public static ItemContents getItemContents(ItemStack stack) {
         CompoundTag data = BlockItem.getBlockEntityData(stack);
         if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
-            return false;
+            return new ItemContents(new int[0], false, false, ItemStack.EMPTY, ItemStack.EMPTY);
         }
         CompoundTag contents = data.getCompound(CONTENTS_TAG).copy();
         migrateItemSlots(contents);
         ItemStackHandler storedItems = new ItemStackHandler(ITEM_SLOTS);
         storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
-        return !isEmptyContents(contents.getBoolean(ICE_TAG), contents.getBoolean(AGED_TAG),
-                storedItems.getStackInSlot(DYE_SLOT), storedItems.getStackInSlot(EXTRA_SLOT),
-                contents.getIntArray(FLUIDS_TAG));
+        return new ItemContents(contents.getIntArray(FLUIDS_TAG), contents.getBoolean(ICE_TAG),
+                contents.getBoolean(AGED_TAG), storedItems.getStackInSlot(DYE_SLOT), storedItems.getStackInSlot(EXTRA_SLOT));
     }
 
-    private static boolean isEmptyContents(boolean ice, boolean aged, ItemStack dye, ItemStack extra, int[] fluids) {
-        return !ice && !aged && dye.isEmpty() && extra.isEmpty()
-                && Arrays.stream(fluids).noneMatch(amount -> amount > 0);
+    public record ItemContents(int[] fluids, boolean hasIce, boolean aged, ItemStack dye, ItemStack extra) {
+        public boolean isEmpty() {
+            return !hasIce && !aged && dye.isEmpty() && extra.isEmpty()
+                    && Arrays.stream(fluids).noneMatch(amount -> amount > 0);
+        }
+
+        public int tankCount() {
+            return INGREDIENT_FLUIDS.size();
+        }
+
+        public Fluid getFluid(int tank) {
+            return INGREDIENT_FLUIDS.get(tank).get();
+        }
+
+        public int amount(int tank) {
+            return tank < fluids.length ? Mth.clamp(fluids[tank], 0, FLUID_CAPACITY) : 0;
+        }
+
+        public int portions(int tank) {
+            return (amount(tank) + 62) / 125;
+        }
     }
 
     public static EmptyingResult emptyItemInto(ItemStack stack, IFluidHandler destination) {
@@ -285,16 +293,18 @@ public class ShakerBlockEntity extends BlockEntity {
         return true;
     }
 
-    public void swapIngredients() {
+    public boolean swapIngredients() {
         if (!canAccessContents()) {
-            return;
+            return false;
         }
         ItemStack dye = items.getStackInSlot(DYE_SLOT);
         ItemStack extra = items.getStackInSlot(EXTRA_SLOT);
-        if (!dye.isEmpty() || !extra.isEmpty()) {
-            items.setIngredient(DYE_SLOT, extra);
-            items.setIngredient(EXTRA_SLOT, dye);
+        if (dye.isEmpty() && extra.isEmpty()) {
+            return false;
         }
+        items.setIngredient(DYE_SLOT, extra);
+        items.setIngredient(EXTRA_SLOT, dye);
+        return true;
     }
 
     public ItemStack takeIngredient() {

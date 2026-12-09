@@ -4,34 +4,49 @@ import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.client.renderer.ShakerArmPose;
 import cn.jacksigxu.min3halla.client.renderer.ShakerItemRenderer;
+import cn.jacksigxu.min3halla.client.tooltip.ImageTooltip;
+import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHItems;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.*;
 import java.util.function.Consumer;
 
 public class ShakerItem extends BlockItem {
     public static final int MIX_PROGRESS = 100;
     public static final int BLEND_PROGRESS = 200;
     public static final int PERFECT_RANGE = 25;
-    public static final int MAX_PROGRESS = 300;
+    public static final int MAX_PROGRESS = 250;
     public static final int NO_MIX_PROGRESS = 50;
     public static final int MIN_STROKE_DISTANCE = 18;
     public static final int STRONG_STROKE_DISTANCE = 36;
@@ -40,6 +55,7 @@ public class ShakerItem extends BlockItem {
     private static final int MAX_PROGRESS_PER_REVERSAL = 5;
     private static final String PROGRESS_TAG = "ShakeProgress";
     private static final String RESULT_TAG = "Result";
+    private static final String METHOD_TAG = "ShakeMethod";
     private static final String POUR_OPEN_TAG = "PourOpen";
     private static final Map<Player, ShakeSession> SESSIONS = new WeakHashMap<>();
 
@@ -68,6 +84,9 @@ public class ShakerItem extends BlockItem {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (isPourOpen(context.getItemInHand()) && context.getLevel().getBlockState(context.getClickedPos()).is(MHBlocks.WINE_GLASS.get())) {
+            return pourIntoGlass(context);
+        }
         Player player = context.getPlayer();
         return player != null && player.isShiftKeyDown() && !isFinished(context.getItemInHand())
                 ? super.useOn(context) : InteractionResult.PASS;
@@ -80,7 +99,6 @@ public class ShakerItem extends BlockItem {
             if (!level.isClientSide && !isPourOpen(stack)) {
                 stack.getOrCreateTag().putBoolean(POUR_OPEN_TAG, true);
             }
-            // TODO: Pour the prepared drink from the open spout into a serving glass.
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
         if (player.isShiftKeyDown()) {
@@ -102,6 +120,47 @@ public class ShakerItem extends BlockItem {
             SESSIONS.put(player, new ShakeSession(stack));
         }
         return InteractionResultHolder.consume(stack);
+    }
+
+    private InteractionResult pourIntoGlass(UseOnContext context) {
+        ItemStack shaker = context.getItemInHand();
+        ItemStack drink = ItemStack.of(shaker.getTagElement(RESULT_TAG));
+        Player player = context.getPlayer();
+        if (!(drink.getItem() instanceof BlockItem drinkItem) || player == null) {
+            return InteractionResult.FAIL;
+        }
+        if (!(context.getLevel() instanceof ServerLevel level)) {
+            return InteractionResult.SUCCESS;
+        }
+
+        var pos = context.getClickedPos();
+        var hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, context.isInside());
+        var placement = new BlockPlaceContext(level, player, context.getHand(), drink, hit) {
+            @Override
+            public BlockPos getClickedPos() {
+                return pos;
+            }
+        };
+        Block block = drinkItem.getBlock();
+        var state = block.getStateForPlacement(placement);
+        if (state == null || !state.canSurvive(level, pos) || !level.setBlockAndUpdate(pos, state)) {
+            return InteractionResult.FAIL;
+        }
+
+        BlockItem.updateCustomBlockEntityTag(level, player, pos, drink);
+        block.setPlacedBy(level, pos, state, player, drink);
+        shaker.removeTagKey(RESULT_TAG);
+        shaker.removeTagKey(METHOD_TAG);
+        shaker.removeTagKey(POUR_OPEN_TAG);
+        level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
+        level.playSound(null, pos, SoundEvents.EVOKER_CAST_SPELL, SoundSource.BLOCKS, 0.65F, 1.35F);
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.75F, 1.55F);
+        double x = pos.getX() + 0.5;
+        double y = pos.getY() + 0.6;
+        double z = pos.getZ() + 0.5;
+        level.sendParticles(ParticleTypes.POOF, x, y, z, 8, 0.18, 0.12, 0.18, 0.03);
+        level.sendParticles(ParticleTypes.END_ROD, x, y, z, 18, 0.22, 0.16, 0.22, 0.045);
+        return InteractionResult.CONSUME;
     }
 
     public static void recordShake(Player player, int direction, int strength) {
@@ -161,6 +220,54 @@ public class ShakerItem extends BlockItem {
             data.remove(ShakerBlockEntity.CONTENTS_TAG);
         }
         stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
+        stack.getOrCreateTag().putString(METHOD_TAG, outcome.name());
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    @Override
+    public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
+        if (isFinished(stack)) {
+            ItemStack drink = ItemStack.of(stack.getTagElement(RESULT_TAG));
+            if (drink.isEmpty()) {
+                return Optional.empty();
+            }
+            Component method = switch (stack.getTag().getString(METHOD_TAG)) {
+                case "MIX" -> Component.translatable("des.min3halla.shaker_pot.mix").withStyle(ChatFormatting.YELLOW);
+                case "BLEND" -> Component.translatable("des.min3halla.shaker_pot.blend").withStyle(ChatFormatting.GOLD);
+                case "RUINED" -> Component.translatable("des.min3halla.shaker.ruined").withStyle(ChatFormatting.RED);
+                default -> Component.translatable("des.min3halla.shaker_pot.finished").withStyle(ChatFormatting.GREEN);
+            };
+            return imageTooltip(drink, List.of(drink.getHoverName(), method));
+        }
+
+        var contents = ShakerBlockEntity.getItemContents(stack);
+        if (contents.isEmpty()) {
+            return Optional.empty();
+        }
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("des.min3halla.shaker.contents"));
+        for (int tank = 0; tank < contents.tankCount(); tank++) {
+            lines.add(Component.translatable("des.min3halla.shaker.portions",
+                    contents.getFluid(tank).getFluidType().getDescription(), contents.portions(tank), contents.amount(tank))
+                    .withStyle(contents.amount(tank) > 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
+        }
+        lines.add(Component.translatable("des.min3halla.shaker.dye", ingredientName(contents.dye())));
+        lines.add(Component.translatable("des.min3halla.shaker.extra", ingredientName(contents.extra())));
+        lines.add(Component.translatable("des.min3halla.shaker.flags",
+                Component.translatable(contents.hasIce() ? "gui.yes" : "gui.no"),
+                Component.translatable(contents.aged() ? "gui.yes" : "gui.no")));
+        return imageTooltip(stack, lines);
+    }
+
+    private static Component ingredientName(ItemStack stack) {
+        return stack.isEmpty() ? Component.translatable("des.min3halla.shaker.empty_slot") : stack.getHoverName();
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static Optional<TooltipComponent> imageTooltip(ItemStack icon, List<Component> lines) {
+        var font = Minecraft.getInstance().font;
+        int width = 24 + lines.stream().mapToInt(font::width).max().orElse(0);
+        return Optional.of(new ImageTooltip(width, Math.max(20, lines.size() * 10), icon, lines));
     }
 
     @Override

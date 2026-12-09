@@ -21,11 +21,9 @@ public class ClientImageTooltip implements ClientTooltipComponent {
         guiGraphics.pose().pushPose();
         guiGraphics.renderItem(stack, x, y + 2);
 
-        if (!tooltips.isEmpty()) {
-            guiGraphics.drawString(font, tooltips.get(0), x + 20, y, 5636095);
-        }
-        if (tooltips.size() > 1) {
-            guiGraphics.drawString(font, tooltips.get(1), x + 20, y + 10, 0xFFFFFF);
+        for (int line = 0; line < tooltips.size(); line++) {
+            int color = line == 0 ? 5636095 : 0xFFFFFF;
+            guiGraphics.drawString(font, tooltips.get(line), x + 20, y + line * 10, color);
         }
 
         guiGraphics.pose().popPose();

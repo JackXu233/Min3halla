@@ -22,6 +22,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         horizontalBlock(MHBlocks.DRINK_MIXER.get(), file("block/drink_mixer"));
+        simpleBlock(MHBlocks.WINE_GLASS.get(), models().getExistingFile(mcLoc("block/glass")));
         simpleBlock(MHBlocks.SHAKER.get(), models().getBuilder("shaker_particles")
                 .texture("particle", mcLoc("block/iron_block")));
         simpleBlock(MHBlocks.MEASURING_CUP.get(), models().getBuilder("measuring_cup_particles")

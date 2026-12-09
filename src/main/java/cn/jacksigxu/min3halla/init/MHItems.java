@@ -37,7 +37,7 @@ public class MHItems {
     public static final RegistryObject<Item> ICE_BUCKET = ITEMS.register("ice_bucket",
             () -> new IceBucketItem(MHBlocks.ICE_BUCKET.get()));
     public static final RegistryObject<Item> STIRRING_SPOON = ITEMS.register("stirring_spoon", StirringSpoonItem::new);
-    public static final RegistryObject<Item> WINE_GLASS = ITEMS.register("wine_glass", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> WINE_GLASS = ITEMS.register("wine_glass", () -> new WineGlassItem(MHBlocks.WINE_GLASS.get()));
 
     public static final RegistryObject<Item> ADELHYDE = ITEMS.register("adelhyde", Adelhyde::new);
     public static final RegistryObject<Item> BRONSON_EXTRACT = ITEMS.register("bronson_extract", BronsonExtract::new);
