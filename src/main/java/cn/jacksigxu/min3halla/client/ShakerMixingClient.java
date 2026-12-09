@@ -15,12 +15,16 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = MHMod.MOD_ID, value = Dist.CLIENT)
 public final class ShakerMixingClient {
+    private static final double HAND_MOTION_PER_MOUSE_DELTA = 0.004;
+    private static final double CAMERA_DEGREES_PER_HAND_MOTION = 0.15 * 0.05 / HAND_MOTION_PER_MOUSE_DELTA;
+
     private static int direction;
     private static int sentDirection;
     private static double distance;
@@ -57,8 +61,8 @@ public final class ShakerMixingClient {
             return true;
         }
         dampMotion();
-        motionX = Mth.clamp(motionX + x * 0.004, -0.22, 0.22);
-        motionY = Mth.clamp(motionY + y * 0.004, -0.22, 0.22);
+        motionX = Mth.clamp(motionX + x * HAND_MOTION_PER_MOUSE_DELTA, -0.22, 0.22);
+        motionY = Mth.clamp(motionY + y * HAND_MOTION_PER_MOUSE_DELTA, -0.22, 0.22);
 
         boolean horizontal = Math.abs(x) >= Math.abs(y);
         double movement = horizontal ? x : y;
@@ -107,6 +111,20 @@ public final class ShakerMixingClient {
         poseStack.translate(motionX, -motionY, 0);
         poseStack.mulPose(Axis.ZP.rotationDegrees((float) motionX * -52));
         poseStack.mulPose(Axis.XP.rotationDegrees((float) motionY * 52));
+    }
+
+    @SubscribeEvent
+    public static void shakeCamera(ViewportEvent.ComputeCameraAngles event) {
+        Minecraft client = Minecraft.getInstance();
+        if (!isShaking(client)) {
+            return;
+        }
+
+        dampMotion();
+        float yaw = (float) (motionX * CAMERA_DEGREES_PER_HAND_MOTION);
+        float pitch = (float) (motionY * CAMERA_DEGREES_PER_HAND_MOTION);
+        event.setYaw(event.getYaw() + yaw);
+        event.setPitch(event.getPitch() + (client.options.getCameraType().isMirrored() ? -pitch : pitch));
     }
 
     @SubscribeEvent

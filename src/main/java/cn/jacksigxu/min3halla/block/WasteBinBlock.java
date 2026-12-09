@@ -8,6 +8,7 @@ import cn.jacksigxu.min3halla.item.IngredientTankItem;
 import cn.jacksigxu.min3halla.item.ShakerItem;
 import cn.jacksigxu.min3halla.tool.FluidPouring;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -28,6 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
@@ -66,15 +68,9 @@ public class WasteBinBlock extends Block implements EntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
         if (held.getItem() instanceof IceShovelItem && IceShovelItem.isFilled(held)) {
-            if (!level.isClientSide) {
-                FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(intake -> {
-                    var meltedIce = new FluidStack(Fluids.WATER, ICE_WASTE_AMOUNT);
-                    if (intake.fill(meltedIce, FluidAction.SIMULATE) == ICE_WASTE_AMOUNT
-                            && intake.fill(meltedIce, FluidAction.EXECUTE) == ICE_WASTE_AMOUNT) {
-                        IceShovelItem.setFilled(held, false);
-                        playPourSound(level, pos);
-                    }
-                });
+            if (!level.isClientSide && tryAddWaste(level, pos, hit.getDirection(), ICE_WASTE_AMOUNT)) {
+                IceShovelItem.setFilled(held, false);
+                playPourSound(level, pos);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -86,6 +82,13 @@ public class WasteBinBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (held.getItem() instanceof ShakerItem) {
+            if (ShakerItem.isPourOpen(held)) {
+                if (!level.isClientSide && tryAddWaste(level, pos, hit.getDirection(), FluidType.BUCKET_VOLUME)) {
+                    ShakerItem.resetAfterPour(held);
+                    playPourSound(level, pos);
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
             if (!level.isClientSide && ShakerItem.isOpen(held)) {
                 FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(intake -> {
                     var result = ShakerBlockEntity.emptyItemInto(held, intake);
@@ -118,6 +121,14 @@ public class WasteBinBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    private static boolean tryAddWaste(Level level, BlockPos pos, Direction side, int amount) {
+        return FluidUtil.getFluidHandler(level, pos, side).map(intake -> {
+            var waste = new FluidStack(Fluids.WATER, amount);
+            return intake.fill(waste, FluidAction.SIMULATE) == amount
+                    && intake.fill(waste, FluidAction.EXECUTE) == amount;
+        }).orElse(false);
     }
 
     private static void playPourSound(Level level, BlockPos pos) {

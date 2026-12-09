@@ -149,9 +149,7 @@ public class ShakerItem extends BlockItem {
 
         BlockItem.updateCustomBlockEntityTag(level, player, pos, drink);
         block.setPlacedBy(level, pos, state, player, drink);
-        shaker.removeTagKey(RESULT_TAG);
-        shaker.removeTagKey(METHOD_TAG);
-        shaker.removeTagKey(POUR_OPEN_TAG);
+        resetAfterPour(shaker);
         level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
         level.playSound(null, pos, SoundEvents.EVOKER_CAST_SPELL, SoundSource.BLOCKS, 0.65F, 1.35F);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.75F, 1.55F);
@@ -161,6 +159,21 @@ public class ShakerItem extends BlockItem {
         level.sendParticles(ParticleTypes.POOF, x, y, z, 8, 0.18, 0.12, 0.18, 0.03);
         level.sendParticles(ParticleTypes.END_ROD, x, y, z, 18, 0.22, 0.16, 0.22, 0.045);
         return InteractionResult.CONSUME;
+    }
+
+    public static void resetAfterPour(ItemStack shaker) {
+        shaker.removeTagKey(RESULT_TAG);
+        shaker.removeTagKey(METHOD_TAG);
+        shaker.removeTagKey(POUR_OPEN_TAG);
+        shaker.removeTagKey(PROGRESS_TAG);
+        CompoundTag state = shaker.getTagElement(BLOCK_STATE_TAG);
+        if (state != null) {
+            state.remove(ShakerBlock.OPEN.getName());
+            if (state.isEmpty()) {
+                shaker.removeTagKey(BLOCK_STATE_TAG);
+            }
+        }
+        clearIngredients(shaker);
     }
 
     public static void recordShake(Player player, int direction, int strength) {
@@ -215,12 +228,16 @@ public class ShakerItem extends BlockItem {
         if (drink.isEmpty()) {
             drink = new ItemStack(MHItems.ERROR_DRINK.get());
         }
-        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        clearIngredients(stack);
+        stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
+        stack.getOrCreateTag().putString(METHOD_TAG, outcome.name());
+    }
+
+    private static void clearIngredients(ItemStack shaker) {
+        CompoundTag data = BlockItem.getBlockEntityData(shaker);
         if (data != null) {
             data.remove(ShakerBlockEntity.CONTENTS_TAG);
         }
-        stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
-        stack.getOrCreateTag().putString(METHOD_TAG, outcome.name());
     }
 
     @OnlyIn(Dist.CLIENT)
