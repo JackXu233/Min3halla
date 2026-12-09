@@ -1,9 +1,14 @@
 {
   "type": "min3halla:fermenting",
-  "input": {
+  "ingredient": {
     "item": "minecraft:sugar"
   },
-  "output": {
-    "item": "min3halla:glitch_liquid"
+  "input_fluid": {
+    "fluid": "minecraft:water",
+    "amount": 250
+  },
+  "output_fluid": {
+    "fluid": "min3halla:glitch_liquid_fluid",
+    "amount": 250
   }
 }

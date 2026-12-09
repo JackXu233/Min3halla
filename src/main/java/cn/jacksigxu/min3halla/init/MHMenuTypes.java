@@ -1,10 +1,13 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.gui.menu.BTCFillingMachineMenu;
 import cn.jacksigxu.min3halla.gui.menu.DrinkMixerMenu;
 import cn.jacksigxu.min3halla.gui.menu.FermentBarrelMenu;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -19,7 +22,14 @@ public class MHMenuTypes {
                     () -> IForgeMenuType.create((windowId, inv, data) -> new DrinkMixerMenu(windowId, inv)));
     public static final RegistryObject<MenuType<FermentBarrelMenu>> FERMENT_BARREL_MENU =
             MENU_TYPES.register("ferment_barrel_menu",
-                    () -> IForgeMenuType.create((windowId, inv, data) -> new FermentBarrelMenu(windowId, inv)));
+                    () -> IForgeMenuType.create((windowId, inv, data) -> {
+                        BlockPos pos = data.readBlockPos();
+                        BlockEntity blockEntity = inv.player.getCommandSenderWorld().getBlockEntity(pos);
+                        if (blockEntity instanceof FermentBarrelBlockEntity fermentBarrel) {
+                            return new FermentBarrelMenu(windowId, inv, fermentBarrel, fermentBarrel.getDataAccess());
+                        }
+                        throw new IllegalStateException("Missing ferment barrel block entity at " + pos);
+                    }));
     public static final RegistryObject<MenuType<BTCFillingMachineMenu>> BTC_FILLING_MACHINE_MENU =
             MENU_TYPES.register("btc_filling_machine_menu",
                     () -> IForgeMenuType.create((windowId, inv, data) -> new BTCFillingMachineMenu(windowId, inv)));

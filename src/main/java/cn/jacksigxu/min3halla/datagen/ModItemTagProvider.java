@@ -69,8 +69,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
                         Items.BEETROOT, Items.APPLE)
                 .addOptionalTag(new ResourceLocation("forge", "fruits"));
 
-        this.tag(forgeTag("vinegar")).add(MHItems.HYPER_ACID_X.get());
-        this.tag(forgeTag("alcohol")).add(MHItems.GLITCH_LIQUID.get());
+        //this.tag(forgeTag("vinegar")).add(MHItems.HYPER_ACID_X.get());
+        //this.tag(forgeTag("alcohol")).add(MHItems.GLITCH_LIQUID.get());
     }
 
     private static TagKey<Item> forgeTag(String name) {

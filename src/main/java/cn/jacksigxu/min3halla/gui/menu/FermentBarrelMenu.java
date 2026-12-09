@@ -3,41 +3,39 @@ package cn.jacksigxu.min3halla.gui.menu;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.init.MHMenuTypes;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.fluids.FluidUtil;
 
 public class FermentBarrelMenu extends AbstractContainerMenu {
 
-    private final Container container;
+    public final FermentBarrelBlockEntity blockEntity;
     private final ContainerData containerData;
     protected final Level level;
 
     public static final int X_OFFSET = 0;
     public static final int Y_OFFSET = -1;
 
-    public FermentBarrelMenu(int id, Inventory inventory) {
-        this(id, inventory, new SimpleContainer(2), new SimpleContainerData(FermentBarrelBlockEntity.MAX_DATA_COUNT));
-    }
-
-    public FermentBarrelMenu(int id, Inventory inventory, Container container, ContainerData containerData) {
+    public FermentBarrelMenu(int id, Inventory inventory, FermentBarrelBlockEntity blockEntity, ContainerData containerData) {
         super(MHMenuTypes.FERMENT_BARREL_MENU.get(), id);
 
-        checkContainerSize(container, 2);
+        checkContainerSize(blockEntity, FermentBarrelBlockEntity.SLOT_COUNT);
         checkContainerDataCount(containerData, FermentBarrelBlockEntity.MAX_DATA_COUNT);
 
-        this.container = container;
+        this.blockEntity = blockEntity;
         this.containerData = containerData;
         this.level = inventory.player.level();
 
-        this.addSlot(new FermentBarrelMenu.InputSlot(container, 0, 40, 33));
-        this.addSlot(new FermentBarrelMenu.ResultSlot(container, 1, 116, 33));
+        this.addSlot(new ItemInputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_ITEM_INPUT, 80, 13));
+        this.addSlot(new FillContainerSlot(blockEntity, FermentBarrelBlockEntity.SLOT_FILL_CONTAINER, 18, 23));
+        this.addSlot(new OutputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_EMPTY_CONTAINER, 18, 45));
+        this.addSlot(new DrainContainerSlot(blockEntity, FermentBarrelBlockEntity.SLOT_DRAIN_CONTAINER, 140, 23));
+        this.addSlot(new OutputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_FULL_CONTAINER, 140, 45));
 
         this.addDataSlots(containerData);
 
@@ -52,6 +50,10 @@ public class FermentBarrelMenu extends AbstractContainerMenu {
         }
     }
 
+    private static final int MACHINE_SLOTS = FermentBarrelBlockEntity.SLOT_COUNT;
+    private static final int PLAYER_START = MACHINE_SLOTS;
+    private static final int PLAYER_END = MACHINE_SLOTS + 36;
+
     @Override
     public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
         ItemStack itemstack = ItemStack.EMPTY;
@@ -59,24 +61,21 @@ public class FermentBarrelMenu extends AbstractContainerMenu {
         if (slot.hasItem()) {
             ItemStack itemstack1 = slot.getItem();
             itemstack = itemstack1.copy();
-            if (pIndex == 1) {
-                if (!this.moveItemStackTo(itemstack1, 2, 38, true)) {
+
+            if (pIndex < MACHINE_SLOTS) {
+                if (!this.moveItemStackTo(itemstack1, PLAYER_START, PLAYER_END, true)) {
                     return ItemStack.EMPTY;
                 }
-
-                slot.onQuickCraft(itemstack1, itemstack);
-            } else if (pIndex != 0) {
-                if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
-                    return ItemStack.EMPTY;
-                } else if (pIndex >= 2 && pIndex < 29) {
-                    if (!this.moveItemStackTo(itemstack1, 29, 38, false)) {
+            } else {
+                // 容器（桶等）优先送进 C 槽，其余尝试物品输入 / A 槽
+                if (itemstack1.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) {
+                    if (!this.moveItemStackTo(itemstack1, FermentBarrelBlockEntity.SLOT_DRAIN_CONTAINER, FermentBarrelBlockEntity.SLOT_DRAIN_CONTAINER + 1, false)) {
                         return ItemStack.EMPTY;
                     }
-                } else if (pIndex >= 29 && pIndex < 38 && !this.moveItemStackTo(itemstack1, 2, 29, false)) {
+                }
+                if (!this.moveItemStackTo(itemstack1, 0, MACHINE_SLOTS, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!this.moveItemStackTo(itemstack1, 2, 38, false)) {
-                return ItemStack.EMPTY;
             }
 
             if (itemstack1.isEmpty()) {
@@ -101,28 +100,69 @@ public class FermentBarrelMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player pPlayer) {
-        return this.container.stillValid(pPlayer);
+        return this.blockEntity.stillValid(pPlayer);
     }
 
-    static class InputSlot extends Slot {
-        public InputSlot(Container pContainer, int pSlot, int pX, int pY) {
+    /** 配方物品输入：接受任意物品，由配方决定是否匹配 */
+    static class ItemInputSlot extends Slot {
+        public ItemInputSlot(Container pContainer, int pSlot, int pX, int pY) {
+            super(pContainer, pSlot, pX, pY);
+        }
+
+        public int getMaxStackSize() {
+            return 64;
+        }
+    }
+
+    /** A 槽：只接受"内部有液体"的容器 */
+    static class FillContainerSlot extends Slot {
+        public FillContainerSlot(Container pContainer, int pSlot, int pX, int pY) {
             super(pContainer, pSlot, pX, pY);
         }
 
         @Override
         public boolean mayPlace(ItemStack pStack) {
-            return super.mayPlace(pStack);
+            return FluidUtil.getFluidHandler(pStack)
+                    .map(handler -> !handler.getFluidInTank(0).isEmpty())
+                    .orElse(false);
+        }
+
+        public int getMaxStackSize() {
+            return 1;
         }
     }
 
-    static class ResultSlot extends Slot {
-        public ResultSlot(Container pContainer, int pSlot, int pX, int pY) {
+    /** C 槽：只接受"空的、能被灌装"的容器 */
+    static class DrainContainerSlot extends Slot {
+        public DrainContainerSlot(Container pContainer, int pSlot, int pX, int pY) {
+            super(pContainer, pSlot, pX, pY);
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack pStack) {
+            return FluidUtil.getFluidHandler(pStack)
+                    .map(handler -> handler.getFluidInTank(0).isEmpty() && handler.getTankCapacity(0) > 0)
+                    .orElse(false);
+        }
+
+        public int getMaxStackSize() {
+            return 1;
+        }
+    }
+
+    /** B / D 槽：只能取出 */
+    static class OutputSlot extends Slot {
+        public OutputSlot(Container pContainer, int pSlot, int pX, int pY) {
             super(pContainer, pSlot, pX, pY);
         }
 
         @Override
         public boolean mayPlace(ItemStack pStack) {
             return false;
+        }
+
+        public int getMaxStackSize() {
+            return 1;
         }
     }
 }

@@ -21,5 +21,7 @@ public class MHNetwork {
         CHANNEL.registerMessage(3, IngredientSelectMessage.class, IngredientSelectMessage::encode, IngredientSelectMessage::decode, IngredientSelectMessage::handler);
         CHANNEL.registerMessage(4, ShakerStrokeMessage.class, ShakerStrokeMessage::encode, ShakerStrokeMessage::decode,
                 ShakerStrokeMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(5, FermentBarrelSyncPacket.class, FermentBarrelSyncPacket::encode, FermentBarrelSyncPacket::decode,
+                FermentBarrelSyncPacket::handler, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 }

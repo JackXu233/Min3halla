@@ -33,7 +33,7 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     private final IDrawableAnimated arrow;
 
     public FermentingCategory(IGuiHelper helper) {
-        this.background = helper.drawableBuilder(TEXTURE, 30, 22, 116, 38)
+        this.background = helper.drawableBuilder(TEXTURE, 30, 22, 116, 60)
                 .setTextureSize(256, 256)
                 .build();
 
@@ -47,7 +47,7 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     @Override
     @ParametersAreNonnullByDefault
     public void draw(FermentingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        this.arrow.draw(guiGraphics, 43, 11);
+        this.arrow.draw(guiGraphics, 43, 22);
     }
 
     @Override
@@ -73,7 +73,12 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     @Override
     @ParametersAreNonnullByDefault
     public void setRecipe(IRecipeLayoutBuilder builder, FermentingRecipe recipe, IFocusGroup group) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 10, 11).addIngredients(recipe.getInput());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 86, 11).addItemStack(recipe.getResultItem(null));
+        if (recipe.hasItemInput()) {
+            builder.addSlot(RecipeIngredientRole.INPUT, 10, 11).addIngredients(recipe.getIngredient());
+        }
+        builder.addSlot(RecipeIngredientRole.INPUT, 10, 33)
+                .addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 86, 33)
+                .addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
     }
 }
