@@ -42,9 +42,11 @@ public class ShakerBlockEntity extends BlockEntity {
     private static final String ICE_TAG = "HasIce";
     private static final String AGED_TAG = "Aged";
     private static final String ITEMS_TAG = "Items";
+    private static final String INGREDIENT_SWAPS_TAG = "IngredientSwaps";
     private static final int DYE_SLOT = 0;
     private static final int EXTRA_SLOT = 1;
     private static final int ITEM_SLOTS = 2;
+    private static final int INGREDIENT_SWAP_TICKS = 9;
     private static final List<Supplier<? extends Fluid>> INGREDIENT_FLUIDS = List.of(
             MHFluid.ADELHYDE_FLUID, MHFluid.BRONSON_EXTRACT_FLUID, MHFluid.POWDERED_DELTA_FLUID,
             MHFluid.FLANERGIDE_FLUID, MHFluid.KARMOTRINE_FLUID);
@@ -52,6 +54,9 @@ public class ShakerBlockEntity extends BlockEntity {
     private final int[] fluidAmounts = new int[INGREDIENT_FLUIDS.size()];
     private boolean hasIce;
     private boolean aged;
+    private int ingredientSwaps;
+    private long ingredientSwapStartTick;
+    private float ingredientSwapStartAngle;
     private final IFluidHandler fluids = new ShakerFluidHandler();
     private final ShakerItemHandler items = new ShakerItemHandler();
 
@@ -62,6 +67,13 @@ public class ShakerBlockEntity extends BlockEntity {
 
         private void setIngredient(int slot, ItemStack stack) {
             super.setStackInSlot(slot, stack);
+        }
+
+        private void swapSlots() {
+            ItemStack dye = stacks.get(DYE_SLOT);
+            stacks.set(DYE_SLOT, stacks.get(EXTRA_SLOT));
+            stacks.set(EXTRA_SLOT, dye);
+            onContentsChanged(DYE_SLOT);
         }
 
         @Override
@@ -101,7 +113,7 @@ public class ShakerBlockEntity extends BlockEntity {
 
         @Override
         protected void onContentsChanged(int slot) {
-            setChanged();
+            contentsChanged();
         }
     }
 
@@ -166,6 +178,15 @@ public class ShakerBlockEntity extends BlockEntity {
 
     public ItemStack getExtraIngredient() {
         return items.getStackInSlot(EXTRA_SLOT).copy();
+    }
+
+    public float getIngredientSwapAngle(float partialTick) {
+        if (level == null || ingredientSwapStartAngle == 0) {
+            return 0;
+        }
+        float elapsed = level.getGameTime() - ingredientSwapStartTick + partialTick;
+        float progress = Mth.clamp(elapsed / INGREDIENT_SWAP_TICKS, 0, 1);
+        return ingredientSwapStartAngle * (1 - (float) Mth.smoothstep(progress));
     }
 
     public static ItemStack mixItem(ItemStack stack, Level level, boolean blended) {
@@ -280,13 +301,9 @@ public class ShakerBlockEntity extends BlockEntity {
         return level != null && !level.isClientSide && !isRemoved() && getBlockState().getValue(ShakerBlock.OPEN);
     }
 
-    public boolean acceptsIngredient(ItemStack stack) {
-        return items.isItemValid(DYE_SLOT, stack) || items.isItemValid(EXTRA_SLOT, stack);
-    }
-
     public boolean tryAddIngredient(ItemStack stack) {
         int slot = items.getStackInSlot(DYE_SLOT).isEmpty() ? DYE_SLOT : EXTRA_SLOT;
-        if (!canAccessContents() || !items.getStackInSlot(slot).isEmpty() || !acceptsIngredient(stack)) {
+        if (!canAccessContents() || stack.isEmpty() || !items.getStackInSlot(slot).isEmpty()) {
             return false;
         }
         items.setIngredient(slot, stack.copyWithCount(1));
@@ -302,8 +319,8 @@ public class ShakerBlockEntity extends BlockEntity {
         if (dye.isEmpty() && extra.isEmpty()) {
             return false;
         }
-        items.setIngredient(DYE_SLOT, extra);
-        items.setIngredient(EXTRA_SLOT, dye);
+        ingredientSwaps++;
+        items.swapSlots();
         return true;
     }
 
@@ -407,6 +424,8 @@ public class ShakerBlockEntity extends BlockEntity {
         tag.putIntArray(FLUIDS_TAG, fluidAmounts.clone());
         tag.putBoolean(ICE_TAG, hasIce);
         tag.putBoolean(AGED_TAG, aged);
+        tag.put(ITEMS_TAG, items.serializeNBT());
+        tag.putInt(INGREDIENT_SWAPS_TAG, ingredientSwaps);
         return tag;
     }
 
@@ -415,6 +434,8 @@ public class ShakerBlockEntity extends BlockEntity {
         loadFluidAmounts(tag.getIntArray(FLUIDS_TAG));
         hasIce = tag.getBoolean(ICE_TAG);
         aged = tag.getBoolean(AGED_TAG);
+        items.deserializeNBT(readItemData(tag, ITEM_SLOTS));
+        ingredientSwaps = tag.getInt(INGREDIENT_SWAPS_TAG);
     }
 
     @Override
@@ -426,7 +447,14 @@ public class ShakerBlockEntity extends BlockEntity {
     public void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet) {
         CompoundTag tag = packet.getTag();
         if (tag != null) {
+            int previousSwaps = ingredientSwaps;
             handleUpdateTag(tag);
+            int swaps = ingredientSwaps - previousSwaps;
+            if (level != null && swaps > 0) {
+                // The slots already contain the swapped stacks. Start them at their previous visible positions.
+                ingredientSwapStartAngle = getIngredientSwapAngle(0) + swaps * Mth.PI;
+                ingredientSwapStartTick = level.getGameTime();
+            }
         }
     }
 

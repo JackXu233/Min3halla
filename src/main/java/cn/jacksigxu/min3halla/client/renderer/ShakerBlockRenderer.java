@@ -15,6 +15,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,6 +35,8 @@ public class ShakerBlockRenderer implements BlockEntityRenderer<ShakerBlockEntit
     // The model's 4 px interior runs from Y=6 to Y=12. Inset the liquid from the walls and rim.
     private static final FluidVolumeRenderer.Volume VOLUME = new FluidVolumeRenderer.Volume(
             ShakerBlockEntity.FLUID_CAPACITY, 1.99F / 16, 6.02F / 16, 11.9F / 16);
+    private static final float INGREDIENT_RADIUS = 1.10F / 16;
+    private static final float INGREDIENT_SCALE = 1.35F / 16;
 
     @Override
     public void render(ShakerBlockEntity shaker, float partialTick, PoseStack poseStack, MultiBufferSource buffers,
@@ -47,13 +51,18 @@ public class ShakerBlockRenderer implements BlockEntityRenderer<ShakerBlockEntit
         if (open) {
             Level level = shaker.getLevel();
             float time = level == null ? 0 : level.getGameTime() % 2400 + partialTick;
-            renderContents(shaker.getVisualContents(), time, poseStack, buffers, packedLight, packedOverlay);
+            float surface = renderContents(shaker.getVisualContents(), time, poseStack, buffers, packedLight, packedOverlay);
+            // Positive model X is the viewer's left when facing the front. Stagger the items away from the ice.
+            float angle = shaker.getIngredientSwapAngle(partialTick) - 0.3F;
+            renderIngredient(shaker.getDye(), angle, surface, time, level, poseStack, buffers, packedLight, packedOverlay);
+            renderIngredient(shaker.getExtraIngredient(), angle + Mth.PI, surface, time, level, poseStack, buffers,
+                    packedLight, packedOverlay);
         }
         poseStack.popPose();
     }
 
-    static void renderContents(ShakerBlockEntity.VisualContents contents, float time, PoseStack poseStack,
-                               MultiBufferSource buffers, int light, int overlay) {
+    static float renderContents(ShakerBlockEntity.VisualContents contents, float time, PoseStack poseStack,
+                                MultiBufferSource buffers, int light, int overlay) {
         int total = 0;
         int red = 0;
         int green = 0;
@@ -72,15 +81,33 @@ public class ShakerBlockRenderer implements BlockEntityRenderer<ShakerBlockEntit
             int tint = 0xFF000000 | ((red / total) << 16) | ((green / total) << 8) | (blue / total);
             FluidVolumeRenderer.render(MIXTURE_TEXTURE, tint, total, VOLUME, poseStack, buffers, light, overlay);
         }
+        float surface = liquidSurface(total);
         if (contents.hasIce()) {
-            float surface = liquidSurface(total);
             renderIceCube(poseStack, buffers, light, overlay, -0.90F, -0.46F, 1.16F, 23, surface, time, 0);
             renderIceCube(poseStack, buffers, light, overlay, 0.86F, 0.58F, 0.98F, -31, surface, time, 2.4F);
         }
+        return surface;
     }
 
     private static float liquidSurface(int amount) {
         return Mth.lerp(Mth.clamp((float) amount / VOLUME.capacity(), 0, 1), VOLUME.bottom(), VOLUME.full());
+    }
+
+    private static void renderIngredient(ItemStack stack, float angle, float surface, float time, Level level,
+                                         PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+        if (stack.isEmpty()) {
+            return;
+        }
+
+        float bob = Mth.sin(time * Mth.TWO_PI / 48 + angle) * 0.14F;
+        poseStack.pushPose();
+        poseStack.translate(Mth.cos(angle) * INGREDIENT_RADIUS, surface + (0.55F + bob) / 16,
+                Mth.sin(angle) * INGREDIENT_RADIUS);
+        poseStack.mulPose(Axis.XP.rotationDegrees(70));
+        poseStack.scale(INGREDIENT_SCALE, INGREDIENT_SCALE, INGREDIENT_SCALE);
+        Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, light, overlay,
+                poseStack, buffers, level, 0);
+        poseStack.popPose();
     }
 
     private static void renderIceCube(PoseStack poseStack, MultiBufferSource buffers, int light, int overlay,

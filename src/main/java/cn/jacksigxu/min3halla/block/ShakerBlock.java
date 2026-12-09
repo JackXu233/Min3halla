@@ -92,17 +92,13 @@ public class ShakerBlock extends Block implements EntityBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
+        boolean open = state.getValue(OPEN);
         if (held.isEmpty()) {
             if (player.isShiftKeyDown()) {
                 if (!(level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker)) {
                     return InteractionResult.PASS;
                 }
                 if (!level.isClientSide) {
-                    ItemStack ingredient = shaker.takeIngredient();
-                    if (!ingredient.isEmpty()) {
-                        player.setItemInHand(hand, ingredient);
-                        return InteractionResult.CONSUME;
-                    }
                     ItemStack pickedUp = shaker.asItemStack();
                     if (!level.removeBlock(pos, false)) {
                         return InteractionResult.FAIL;
@@ -115,7 +111,15 @@ public class ShakerBlock extends Block implements EntityBlock {
                 return InteractionResult.PASS;
             }
             if (!level.isClientSide) {
-                boolean opening = !state.getValue(OPEN);
+                if (open && hit.getDirection() == Direction.UP
+                        && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker) {
+                    ItemStack ingredient = shaker.takeIngredient();
+                    if (!ingredient.isEmpty()) {
+                        player.setItemInHand(hand, ingredient);
+                        return InteractionResult.CONSUME;
+                    }
+                }
+                boolean opening = !open;
                 level.setBlockAndUpdate(pos, state.setValue(OPEN, opening));
                 level.playSound(null, pos, opening ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.IRON_TRAPDOOR_CLOSE,
                         SoundSource.BLOCKS, 0.35F, 1.3F);
@@ -124,7 +128,7 @@ public class ShakerBlock extends Block implements EntityBlock {
         }
 
         if (held.getItem() instanceof IceShovelItem) {
-            if (!IceShovelItem.isFilled(held) || !state.getValue(OPEN)) {
+            if (!IceShovelItem.isFilled(held) || !open) {
                 return InteractionResult.PASS;
             }
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker && shaker.tryAddIce()) {
@@ -134,7 +138,7 @@ public class ShakerBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (held.is(Items.REDSTONE) && state.getValue(OPEN)) {
+        if (held.is(Items.REDSTONE) && open) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker
                     && shaker.tryAddAging() && !player.getAbilities().instabuild) {
                 held.shrink(1);
@@ -142,41 +146,42 @@ public class ShakerBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (state.getValue(OPEN) && level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker) {
-            if (held.is(MHItems.STIRRING_SPOON.get())) {
-                if (shaker.swapIngredients()) {
-                    level.playSound(null, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 0.65F, 1.3F);
-                }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+        if (held.is(MHItems.STIRRING_SPOON.get())) {
+            if (!open || !(level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker)) {
+                return InteractionResult.PASS;
             }
-            if (shaker.acceptsIngredient(held)) {
-                if (shaker.tryAddIngredient(held)) {
-                    if (!player.getAbilities().instabuild) {
-                        held.shrink(1);
-                    }
-                    level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7F, 1.25F);
-                }
-                return InteractionResult.sidedSuccess(level.isClientSide);
+            if (shaker.swapIngredients()) {
+                level.playSound(null, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 0.65F, 1.3F);
             }
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (!FluidUtil.getFluidHandler(held).isPresent()) {
+        if (FluidUtil.getFluidHandler(held).isPresent()) {
+            if (!level.isClientSide && open) {
+                FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(tank ->
+                        player.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(inventory -> {
+                            FluidActionResult transfer = FluidUtil.getFluidContained(held).isPresent()
+                                    ? FluidUtil.tryEmptyContainerAndStow(held, tank, inventory, Integer.MAX_VALUE, player, true)
+                                    : FluidUtil.tryFillContainerAndStow(held, tank, inventory, Integer.MAX_VALUE, player, true);
+                            if (transfer.isSuccess()) {
+                                player.setItemInHand(hand, transfer.getResult());
+                            }
+                        }));
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        if (!open || held.is(MHItems.SHAKER.get()) || held.is(MHItems.SHAKER_POT.get())
+                || held.is(MHItems.WINE_GLASS.get()) || held.is(MHItems.ICE_BUCKET.get())
+                || !(level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker)) {
             return InteractionResult.PASS;
         }
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+        if (!level.isClientSide && shaker.tryAddIngredient(held)) {
+            if (!player.getAbilities().instabuild) {
+                held.shrink(1);
+            }
+            level.playSound(null, pos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 0.7F, 1.25F);
         }
-        if (state.getValue(OPEN)) {
-            FluidUtil.getFluidHandler(level, pos, hit.getDirection()).ifPresent(tank ->
-                    player.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(inventory -> {
-                        FluidActionResult transfer = FluidUtil.getFluidContained(held).isPresent()
-                                ? FluidUtil.tryEmptyContainerAndStow(held, tank, inventory, Integer.MAX_VALUE, player, true)
-                                : FluidUtil.tryFillContainerAndStow(held, tank, inventory, Integer.MAX_VALUE, player, true);
-                        if (transfer.isSuccess()) {
-                            player.setItemInHand(hand, transfer.getResult());
-                        }
-                    }));
-        }
-        return InteractionResult.CONSUME;
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

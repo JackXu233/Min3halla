@@ -23,6 +23,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BlockItem;
@@ -38,6 +39,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.BlockEvent;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -83,13 +86,30 @@ public class ShakerItem extends BlockItem {
     }
 
     @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        if (!canPourIntoGlass(context)) {
+            return InteractionResult.PASS;
+        }
+        ItemStack result = ItemStack.of(stack.getTagElement(RESULT_TAG));
+        // Item drops must run outside Forge's block-placement snapshot transaction.
+        return !result.isEmpty() && !(result.getItem() instanceof DrinkItem)
+                ? pourIntoGlass(context, result) : InteractionResult.PASS;
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
-        if (isPourOpen(context.getItemInHand()) && context.getLevel().getBlockState(context.getClickedPos()).is(MHBlocks.WINE_GLASS.get())) {
-            return pourIntoGlass(context);
+        if (canPourIntoGlass(context)) {
+            ItemStack result = ItemStack.of(context.getItemInHand().getTagElement(RESULT_TAG));
+            return result.getItem() instanceof DrinkItem ? pourIntoGlass(context, result) : InteractionResult.FAIL;
         }
         Player player = context.getPlayer();
         return player != null && player.isShiftKeyDown() && !isFinished(context.getItemInHand())
                 ? super.useOn(context) : InteractionResult.PASS;
+    }
+
+    private static boolean canPourIntoGlass(UseOnContext context) {
+        return isPourOpen(context.getItemInHand())
+                && context.getLevel().getBlockState(context.getClickedPos()).is(MHBlocks.WINE_GLASS.get());
     }
 
     @Override
@@ -122,11 +142,10 @@ public class ShakerItem extends BlockItem {
         return InteractionResultHolder.consume(stack);
     }
 
-    private InteractionResult pourIntoGlass(UseOnContext context) {
+    private InteractionResult pourIntoGlass(UseOnContext context, ItemStack result) {
         ItemStack shaker = context.getItemInHand();
-        ItemStack drink = ItemStack.of(shaker.getTagElement(RESULT_TAG));
         Player player = context.getPlayer();
-        if (!(drink.getItem() instanceof BlockItem drinkItem) || player == null) {
+        if (player == null) {
             return InteractionResult.FAIL;
         }
         if (!(context.getLevel() instanceof ServerLevel level)) {
@@ -134,23 +153,27 @@ public class ShakerItem extends BlockItem {
         }
 
         var pos = context.getClickedPos();
-        var hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, context.isInside());
-        var placement = new BlockPlaceContext(level, player, context.getHand(), drink, hit) {
-            @Override
-            public BlockPos getClickedPos() {
-                return pos;
+        if (result.getItem() instanceof DrinkItem drinkItem) {
+            var hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, context.isInside());
+            var placement = new BlockPlaceContext(level, player, context.getHand(), result, hit) {
+                @Override
+                public BlockPos getClickedPos() {
+                    return pos;
+                }
+            };
+            Block block = drinkItem.getBlock();
+            var state = block.getStateForPlacement(placement);
+            if (state == null || !state.canSurvive(level, pos) || !level.setBlockAndUpdate(pos, state)) {
+                return InteractionResult.FAIL;
             }
-        };
-        Block block = drinkItem.getBlock();
-        var state = block.getStateForPlacement(placement);
-        if (state == null || !state.canSurvive(level, pos) || !level.setBlockAndUpdate(pos, state)) {
+            BlockItem.updateCustomBlockEntityTag(level, player, pos, result);
+            block.setPlacedBy(level, pos, state, player, result);
+            resetAfterPour(shaker);
+            level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
+        } else if (!dropPouredItem(level, pos, player, shaker, result)) {
             return InteractionResult.FAIL;
         }
 
-        BlockItem.updateCustomBlockEntityTag(level, player, pos, drink);
-        block.setPlacedBy(level, pos, state, player, drink);
-        resetAfterPour(shaker);
-        level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
         level.playSound(null, pos, SoundEvents.EVOKER_CAST_SPELL, SoundSource.BLOCKS, 0.65F, 1.35F);
         level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.75F, 1.55F);
         double x = pos.getX() + 0.5;
@@ -159,6 +182,25 @@ public class ShakerItem extends BlockItem {
         level.sendParticles(ParticleTypes.POOF, x, y, z, 8, 0.18, 0.12, 0.18, 0.03);
         level.sendParticles(ParticleTypes.END_ROD, x, y, z, 18, 0.22, 0.16, 0.22, 0.045);
         return InteractionResult.CONSUME;
+    }
+
+    private static boolean dropPouredItem(ServerLevel level, BlockPos pos, Player player, ItemStack shaker, ItemStack result) {
+        var glass = level.getBlockState(pos);
+        if (MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, glass, player))
+                || !level.removeBlock(pos, false)) {
+            return false;
+        }
+
+        var item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, result, 0, 0, 0);
+        item.setDefaultPickUpDelay();
+        if (!level.addFreshEntity(item)) {
+            level.setBlockAndUpdate(pos, glass);
+            return false;
+        }
+
+        resetAfterPour(shaker);
+        level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(player, glass));
+        return true;
     }
 
     public static void resetAfterPour(ItemStack shaker) {
