@@ -7,5 +7,6 @@
   "output_fluid": {
     "fluid": "min3halla:hyper_acid_x_fluid",
     "amount": 500
-  }
+  },
+  "tick": 300
 }

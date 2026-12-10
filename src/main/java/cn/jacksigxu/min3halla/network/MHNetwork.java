@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public class MHNetwork {
 
-    public static final String NETWORK_VERSION = "1.0";
+    public static final String NETWORK_VERSION = "1.1";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(MHMod.loc("network"),
             () -> NETWORK_VERSION, NETWORK_VERSION::equals, NETWORK_VERSION::equals);
 

@@ -20,28 +20,30 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * 发酵配方：可选物品输入 + 输入流体 -> 输出流体。
- * <p>
- * 物品输入可以省略（此时必须没有任何物品放在输入槽里）。
- */
 public class FermentingRecipe implements Recipe<SimpleContainer> {
+
+    public static final int DEFAULT_TICKS = 600;
 
     private final Ingredient ingredient;
     private final FluidStack inputFluid;
     private final FluidStack outputFluid;
+    private final int ticks;
     private final ResourceLocation id;
 
-    public FermentingRecipe(Ingredient ingredient, FluidStack inputFluid, FluidStack outputFluid, ResourceLocation id) {
+    public FermentingRecipe(Ingredient ingredient, FluidStack inputFluid, FluidStack outputFluid, int ticks, ResourceLocation id) {
+        if (ingredient.isEmpty() && inputFluid.isEmpty()) {
+            throw new IllegalArgumentException("Fermenting recipe requires ingredient or input_fluid");
+        }
+        if (outputFluid.isEmpty() || ticks <= 0) {
+            throw new IllegalArgumentException("Fermenting recipe requires a non-empty output_fluid and positive tick");
+        }
         this.ingredient = ingredient;
         this.inputFluid = inputFluid;
         this.outputFluid = outputFluid;
+        this.ticks = ticks;
         this.id = id;
     }
 
-    /**
-     * 完整匹配：物品输入（可以是"不需要物品"）+ 输入流体。
-     */
     public boolean matches(ItemStack itemStack, FluidStack fluidStack) {
         if (this.ingredient.isEmpty()) {
             if (!itemStack.isEmpty()) {
@@ -64,7 +66,7 @@ public class FermentingRecipe implements Recipe<SimpleContainer> {
         if (pLevel.isClientSide()) {
             return false;
         }
-        return this.ingredient.isEmpty() ? pContainer.getItem(0).isEmpty() : this.ingredient.test(pContainer.getItem(0));
+        return matches(pContainer.getItem(0), FluidStack.EMPTY);
     }
 
     @Override
@@ -114,6 +116,10 @@ public class FermentingRecipe implements Recipe<SimpleContainer> {
         return !this.ingredient.isEmpty();
     }
 
+    public int getTicks() {
+        return ticks;
+    }
+
     public FluidStack getInputFluid() {
         return inputFluid;
     }
@@ -133,12 +139,20 @@ public class FermentingRecipe implements Recipe<SimpleContainer> {
 
         @Override
         public FermentingRecipe fromJson(ResourceLocation recipeLoc, JsonObject recipeJson) {
-            Ingredient ingredient = recipeJson.has("ingredient")
-                    ? Ingredient.fromJson(GsonHelper.getAsJsonObject(recipeJson, "ingredient"))
-                    : Ingredient.EMPTY;
-            FluidStack inputFluid = readFluid(recipeJson, "input_fluid");
+            var ingredientJson = recipeJson.get("ingredient");
+            Ingredient ingredient = ingredientJson == null || ingredientJson.isJsonNull()
+                    || (ingredientJson.isJsonArray() && ingredientJson.getAsJsonArray().isEmpty())
+                    ? Ingredient.EMPTY : Ingredient.fromJson(ingredientJson);
+            var inputJson = recipeJson.get("input_fluid");
+            FluidStack inputFluid = inputJson == null || inputJson.isJsonNull()
+                    ? FluidStack.EMPTY : readFluid(recipeJson, "input_fluid");
             FluidStack outputFluid = readFluid(recipeJson, "output_fluid");
-            return new FermentingRecipe(ingredient, inputFluid, outputFluid, recipeLoc);
+            int ticks = GsonHelper.getAsInt(recipeJson, "tick", DEFAULT_TICKS);
+            try {
+                return new FermentingRecipe(ingredient, inputFluid, outputFluid, ticks, recipeLoc);
+            } catch (IllegalArgumentException e) {
+                throw new JsonSyntaxException(e.getMessage(), e);
+            }
         }
 
         private static FluidStack readFluid(JsonObject recipeJson, String key) {
@@ -149,7 +163,11 @@ public class FermentingRecipe implements Recipe<SimpleContainer> {
             if (fluid == null) {
                 throw new JsonSyntaxException("Unknown fluid '" + fluidId + "' in " + key);
             }
-            return new FluidStack(fluid, amount);
+            FluidStack stack = new FluidStack(fluid, amount);
+            if (stack.isEmpty()) {
+                throw new JsonSyntaxException(key + " must specify a non-empty fluid and positive amount");
+            }
+            return stack;
         }
 
         @Override
@@ -157,7 +175,7 @@ public class FermentingRecipe implements Recipe<SimpleContainer> {
             Ingredient ingredient = Ingredient.fromNetwork(pBuffer);
             FluidStack inputFluid = FluidStack.readFromPacket(pBuffer);
             FluidStack outputFluid = FluidStack.readFromPacket(pBuffer);
-            return new FermentingRecipe(ingredient, inputFluid, outputFluid, pRecipeId);
+            return new FermentingRecipe(ingredient, inputFluid, outputFluid, pBuffer.readVarInt(), pRecipeId);
         }
 
         @Override
@@ -165,6 +183,7 @@ public class FermentingRecipe implements Recipe<SimpleContainer> {
             pRecipe.ingredient.toNetwork(pBuffer);
             pRecipe.inputFluid.writeToPacket(pBuffer);
             pRecipe.outputFluid.writeToPacket(pBuffer);
+            pBuffer.writeVarInt(pRecipe.ticks);
         }
     }
 }

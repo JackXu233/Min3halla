@@ -4,11 +4,7 @@ import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.gui.menu.FermentBarrelMenu;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,6 +14,7 @@ import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.material.Fluid;
@@ -34,15 +31,13 @@ public class FermentBarrelScreen extends AbstractContainerScreen<FermentBarrelMe
 
     private static final ResourceLocation TEXTURE = MHMod.loc("textures/gui/ferment_barrel.png");
 
-    private static final int INPUT_TANK_X = 40;
-    private static final int INPUT_TANK_Y = 22;
-    private static final int OUTPUT_TANK_X = 116;
-    private static final int OUTPUT_TANK_Y = 22;
+    private static final int INPUT_TANK_X = 45;
+    private static final int OUTPUT_TANK_X = 115;
+    private static final int TANK_Y = 18;
     private static final int TANK_WIDTH = 16;
-    private static final int TANK_HEIGHT = 38;
-
-    private static final int SLOT_TEXTURE_U = 39;
-    private static final int SLOT_TEXTURE_V = 32;
+    private static final int TANK_HEIGHT = 47;
+    private static final int ARROW_WIDTH = 22;
+    private static final int LABEL_COLOR = 0xE3DAF1;
 
     public FermentBarrelScreen(FermentBarrelMenu pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
@@ -52,31 +47,30 @@ public class FermentBarrelScreen extends AbstractContainerScreen<FermentBarrelMe
 
     @Override
     protected void renderBg(GuiGraphics pGuiGraphics, float pPartialTick, int pMouseX, int pMouseY) {
-        int i = (this.width - this.imageWidth) / 2;
-        int j = (this.height - this.imageHeight) / 2;
+        pGuiGraphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
 
-        pGuiGraphics.blit(TEXTURE, i, j, 0, 0, this.imageWidth, this.imageHeight);
+        int progress = Mth.clamp(menu.getProgress(), 0, FermentBarrelBlockEntity.PROGRESS_SCALE);
+        int arrowFill = progress * ARROW_WIDTH / FermentBarrelBlockEntity.PROGRESS_SCALE;
+        if (arrowFill > 0) {
+            pGuiGraphics.blit(TEXTURE, leftPos + 77, topPos + 34, 177, 0, arrowFill, 15);
+        }
 
-        // 追加的槽位框：物品输入、A、B、C、D
-        blitSlot(pGuiGraphics, i + 79, j + 12);
-        blitSlot(pGuiGraphics, i + 17, j + 22);
-        blitSlot(pGuiGraphics, i + 17, j + 44);
-        blitSlot(pGuiGraphics, i + 139, j + 22);
-        blitSlot(pGuiGraphics, i + 139, j + 44);
-
-        // 进度箭头（位置保持原样）
-        float progress = (float) this.menu.getProgress() / FermentBarrelBlockEntity.MAX_PROGRESS;
-        pGuiGraphics.blit(TEXTURE, i + 77, j + 33, 177, 0, (int) (progress * 22f), 16);
-
-        FermentBarrelBlockEntity blockEntity = this.menu.blockEntity;
-        renderFluid(pGuiGraphics, blockEntity.clientInputFluid, FermentBarrelBlockEntity.TANK_CAPACITY,
-                i + INPUT_TANK_X, j + INPUT_TANK_Y);
-        renderFluid(pGuiGraphics, blockEntity.clientOutputFluid, FermentBarrelBlockEntity.TANK_CAPACITY,
-                i + OUTPUT_TANK_X, j + OUTPUT_TANK_Y);
+        FermentBarrelBlockEntity blockEntity = menu.blockEntity;
+        renderTank(pGuiGraphics, blockEntity.clientInputFluid, INPUT_TANK_X);
+        renderTank(pGuiGraphics, blockEntity.clientOutputFluid, OUTPUT_TANK_X);
     }
 
-    private void blitSlot(GuiGraphics pGuiGraphics, int pX, int pY) {
-        pGuiGraphics.blit(TEXTURE, pX, pY, SLOT_TEXTURE_U, SLOT_TEXTURE_V, 18, 18);
+    private void renderTank(GuiGraphics graphics, FluidStack fluid, int tankX) {
+        if (fluid.isEmpty()) {
+            return;
+        }
+        renderFluid(graphics, fluid, FermentBarrelBlockEntity.TANK_CAPACITY, leftPos + tankX, topPos + TANK_Y);
+        // Restore the scale marks from the background above the liquid.
+        for (int mark = 0; mark < 15; mark++) {
+            int y = TANK_Y + 2 + mark * 3;
+            int width = mark % 5 == 0 ? 6 : 3;
+            graphics.blit(TEXTURE, leftPos + tankX, topPos + y, tankX, y, width, 1);
+        }
     }
 
     private static void renderFluid(GuiGraphics pGuiGraphics, FluidStack pFluid, int pCapacity, int pX, int pY) {
@@ -135,12 +129,9 @@ public class FermentBarrelScreen extends AbstractContainerScreen<FermentBarrelMe
     protected void renderTooltip(GuiGraphics pGuiGraphics, int pX, int pY) {
         super.renderTooltip(pGuiGraphics, pX, pY);
 
-        int i = (this.width - this.imageWidth) / 2;
-        int j = (this.height - this.imageHeight) / 2;
-
-        if (isHoveringRegion(pX - i, pY - j, INPUT_TANK_X, INPUT_TANK_Y)) {
+        if (isHovering(INPUT_TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, pX, pY)) {
             renderFluidTooltip(pGuiGraphics, this.menu.blockEntity.clientInputFluid, pX, pY);
-        } else if (isHoveringRegion(pX - i, pY - j, OUTPUT_TANK_X, OUTPUT_TANK_Y)) {
+        } else if (isHovering(OUTPUT_TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, pX, pY)) {
             renderFluidTooltip(pGuiGraphics, this.menu.blockEntity.clientOutputFluid, pX, pY);
         }
     }
@@ -160,11 +151,6 @@ public class FermentBarrelScreen extends AbstractContainerScreen<FermentBarrelMe
                 Optional.empty(), pX, pY);
     }
 
-    private static boolean isHoveringRegion(int pRelativeX, int pRelativeY, int pX, int pY) {
-        return pRelativeX >= pX - 1 && pRelativeX <= pX + TANK_WIDTH
-                && pRelativeY >= pY - 1 && pRelativeY <= pY + TANK_HEIGHT;
-    }
-
     @Override
     public void render(GuiGraphics pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
         this.renderBackground(pGuiGraphics);
@@ -173,11 +159,8 @@ public class FermentBarrelScreen extends AbstractContainerScreen<FermentBarrelMe
     }
 
     @Override
-    protected void init() {
-        super.init();
-        this.titleLabelX = 8;
-        this.titleLabelY = 4;
-        this.inventoryLabelX = 8;
-        this.inventoryLabelY = 72;
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        graphics.drawString(font, title, 8, 3, LABEL_COLOR, false);
+        graphics.drawString(font, playerInventoryTitle, 8, 72, LABEL_COLOR, false);
     }
 }

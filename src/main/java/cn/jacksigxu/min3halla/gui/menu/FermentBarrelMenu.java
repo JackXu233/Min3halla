@@ -31,11 +31,11 @@ public class FermentBarrelMenu extends AbstractContainerMenu {
         this.containerData = containerData;
         this.level = inventory.player.level();
 
-        this.addSlot(new ItemInputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_ITEM_INPUT, 80, 13));
-        this.addSlot(new FillContainerSlot(blockEntity, FermentBarrelBlockEntity.SLOT_FILL_CONTAINER, 18, 23));
-        this.addSlot(new OutputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_EMPTY_CONTAINER, 18, 45));
-        this.addSlot(new DrainContainerSlot(blockEntity, FermentBarrelBlockEntity.SLOT_DRAIN_CONTAINER, 140, 23));
-        this.addSlot(new OutputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_FULL_CONTAINER, 140, 45));
+        this.addSlot(new ItemInputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_ITEM_INPUT, 80, 12));
+        this.addSlot(new FillContainerSlot(blockEntity, FermentBarrelBlockEntity.SLOT_FILL_CONTAINER, 14, 18));
+        this.addSlot(new OutputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_EMPTY_CONTAINER, 14, 49));
+        this.addSlot(new DrainContainerSlot(blockEntity, FermentBarrelBlockEntity.SLOT_DRAIN_CONTAINER, 146, 18));
+        this.addSlot(new OutputSlot(blockEntity, FermentBarrelBlockEntity.SLOT_FULL_CONTAINER, 146, 49));
 
         this.addDataSlots(containerData);
 

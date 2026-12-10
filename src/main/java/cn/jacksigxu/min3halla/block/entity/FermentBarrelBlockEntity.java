@@ -11,9 +11,13 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.*;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -50,7 +54,7 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
     public static final int SLOT_FULL_CONTAINER = 4;
     public static final int SLOT_COUNT = 5;
 
-    public static final int MAX_PROGRESS = 1800;
+    public static final int PROGRESS_SCALE = 10_000;
     public static final int TANK_CAPACITY = 8000;
 
     /** 只同步进度；两个罐的内容走 {@link FermentBarrelSyncPacket}。 */
@@ -82,19 +86,22 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
     private FluidStack lastSyncedInput = FluidStack.EMPTY;
     private FluidStack lastSyncedOutput = FluidStack.EMPTY;
 
-    private int progress = 0;
+    private int progress;
+    private int syncedProgress;
+    @Nullable
+    private ResourceLocation activeRecipeId;
 
     private LazyOptional<IFluidHandler> inputFluidHandler = LazyOptional.of(() -> this.inputTank);
     private LazyOptional<IFluidHandler> outputFluidHandler = LazyOptional.of(() -> this.outputTank);
 
     protected final ContainerData dataAccess = new ContainerData() {
         public int get(int pIndex) {
-            return pIndex == 0 ? FermentBarrelBlockEntity.this.progress : 0;
+            return pIndex == 0 ? FermentBarrelBlockEntity.this.syncedProgress : 0;
         }
 
         public void set(int pIndex, int pValue) {
             if (pIndex == 0) {
-                FermentBarrelBlockEntity.this.progress = pValue;
+                FermentBarrelBlockEntity.this.syncedProgress = pValue;
             }
         }
 
@@ -117,18 +124,36 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
         blockEntity.transferFromContainer();
         blockEntity.transferToContainer();
 
-        Optional<FermentingRecipe> recipe = blockEntity.findRecipe();
-        if (recipe.isPresent() && blockEntity.canHoldOutput(recipe.get())) {
-            blockEntity.progress++;
-            if (blockEntity.progress >= MAX_PROGRESS) {
-                blockEntity.progress = 0;
-                blockEntity.craft(recipe.get());
+        blockEntity.processRecipe();
+        blockEntity.syncTanks();
+    }
+
+    private void processRecipe() {
+        FermentingRecipe recipe = findRecipe().orElse(null);
+        if (recipe == null || !canHoldOutput(recipe)) {
+            if (progress != 0 || activeRecipeId != null) {
+                progress = 0;
+                syncedProgress = 0;
+                activeRecipeId = null;
+                setChanged();
             }
-        } else {
-            blockEntity.progress = 0;
+            return;
         }
 
-        blockEntity.syncTanks();
+        if (activeRecipeId != null && !activeRecipeId.equals(recipe.getId())) {
+            progress = 0;
+        }
+        activeRecipeId = recipe.getId();
+        // Compare before incrementing so even Integer.MAX_VALUE ticks cannot overflow.
+        if (progress >= recipe.getTicks() - 1) {
+            craft(recipe);
+            progress = 0;
+            activeRecipeId = null;
+        } else {
+            progress++;
+        }
+        syncedProgress = (int) ((long) progress * PROGRESS_SCALE / recipe.getTicks());
+        setChanged();
     }
 
     /** 罐内容有变化时把数据推给客户端 */
@@ -224,12 +249,19 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
         }
         ItemStack item = this.items.get(SLOT_ITEM_INPUT);
         FluidStack fluid = this.inputTank.getFluid();
+        FermentingRecipe itemOnly = null;
         for (FermentingRecipe recipe : this.level.getRecipeManager().getAllRecipesFor(FermentingRecipe.Type.INSTANCE)) {
-            if (recipe.matches(item, fluid)) {
+            if (!recipe.matches(item, fluid)) {
+                continue;
+            }
+            if (!recipe.getInputFluid().isEmpty()) {
                 return Optional.of(recipe);
             }
+            if (itemOnly == null) {
+                itemOnly = recipe;
+            }
         }
-        return Optional.empty();
+        return Optional.ofNullable(itemOnly);
     }
 
     /** 输出罐能否再装下这个配方的产出 */
@@ -261,7 +293,8 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
         super.load(pTag);
         this.items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(pTag, this.items);
-        this.progress = pTag.getInt("Progress");
+        this.progress = Math.max(0, pTag.getInt("Progress"));
+        this.activeRecipeId = pTag.contains("ActiveRecipe") ? ResourceLocation.tryParse(pTag.getString("ActiveRecipe")) : null;
         this.inputTank.readFromNBT(pTag.getCompound("InputTank"));
         this.outputTank.readFromNBT(pTag.getCompound("OutputTank"));
     }
@@ -271,6 +304,9 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
         super.saveAdditional(pTag);
         ContainerHelper.saveAllItems(pTag, this.items);
         pTag.putInt("Progress", this.progress);
+        if (activeRecipeId != null) {
+            pTag.putString("ActiveRecipe", activeRecipeId.toString());
+        }
         pTag.put("InputTank", this.inputTank.writeToNBT(new CompoundTag()));
         pTag.put("OutputTank", this.outputTank.writeToNBT(new CompoundTag()));
     }

@@ -17,6 +17,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.ParametersAreNonnullByDefault;
@@ -33,13 +34,13 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     private final IDrawableAnimated arrow;
 
     public FermentingCategory(IGuiHelper helper) {
-        this.background = helper.drawableBuilder(TEXTURE, 30, 22, 116, 60)
+        this.background = helper.drawableBuilder(TEXTURE, 42, 9, 92, 59)
                 .setTextureSize(256, 256)
                 .build();
 
         this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(MHItems.FERMENT_BARREL.get()));
 
-        this.arrow = helper.drawableBuilder(TEXTURE, 177, 0, 22, 16)
+        this.arrow = helper.drawableBuilder(TEXTURE, 177, 0, 22, 15)
                 .setTextureSize(256, 256)
                 .buildAnimated(100, IDrawableAnimated.StartDirection.LEFT, false);
     }
@@ -47,7 +48,7 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     @Override
     @ParametersAreNonnullByDefault
     public void draw(FermentingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        this.arrow.draw(guiGraphics, 43, 22);
+        this.arrow.draw(guiGraphics, 35, 25);
     }
 
     @Override
@@ -74,11 +75,18 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     @ParametersAreNonnullByDefault
     public void setRecipe(IRecipeLayoutBuilder builder, FermentingRecipe recipe, IFocusGroup group) {
         if (recipe.hasItemInput()) {
-            builder.addSlot(RecipeIngredientRole.INPUT, 10, 11).addIngredients(recipe.getIngredient());
+            builder.addSlot(RecipeIngredientRole.INPUT, 38, 3).addIngredients(recipe.getIngredient());
         }
-        builder.addSlot(RecipeIngredientRole.INPUT, 10, 33)
-                .addFluidStack(recipe.getInputFluid().getFluid(), recipe.getInputFluid().getAmount());
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 86, 33)
-                .addFluidStack(recipe.getOutputFluid().getFluid(), recipe.getOutputFluid().getAmount());
+        FluidStack input = recipe.getInputFluid();
+        if (!input.isEmpty()) {
+            addFluidSlot(builder, RecipeIngredientRole.INPUT, 3, input);
+        }
+        addFluidSlot(builder, RecipeIngredientRole.OUTPUT, 73, recipe.getOutputFluid());
+    }
+
+    private static void addFluidSlot(IRecipeLayoutBuilder builder, RecipeIngredientRole role, int x, FluidStack fluid) {
+        builder.addSlot(role, x, 9)
+                .setFluidRenderer(fluid.getAmount(), false, 16, 47)
+                .addFluidStack(fluid.getFluid(), fluid.getAmount(), fluid.getTag());
     }
 }
