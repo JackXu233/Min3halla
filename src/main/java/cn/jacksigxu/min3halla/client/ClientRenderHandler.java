@@ -32,6 +32,8 @@ public class ClientRenderHandler {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(MHBlockEntityTypes.WINE_GLASS_BLOCK_ENTITY.get(),
+                context -> new WineGlassRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.SHAKER_BLOCK_ENTITY.get(), context -> new ShakerBlockRenderer());
         event.registerBlockEntityRenderer(MHBlockEntityTypes.MEASURING_CUP_BLOCK_ENTITY.get(),
                 context -> new MeasuringCupRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));

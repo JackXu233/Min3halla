@@ -19,6 +19,9 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<ShakerBlockEntity>> SHAKER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("shaker_block_entity",
                     () -> BlockEntityType.Builder.of(ShakerBlockEntity::new, MHBlocks.SHAKER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<WineGlassBlockEntity>> WINE_GLASS_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("wine_glass_block_entity",
+                    () -> BlockEntityType.Builder.of(WineGlassBlockEntity::new, MHBlocks.WINE_GLASS.get()).build(null));
     public static final RegistryObject<BlockEntityType<MeasuringCupBlockEntity>> MEASURING_CUP_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("measuring_cup_block_entity",
                     () -> BlockEntityType.Builder.of(MeasuringCupBlockEntity::new, MHBlocks.MEASURING_CUP.get()).build(null));

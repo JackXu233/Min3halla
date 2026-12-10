@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "minecraft:block/glass"
+      "model": "min3halla:block/wine_glass_particles"
     }
   }
 }

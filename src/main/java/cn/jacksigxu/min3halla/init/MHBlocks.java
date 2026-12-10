@@ -8,7 +8,6 @@ import cn.jacksigxu.min3halla.block.drink.MutableAlcoholDrinkBlock;
 import cn.jacksigxu.min3halla.block.drink.SizedDrinkBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -21,8 +20,7 @@ public class MHBlocks {
 
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);
     public static final RegistryObject<Block> SHAKER = BLOCKS.register("shaker", ShakerBlock::new);
-    public static final RegistryObject<Block> WINE_GLASS = BLOCKS.register("wine_glass",
-            () -> new Block(Block.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+    public static final RegistryObject<Block> WINE_GLASS = BLOCKS.register("wine_glass", WineGlassBlock::new);
     public static final RegistryObject<Block> MEASURING_CUP = BLOCKS.register("measuring_cup", MeasuringCupBlock::new);
     public static final RegistryObject<Block> JIGGER = BLOCKS.register("jigger", JiggerBlock::new);
     public static final RegistryObject<Block> INGREDIENT_TANK = BLOCKS.register("ingredient_tank", IngredientTankBlock::new);

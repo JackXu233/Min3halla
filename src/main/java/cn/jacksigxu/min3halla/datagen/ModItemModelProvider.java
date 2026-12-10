@@ -38,7 +38,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(MHItems.FLANERGIDE);
         simpleItem(MHItems.KARMOTRINE);
         simpleItem(MHItems.BTC_CAN);
-        simpleItem(MHItems.WINE_GLASS);
+        withExistingParent(MHItems.WINE_GLASS.getId().getPath(), modLoc("displaysettings/wine_glass"));
         simpleItem(MHItems.HYPER_ACID_X);
         simpleItem(MHItems.GLITCH_LIQUID);
 

@@ -54,6 +54,7 @@ public final class MHBedrockModels {
     }
 
     public enum Variant {
+        WINE_GLASS("wine_glass", "wine_glass"),
         CLOSED("shaker_pot_default", "shaker_pot"),
         OPEN_BLOCK("shaker_pot_open", "shaker_pot"),
         OPEN_HAND("shaker_pot_open_hand", "shaker_pot"),
