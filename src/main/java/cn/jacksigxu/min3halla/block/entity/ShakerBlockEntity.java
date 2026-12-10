@@ -37,6 +37,7 @@ import java.util.function.Supplier;
 
 public class ShakerBlockEntity extends BlockEntity {
     public static final int FLUID_CAPACITY = 3000;
+    public static final int MB_PER_PORTION = 125;
     public static final String CONTENTS_TAG = "Contents";
     private static final String FLUIDS_TAG = "Fluids";
 
@@ -216,7 +217,7 @@ public class ShakerBlockEntity extends BlockEntity {
                 int score = 0;
                 for (int i = 0; i < targets.length; i++) {
                     // An unrestricted ingredient has no target deviation.
-                    int difference = targets[i] == -1 ? 0 : Math.abs(contents.amount(i) - targets[i] * 125);
+                    int difference = targets[i] == -1 ? 0 : Math.abs(contents.amount(i) - targets[i] * MB_PER_PORTION);
                     score += ingredientScore(difference);
                 }
                 score += techniqueScore(Math.abs(progress - (blended ? 200 : 100)));
@@ -249,7 +250,11 @@ public class ShakerBlockEntity extends BlockEntity {
         if (data == null || !data.contains(CONTENTS_TAG, Tag.TAG_COMPOUND)) {
             return new ItemContents(new int[0], false, false, ItemStack.EMPTY, ItemStack.EMPTY);
         }
-        CompoundTag contents = data.getCompound(CONTENTS_TAG).copy();
+        return loadItemContents(data.getCompound(CONTENTS_TAG));
+    }
+
+    public static ItemContents loadItemContents(CompoundTag data) {
+        CompoundTag contents = data.copy();
         migrateItemSlots(contents);
         ItemStackHandler storedItems = new ItemStackHandler(ITEM_SLOTS);
         storedItems.deserializeNBT(readItemData(contents, ITEM_SLOTS));
@@ -258,6 +263,18 @@ public class ShakerBlockEntity extends BlockEntity {
     }
 
     public record ItemContents(int[] fluids, boolean hasIce, boolean aged, ItemStack dye, ItemStack extra) {
+        public CompoundTag save() {
+            CompoundTag contents = new CompoundTag();
+            contents.putIntArray(FLUIDS_TAG, fluids.clone());
+            contents.putBoolean(ICE_TAG, hasIce);
+            contents.putBoolean(AGED_TAG, aged);
+            ItemStackHandler ingredients = new ItemStackHandler(ITEM_SLOTS);
+            ingredients.setStackInSlot(DYE_SLOT, dye);
+            ingredients.setStackInSlot(EXTRA_SLOT, extra);
+            contents.put(ITEMS_TAG, ingredients.serializeNBT());
+            return contents;
+        }
+
         public boolean isEmpty() {
             return !hasIce && !aged && dye.isEmpty() && extra.isEmpty()
                     && Arrays.stream(fluids).noneMatch(amount -> amount > 0);
@@ -276,7 +293,7 @@ public class ShakerBlockEntity extends BlockEntity {
         }
 
         public int portions(int tank) {
-            return (amount(tank) + 62) / 125;
+            return (amount(tank) + MB_PER_PORTION / 2) / MB_PER_PORTION;
         }
     }
 

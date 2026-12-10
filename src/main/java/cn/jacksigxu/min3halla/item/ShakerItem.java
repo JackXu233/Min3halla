@@ -58,6 +58,8 @@ public class ShakerItem extends BlockItem {
     private static final int MAX_PROGRESS_PER_REVERSAL = 5;
     private static final String PROGRESS_TAG = "ShakeProgress";
     private static final String RESULT_TAG = "Result";
+    private static final String MACHINE_BATCH_TAG = "MachineBatch";
+    private static final String BLEND_TAG = "Blend";
     private static final String METHOD_TAG = "ShakeMethod";
     private static final String POUR_OPEN_TAG = "PourOpen";
     private static final Map<Player, ShakeSession> SESSIONS = new WeakHashMap<>();
@@ -72,16 +74,26 @@ public class ShakerItem extends BlockItem {
     }
 
     public static boolean canLoadIntoMixer(ItemStack stack) {
-        return stack.is(MHItems.SHAKER_POT.get()) && !isFinished(stack) && !ShakerBlockEntity.hasContents(stack);
+        return stack.is(MHItems.SHAKER_POT.get()) && !isFinished(stack) && !hasIngredients(stack);
     }
 
-    public static void storeMachineResult(ItemStack shaker, ItemStack drink) {
+    public static boolean hasMachineBatch(ItemStack stack) {
+        return stack.getTagElement(MACHINE_BATCH_TAG) != null;
+    }
+
+    private static boolean hasIngredients(ItemStack stack) {
+        return hasMachineBatch(stack) || ShakerBlockEntity.hasContents(stack);
+    }
+
+    public static void prepareMachineBatch(ItemStack shaker, ItemStack drink, boolean blend,
+                                           ShakerBlockEntity.ItemContents contents) {
         drink.getOrCreateTag().remove(DrinkItem.SCORE_TAG);
         drink.getOrCreateTag().putBoolean(DrinkItem.STANDARD_TAG, true);
         resetAfterPour(shaker);
-        CompoundTag tag = shaker.getOrCreateTag();
-        tag.put(RESULT_TAG, drink.save(new CompoundTag()));
-        tag.putBoolean(POUR_OPEN_TAG, true);
+        CompoundTag batch = shaker.getOrCreateTagElement(MACHINE_BATCH_TAG);
+        batch.put(RESULT_TAG, drink.save(new CompoundTag()));
+        batch.putBoolean(BLEND_TAG, blend);
+        batch.put(ShakerBlockEntity.CONTENTS_TAG, contents.save());
     }
 
     public static boolean isOpen(ItemStack stack) {
@@ -122,6 +134,7 @@ public class ShakerItem extends BlockItem {
         }
         Player player = context.getPlayer();
         return player != null && player.isShiftKeyDown() && !isFinished(context.getItemInHand())
+                && !hasMachineBatch(context.getItemInHand())
                 ? super.useOn(context) : InteractionResult.PASS;
     }
 
@@ -144,6 +157,9 @@ public class ShakerItem extends BlockItem {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
         if (player.isShiftKeyDown()) {
+            if (hasMachineBatch(stack)) {
+                return InteractionResultHolder.pass(stack);
+            }
             if (getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE).getType() != HitResult.Type.MISS) {
                 return InteractionResultHolder.pass(stack);
             }
@@ -153,7 +169,7 @@ public class ShakerItem extends BlockItem {
             }
             return InteractionResultHolder.consume(stack);
         }
-        if (isOpen(stack) || !ShakerBlockEntity.hasContents(stack)) {
+        if (isOpen(stack) || !hasIngredients(stack)) {
             return InteractionResultHolder.pass(stack);
         }
         player.startUsingItem(hand);
@@ -227,6 +243,7 @@ public class ShakerItem extends BlockItem {
 
     public static void resetAfterPour(ItemStack shaker) {
         shaker.removeTagKey(RESULT_TAG);
+        shaker.removeTagKey(MACHINE_BATCH_TAG);
         shaker.removeTagKey(METHOD_TAG);
         shaker.removeTagKey(POUR_OPEN_TAG);
         shaker.removeTagKey(PROGRESS_TAG);
@@ -278,22 +295,29 @@ public class ShakerItem extends BlockItem {
             return;
         }
         ShakeOutcome outcome = ShakeOutcome.of(session.progress);
-        if (outcome == ShakeOutcome.NONE || !ShakerBlockEntity.hasContents(stack)) {
+        if (outcome == ShakeOutcome.NONE || !hasIngredients(stack)) {
             return;
         }
-        ItemStack drink;
+        CompoundTag batch = stack.getTagElement(MACHINE_BATCH_TAG);
+        ItemStack drink = ItemStack.EMPTY;
         if (outcome.isValid()) {
-            drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended(), session.progress);
-        } else {
-            drink = ItemStack.EMPTY;
+            if (batch == null) {
+                drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended(), session.progress);
+            } else if (batch.getBoolean(BLEND_TAG) == outcome.isBlended()) {
+                drink = ItemStack.of(batch.getCompound(RESULT_TAG));
+            }
         }
         if (drink.isEmpty()) {
             drink = new ItemStack(MHItems.ERROR_DRINK.get());
+            if (batch != null) {
+                outcome = ShakeOutcome.RUINED;
+            }
         }
-        if (drink.is(MHItems.ERROR_DRINK.get())) {
+        if (drink.is(MHItems.ERROR_DRINK.get()) && !drink.getOrCreateTag().getBoolean(DrinkItem.STANDARD_TAG)) {
             drink.getOrCreateTag().putShort(DrinkItem.SCORE_TAG, (short) -11);
         }
         clearIngredients(stack);
+        stack.removeTagKey(MACHINE_BATCH_TAG);
         stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
         stack.getOrCreateTag().putString(METHOD_TAG, outcome.name());
     }
@@ -322,7 +346,9 @@ public class ShakerItem extends BlockItem {
             return imageTooltip(drink, List.of(drink.getHoverName(), method));
         }
 
-        var contents = ShakerBlockEntity.getItemContents(stack);
+        CompoundTag batch = stack.getTagElement(MACHINE_BATCH_TAG);
+        var contents = batch == null ? ShakerBlockEntity.getItemContents(stack)
+                : ShakerBlockEntity.loadItemContents(batch.getCompound(ShakerBlockEntity.CONTENTS_TAG));
         if (contents.isEmpty()) {
             return Optional.empty();
         }

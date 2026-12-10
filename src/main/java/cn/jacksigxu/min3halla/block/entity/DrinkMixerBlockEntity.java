@@ -270,7 +270,7 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
     @Override
     public boolean canTakeItemThroughFace(int pIndex, ItemStack pStack, Direction pDirection) {
         if (pDirection == Direction.DOWN) {
-            return pIndex == SLOT_SHAKER_POT && pStack.is(MHItems.SHAKER_POT.get()) && ShakerItem.isFinished(pStack);
+            return pIndex == SLOT_SHAKER_POT && pStack.is(MHItems.SHAKER_POT.get()) && ShakerItem.hasMachineBatch(pStack);
         } else {
             return true;
         }
@@ -351,8 +351,13 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
             }
         }
 
+        int portion = ShakerBlockEntity.MB_PER_PORTION;
+        int[] fluids = {adeCount * portion, bexCount * portion, pwdCount * portion, flaCount * portion, karCount * portion};
+        ItemStack dye = useDye ? items.get(SLOT_DYE).copyWithCount(1) : ItemStack.EMPTY;
+        ItemStack extra = useExtra ? items.get(SLOT_EXTRA).copyWithCount(1) : ItemStack.EMPTY;
+        var contents = new ShakerBlockEntity.ItemContents(fluids, useIce, useAged, dye, extra);
         consumeIngredients();
-        ShakerItem.storeMachineResult(shaker, result);
+        ShakerItem.prepareMachineBatch(shaker, result, recipe != null && recipe.blend, contents);
         resetData();
         setChanged();
     }
