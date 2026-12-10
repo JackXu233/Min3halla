@@ -49,6 +49,7 @@ public class BottleDrinkItem extends DrinkItem {
         pTooltipComponents.add(Component.translatable("des." + pStack.getDescriptionId().split("item.")[1])
                 .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
 
+        appendQualityTooltip(pStack, pTooltipComponents);
         makeTagTooltip(pStack, pTooltipComponents);
     }
 

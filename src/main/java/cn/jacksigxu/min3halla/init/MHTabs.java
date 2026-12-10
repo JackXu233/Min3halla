@@ -23,7 +23,6 @@ public class MHTabs {
                 pOutput.accept(MHItems.BTC_FILLING_MACHINE.get());
 
                 pOutput.accept(MHItems.SHAKER_POT.get());
-                pOutput.accept(MHItems.SHAKER.get());
                 pOutput.accept(MHItems.MEASURING_CUP.get());
                 pOutput.accept(MHItems.JIGGER.get());
                 pOutput.accept(MHItems.INGREDIENT_TANK.get());

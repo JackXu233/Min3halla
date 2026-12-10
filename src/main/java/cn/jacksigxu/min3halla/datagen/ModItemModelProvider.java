@@ -24,7 +24,6 @@ public class ModItemModelProvider extends ItemModelProvider {
     protected void registerModels() {
         evenSimplerBlockItem(MHBlocks.DRINK_MIXER);
         evenSimplerBlockItem(MHBlocks.BTC_FILLING_MACHINE);
-        withExistingParent(MHItems.SHAKER.getId().getPath(), modLoc("displaysettings/shaker"));
         withExistingParent(MHItems.MEASURING_CUP.getId().getPath(), modLoc("displaysettings/measuring_cup"));
         withExistingParent(MHItems.JIGGER.getId().getPath(), modLoc("displaysettings/jigger"));
         withExistingParent(MHItems.INGREDIENT_TANK.getId().getPath(), modLoc("displaysettings/ingredient_tank"));

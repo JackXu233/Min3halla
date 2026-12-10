@@ -102,7 +102,7 @@ public class DrinkItem extends PlaceableFoodItem {
             pTooltipComponents.add(Component.translatable("des.min3halla.big").withStyle(ChatFormatting.WHITE));
         }
 
-        pTooltipComponents.add(Component.translatable("des.min3halla.quality", getQuality(pStack)).withStyle(ChatFormatting.GOLD));
+        appendQualityTooltip(pStack, pTooltipComponents);
         makeTagTooltip(pStack, pTooltipComponents);
 
         if (this.alcohol == -1) {
@@ -110,6 +110,10 @@ public class DrinkItem extends PlaceableFoodItem {
                 pTooltipComponents.add(Component.translatable("des.min3halla.alcohol", pStack.getTag().getInt("Alcohol")).withStyle(ChatFormatting.AQUA));
             }
         }
+    }
+
+    public static void appendQualityTooltip(ItemStack stack, List<Component> tooltip) {
+        tooltip.add(Component.translatable("des.min3halla.quality", getQuality(stack)).withStyle(ChatFormatting.GOLD));
     }
 
     public static MutableComponent getQuality(ItemStack stack) {

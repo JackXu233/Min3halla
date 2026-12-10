@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.block.entity;
 import cn.jacksigxu.min3halla.gui.menu.DrinkMixerMenu;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import cn.jacksigxu.min3halla.init.MHItems;
+import cn.jacksigxu.min3halla.item.ShakerItem;
 import cn.jacksigxu.min3halla.recipe.MixingRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -174,8 +175,9 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
                 blockEntity.setChanged();
             }
         } else {
-            if (!blockEntity.canCraft) {
-                blockEntity.canCraft = true;
+            boolean canCraft = ShakerItem.canLoadIntoMixer(shaker);
+            if (blockEntity.canCraft != canCraft) {
+                blockEntity.canCraft = canCraft;
                 blockEntity.setChanged();
             }
         }
@@ -250,7 +252,7 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
     @Override
     public boolean canPlaceItemThroughFace(int pIndex, ItemStack pItemStack, @Nullable Direction pDirection) {
         if (pDirection == Direction.UP) {
-            return pIndex == SLOT_SHAKER_POT && pItemStack.is(MHItems.SHAKER_POT.get());
+            return pIndex == SLOT_SHAKER_POT && ShakerItem.canLoadIntoMixer(pItemStack);
         } else {
             return switch (pIndex) {
                 case SLOT_ADELHYDE -> pItemStack.is(MHItems.ADELHYDE.get());
@@ -268,7 +270,7 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
     @Override
     public boolean canTakeItemThroughFace(int pIndex, ItemStack pStack, Direction pDirection) {
         if (pDirection == Direction.DOWN) {
-            return pIndex == SLOT_SHAKER_POT && pStack.is(MHItems.SHAKER_POT.get()) && pStack.getTag() != null && pStack.getTag().contains("Result");
+            return pIndex == SLOT_SHAKER_POT && pStack.is(MHItems.SHAKER_POT.get()) && ShakerItem.isFinished(pStack);
         } else {
             return true;
         }
@@ -330,42 +332,29 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
     }
 
     public void craftItem() {
-        if (this.level == null) return;
-
-        clampCounts();
-
-        Optional<MixingRecipe> currentRecipe = getCurrentRecipe();
-        if (currentRecipe.isEmpty()) {
-            if (canShakerPotInsertItem()) {
-                consumeIngredients();
-                makeFailOutput();
-                resetData();
-            }
+        ItemStack shaker = this.items.get(SLOT_SHAKER_POT);
+        if (this.level == null || !ShakerItem.canLoadIntoMixer(shaker)) {
             return;
         }
-        MixingRecipe recipe = currentRecipe.get();
+        clampCounts();
 
-        ItemStack result = recipe.getResultItem(null);
-        ItemStack stack = this.items.get(SLOT_SHAKER_POT);
-
-        consumeIngredients();
-        if (result == null) {
-            makeFailOutput();
-        } else if (canShakerPotInsertItem()) {
-            result.getOrCreateTag().putBoolean(cn.jacksigxu.min3halla.item.DrinkItem.STANDARD_TAG, true);
-            stack.getOrCreateTag().put("Result", result.serializeNBT());
-            stack.getOrCreateTag().putBoolean("Blend", recipe.blend);
+        MixingRecipe recipe = getCurrentRecipe().orElse(null);
+        ItemStack result = recipe == null ? ItemStack.EMPTY : recipe.getResultItem(this.level.registryAccess());
+        if (result.isEmpty()) {
+            result = new ItemStack(MHItems.ERROR_DRINK.get());
+        } else {
             if (recipe.kar == -1) {
-                stack.getOrCreateTag().putInt("Alcohol", this.karCount);
+                result.getOrCreateTag().putInt("Alcohol", this.karCount);
             }
             if (recipe.big) {
-                stack.getOrCreateTag().putBoolean("Big", true);
+                result.getOrCreateTag().putBoolean("Big", true);
             }
-        } else {
-            makeFailOutput();
         }
 
+        consumeIngredients();
+        ShakerItem.storeMachineResult(shaker, result);
         resetData();
+        setChanged();
     }
 
     private void consumeIngredients() {
@@ -426,15 +415,6 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
         this.setChanged();
     }
 
-    private void makeFailOutput() {
-        ItemStack stack = this.items.get(SLOT_SHAKER_POT);
-        if (stack.isEmpty() || !stack.is(MHItems.SHAKER_POT.get())) return;
-
-        ItemStack result = new ItemStack(MHItems.ERROR_DRINK.get());
-        stack.getOrCreateTag().put("Result", result.serializeNBT());
-        stack.getOrCreateTag().putBoolean("Blend", false);
-    }
-
     private void resetData() {
         this.adeCount = 0;
         this.bexCount = 0;
@@ -491,14 +471,6 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
         }
 
         return this.level.getRecipeManager().getRecipeFor(MixingRecipe.Type.INSTANCE, inventory, level);
-    }
-
-    private boolean canShakerPotInsertItem() {
-        ItemStack stack = this.items.get(SLOT_SHAKER_POT);
-        if (stack.isEmpty()) return false;
-        if (!stack.is(MHItems.SHAKER_POT.get())) return false;
-
-        return stack.getTag() == null || !stack.getTag().contains("Result");
     }
 
     @Override

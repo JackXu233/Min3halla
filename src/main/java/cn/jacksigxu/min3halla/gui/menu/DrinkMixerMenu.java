@@ -3,6 +3,7 @@ package cn.jacksigxu.min3halla.gui.menu;
 import cn.jacksigxu.min3halla.block.entity.DrinkMixerBlockEntity;
 import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHMenuTypes;
+import cn.jacksigxu.min3halla.item.ShakerItem;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -41,7 +42,12 @@ public class DrinkMixerMenu extends AbstractContainerMenu {
         this.level = inventory.player.level();
         this.access = access;
 
-        this.addSlot(new DrinkMixerMenu.InputSlot(container, MHItems.SHAKER_POT.get(), 0, 114, 59));
+        this.addSlot(new Slot(container, 0, 114, 59) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return ShakerItem.canLoadIntoMixer(stack);
+            }
+        });
         this.addSlot(new DrinkMixerMenu.InputSlot(container, MHItems.ADELHYDE.get(), 1, 39, 21));
         this.addSlot(new DrinkMixerMenu.InputSlot(container, MHItems.BRONSON_EXTRACT.get(), 2, 99, 21));
         this.addSlot(new DrinkMixerMenu.InputSlot(container, MHItems.POWDERED_DELTA.get(), 3, 159, 21));
@@ -166,21 +172,14 @@ public class DrinkMixerMenu extends AbstractContainerMenu {
     }
 
     public boolean canCraftItem() {
-        return this.containerData.get(0) != 0 || this.containerData.get(1) != 0 || this.containerData.get(2) != 0
-                || this.containerData.get(3) != 0 || this.containerData.get(4) != 0 || this.containerData.get(8) != 0;
+        return ShakerItem.canLoadIntoMixer(this.container.getItem(0))
+                && (this.containerData.get(0) != 0 || this.containerData.get(1) != 0 || this.containerData.get(2) != 0
+                || this.containerData.get(3) != 0 || this.containerData.get(4) != 0 || this.containerData.get(8) != 0);
     }
 
     public void resetData() {
         for (int i = 0; i < 9; i++) {
             this.containerData.set(i, 0);
-        }
-        ItemStack itemstack = this.container.getItem(0);
-        if (itemstack.is(MHItems.SHAKER_POT.get())) {
-            itemstack.removeTagKey("Result");
-            itemstack.removeTagKey("Finished");
-            itemstack.removeTagKey("Blend");
-            itemstack.removeTagKey("Alcohol");
-            itemstack.removeTagKey("Big");
         }
     }
 

@@ -173,9 +173,9 @@ public class MixingCategory implements IRecipeCategory<MixingRecipe> {
         builder.addSlot(RecipeIngredientRole.INPUT, 82, 79).addItemStack(new ItemStack(MHItems.SHAKER_POT.get()))
                 .addTooltipCallback((tooltipContext, tooltip) -> {
                     if (recipe.blend) {
-                        tooltip.add(Component.translatable("des.min3halla.shaker_pot.blend").append(" (10s+)").withStyle(ChatFormatting.GOLD));
+                        tooltip.add(Component.translatable("des.min3halla.shaker_pot.blend").withStyle(ChatFormatting.GOLD));
                     } else {
-                        tooltip.add(Component.translatable("des.min3halla.shaker_pot.mix").append(" (5 ~ 10s)").withStyle(ChatFormatting.YELLOW));
+                        tooltip.add(Component.translatable("des.min3halla.shaker_pot.mix").withStyle(ChatFormatting.YELLOW));
                     }
                 });
 

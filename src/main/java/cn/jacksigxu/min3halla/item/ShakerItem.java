@@ -66,6 +66,24 @@ public class ShakerItem extends BlockItem {
         super(block, new Properties().stacksTo(1));
     }
 
+    @Override
+    public String getDescriptionId() {
+        return "item.min3halla.shaker_pot";
+    }
+
+    public static boolean canLoadIntoMixer(ItemStack stack) {
+        return stack.is(MHItems.SHAKER_POT.get()) && !isFinished(stack) && !ShakerBlockEntity.hasContents(stack);
+    }
+
+    public static void storeMachineResult(ItemStack shaker, ItemStack drink) {
+        drink.getOrCreateTag().remove(DrinkItem.SCORE_TAG);
+        drink.getOrCreateTag().putBoolean(DrinkItem.STANDARD_TAG, true);
+        resetAfterPour(shaker);
+        CompoundTag tag = shaker.getOrCreateTag();
+        tag.put(RESULT_TAG, drink.save(new CompoundTag()));
+        tag.putBoolean(POUR_OPEN_TAG, true);
+    }
+
     public static boolean isOpen(ItemStack stack) {
         CompoundTag state = stack.getTagElement(BLOCK_STATE_TAG);
         return state != null && Boolean.parseBoolean(state.getString(ShakerBlock.OPEN.getName()));
@@ -92,7 +110,7 @@ public class ShakerItem extends BlockItem {
         }
         ItemStack result = ItemStack.of(stack.getTagElement(RESULT_TAG));
         // Item drops must run outside Forge's block-placement snapshot transaction.
-        return !result.isEmpty() && !(result.getItem() instanceof DrinkItem)
+        return !result.isEmpty() && !hasDrinkBlock(result)
                 ? pourIntoGlass(context, result) : InteractionResult.PASS;
     }
 
@@ -100,11 +118,15 @@ public class ShakerItem extends BlockItem {
     public InteractionResult useOn(UseOnContext context) {
         if (canPourIntoGlass(context)) {
             ItemStack result = ItemStack.of(context.getItemInHand().getTagElement(RESULT_TAG));
-            return result.getItem() instanceof DrinkItem ? pourIntoGlass(context, result) : InteractionResult.FAIL;
+            return hasDrinkBlock(result) ? pourIntoGlass(context, result) : InteractionResult.FAIL;
         }
         Player player = context.getPlayer();
         return player != null && player.isShiftKeyDown() && !isFinished(context.getItemInHand())
                 ? super.useOn(context) : InteractionResult.PASS;
+    }
+
+    private static boolean hasDrinkBlock(ItemStack result) {
+        return result.getItem() instanceof DrinkItem drink && drink.getBlock().asItem() == drink;
     }
 
     private static boolean canPourIntoGlass(UseOnContext context) {
@@ -153,7 +175,7 @@ public class ShakerItem extends BlockItem {
         }
 
         var pos = context.getClickedPos();
-        if (result.getItem() instanceof DrinkItem drinkItem) {
+        if (hasDrinkBlock(result) && result.getItem() instanceof DrinkItem drinkItem) {
             var hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, context.isInside());
             var placement = new BlockPlaceContext(level, player, context.getHand(), result, hit) {
                 @Override
@@ -308,7 +330,7 @@ public class ShakerItem extends BlockItem {
         lines.add(Component.translatable("des.min3halla.shaker.contents"));
         for (int tank = 0; tank < contents.tankCount(); tank++) {
             lines.add(Component.translatable("des.min3halla.shaker.portions",
-                    contents.getFluid(tank).getFluidType().getDescription(), contents.portions(tank), contents.amount(tank))
+                            contents.getFluid(tank).getFluidType().getDescription(), contents.portions(tank), contents.amount(tank))
                     .withStyle(contents.amount(tank) > 0 ? ChatFormatting.WHITE : ChatFormatting.GRAY));
         }
         lines.add(Component.translatable("des.min3halla.shaker.dye", ingredientName(contents.dye())));

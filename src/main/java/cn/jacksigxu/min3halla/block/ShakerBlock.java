@@ -171,7 +171,7 @@ public class ShakerBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (!open || held.is(MHItems.SHAKER.get()) || held.is(MHItems.SHAKER_POT.get())
+        if (!open || held.is(MHItems.SHAKER_POT.get())
                 || held.is(MHItems.WINE_GLASS.get()) || held.is(MHItems.ICE_BUCKET.get())
                 || !(level.getBlockEntity(pos) instanceof ShakerBlockEntity shaker)) {
             return InteractionResult.PASS;

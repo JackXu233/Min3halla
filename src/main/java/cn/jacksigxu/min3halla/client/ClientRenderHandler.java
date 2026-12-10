@@ -6,7 +6,7 @@ import cn.jacksigxu.min3halla.client.resource.BedrockItemResources;
 import cn.jacksigxu.min3halla.client.tooltip.ClientImageTooltip;
 import cn.jacksigxu.min3halla.client.tooltip.ImageTooltip;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
-import cn.jacksigxu.min3halla.init.MHBlocks;
+import cn.jacksigxu.min3halla.init.MHFluid;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -24,7 +24,10 @@ public class ClientRenderHandler {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ShakerArmPose::init);
-        event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(MHBlocks.WINE_GLASS.get(), RenderType.cutout()));
+        ItemBlockRenderTypes.setRenderLayer(MHFluid.HYPER_ACID_X_FLUID.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(MHFluid.FLOWING_HYPER_ACID_X_FLUID.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(MHFluid.GLITCH_LIQUID_FLUID.get(), RenderType.translucent());
+        ItemBlockRenderTypes.setRenderLayer(MHFluid.FLOWING_GLITCH_LIQUID_FLUID.get(), RenderType.translucent());
     }
 
     @SubscribeEvent

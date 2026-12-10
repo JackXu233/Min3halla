@@ -23,8 +23,7 @@ public class MHItems {
     public static final RegistryObject<Item> BTC_FILLING_MACHINE = ITEMS.register("btc_filling_machine",
             () -> new BlockItem(MHBlocks.BTC_FILLING_MACHINE.get(), new Item.Properties()));
 
-    public static final RegistryObject<Item> SHAKER_POT = ITEMS.register("shaker_pot", ShakerPot::new);
-    public static final RegistryObject<Item> SHAKER = ITEMS.register("shaker",
+    public static final RegistryObject<Item> SHAKER_POT = ITEMS.register("shaker_pot",
             () -> new ShakerItem(MHBlocks.SHAKER.get()));
     public static final RegistryObject<Item> MEASURING_CUP = ITEMS.register("measuring_cup",
             () -> new MeasuringCupItem(MHBlocks.MEASURING_CUP.get()));
