@@ -1,0 +1,14 @@
+{
+  "type": "min3halla:filling",
+  "ingredient": {
+    "item": "min3halla:btc_can"
+  },
+  "input_fluid": {
+    "fluid": "min3halla:hyper_acid_x_fluid",
+    "amount": 125
+  },
+  "output": {
+    "item": "min3halla:hyper_acid_x"
+  },
+  "tick": 100
+}

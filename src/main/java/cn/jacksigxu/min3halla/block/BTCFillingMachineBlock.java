@@ -5,6 +5,7 @@ import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("deprecation")
@@ -44,9 +46,9 @@ public class BTCFillingMachineBlock extends Block implements EntityBlock {
     }
 
     protected void openContainer(Level pLevel, BlockPos pPos, Player pPlayer) {
-        BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
-        if (blockEntity instanceof BTCFillingMachineBlockEntity blockEntity1) {
-            pPlayer.openMenu(blockEntity1);
+        BlockEntity blockentity = pLevel.getBlockEntity(pPos);
+        if (blockentity instanceof BTCFillingMachineBlockEntity blockEntity) {
+            NetworkHooks.openScreen((ServerPlayer) pPlayer, blockEntity, buf -> buf.writeBlockPos(pPos));
         }
     }
 

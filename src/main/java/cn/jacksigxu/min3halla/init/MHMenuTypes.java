@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.gui.menu.BTCFillingMachineMenu;
 import cn.jacksigxu.min3halla.gui.menu.DrinkMixerMenu;
@@ -32,5 +33,12 @@ public class MHMenuTypes {
                     }));
     public static final RegistryObject<MenuType<BTCFillingMachineMenu>> BTC_FILLING_MACHINE_MENU =
             MENU_TYPES.register("btc_filling_machine_menu",
-                    () -> IForgeMenuType.create((windowId, inv, data) -> new BTCFillingMachineMenu(windowId, inv)));
+                    () -> IForgeMenuType.create((windowId, inv, data) -> {
+                        BlockPos pos = data.readBlockPos();
+                        BlockEntity blockEntity = inv.player.getCommandSenderWorld().getBlockEntity(pos);
+                        if (blockEntity instanceof BTCFillingMachineBlockEntity machine) {
+                            return new BTCFillingMachineMenu(windowId, inv, machine, machine.getDataAccess());
+                        }
+                        throw new IllegalStateException("Missing filling machine block entity at " + pos);
+                    }));
 }

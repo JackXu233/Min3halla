@@ -59,8 +59,8 @@ public class MHJeiPlugin implements IModPlugin {
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(DrinkMixerScreen.class, 98, 88, 46, 13, MixingCategory.TYPE);
-        registration.addRecipeClickArea(FermentBarrelScreen.class, 73, 34, 22, 15, FermentingCategory.TYPE);
-        registration.addRecipeClickArea(BTCFillingMachineScreen.class, 84, 31, 22, 15, FillingCategory.TYPE);
+        registration.addRecipeClickArea(FermentBarrelScreen.class, 77, 33, 22, 15, FermentingCategory.TYPE);
+        registration.addRecipeClickArea(BTCFillingMachineScreen.class, 82, 33, 22, 15, FillingCategory.TYPE);
     }
 
     @Override

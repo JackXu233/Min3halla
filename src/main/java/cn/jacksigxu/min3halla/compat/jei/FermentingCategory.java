@@ -48,7 +48,7 @@ public class FermentingCategory implements IRecipeCategory<FermentingRecipe> {
     @Override
     @ParametersAreNonnullByDefault
     public void draw(FermentingRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        this.arrow.draw(guiGraphics, 35, 25);
+        this.arrow.draw(guiGraphics, 35, 24);
     }
 
     @Override

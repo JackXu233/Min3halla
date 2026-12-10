@@ -16,12 +16,6 @@ import snownee.jade.api.fluid.JadeFluidObject;
 import snownee.jade.api.ui.BoxStyle;
 import snownee.jade.api.ui.IElementHelper;
 
-/**
- * 发酵桶的 Jade 提示：同时显示输入罐与输出罐。
- * <p>
- * Jade 自带的流体组件只看一个 IFluidHandler（还会按面取），所以这里像 ShakerFluids 一样
- * 自己带数据、自己画两条进度条，并把内置的那条移除掉。
- */
 enum FermentBarrelFluids implements IServerDataProvider<BlockAccessor>, IBlockComponentProvider {
     INSTANCE;
 
@@ -79,7 +73,6 @@ enum FermentBarrelFluids implements IServerDataProvider<BlockAccessor>, IBlockCo
 
     @Override
     public int getDefaultPriority() {
-        // 覆盖 Jade 自带的通用流体组件（它跑在 1000）
         return 1001;
     }
 }

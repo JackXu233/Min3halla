@@ -52,7 +52,7 @@ public class FermentBarrelScreen extends AbstractContainerScreen<FermentBarrelMe
         int progress = Mth.clamp(menu.getProgress(), 0, FermentBarrelBlockEntity.PROGRESS_SCALE);
         int arrowFill = progress * ARROW_WIDTH / FermentBarrelBlockEntity.PROGRESS_SCALE;
         if (arrowFill > 0) {
-            pGuiGraphics.blit(TEXTURE, leftPos + 77, topPos + 34, 177, 0, arrowFill, 15);
+            pGuiGraphics.blit(TEXTURE, leftPos + 77, topPos + 33, 177, 0, arrowFill, 15);
         }
 
         FermentBarrelBlockEntity blockEntity = menu.blockEntity;

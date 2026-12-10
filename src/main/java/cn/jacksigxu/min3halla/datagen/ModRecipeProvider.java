@@ -5,6 +5,7 @@ import cn.jacksigxu.min3halla.init.MHFluid;
 import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHTags;
 import cn.jacksigxu.min3halla.recipe.builder.FermentingRecipeBuilder;
+import cn.jacksigxu.min3halla.recipe.builder.FillingRecipeBuilder;
 import cn.jacksigxu.min3halla.recipe.builder.MixingRecipeBuilder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -12,9 +13,12 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
@@ -31,6 +35,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
     protected void buildRecipes(Consumer<FinishedRecipe> pWriter) {
         craftingRecipes(pWriter);
         fermentingRecipes(pWriter);
+        fillingRecipes(pWriter);
 
         MixingRecipeBuilder.builder(MHItems.AFTERGLOW.get())
                 .ingredients(1, 3, 4, 4, 4)
@@ -484,6 +489,25 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_material", has(MHItems.GLITCH_LIQUID_BUCKET.get()))
                 .save(pWriter, MHMod.loc("fermenting/hyper_acid_x_from_glitch_liquid"));
 
+    }
+
+    private static void fillingRecipes(Consumer<FinishedRecipe> pWriter) {
+        fillingRecipe(pWriter, MHFluid.ADELHYDE_FLUID.get(), MHItems.ADELHYDE.get(), "adelhyde");
+        fillingRecipe(pWriter, MHFluid.BRONSON_EXTRACT_FLUID.get(), MHItems.BRONSON_EXTRACT.get(), "bronson_extract");
+        fillingRecipe(pWriter, MHFluid.POWDERED_DELTA_FLUID.get(), MHItems.POWDERED_DELTA.get(), "powdered_delta");
+        fillingRecipe(pWriter, MHFluid.FLANERGIDE_FLUID.get(), MHItems.FLANERGIDE.get(), "flanergide");
+        fillingRecipe(pWriter, MHFluid.KARMOTRINE_FLUID.get(), MHItems.KARMOTRINE.get(), "karmotrine");
+        fillingRecipe(pWriter, MHFluid.HYPER_ACID_X_FLUID.get(), MHItems.HYPER_ACID_X.get(), "hyper_acid_x");
+        fillingRecipe(pWriter, MHFluid.GLITCH_LIQUID_FLUID.get(), MHItems.GLITCH_LIQUID.get(), "glitch_liquid");
+    }
+
+    private static void fillingRecipe(Consumer<FinishedRecipe> pWriter, Fluid fluid, Item item, String name) {
+        FillingRecipeBuilder.builder(new ItemStack(item))
+                .ingredient(Ingredient.of(MHItems.BTC_CAN.get()))
+                .inputFluid(fluid, 125)
+                .ticks(100)
+                .unlockedBy("has_material", has(MHItems.BTC_CAN.get()))
+                .save(pWriter, MHMod.loc("filling/" + name));
     }
 
     public static void specialMixing(Consumer<FinishedRecipe> pWriter, ItemLike item, String name) {

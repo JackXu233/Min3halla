@@ -1,8 +1,10 @@
 package cn.jacksigxu.min3halla.compat.jade;
 
+import cn.jacksigxu.min3halla.block.BTCFillingMachineBlock;
 import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
 import cn.jacksigxu.min3halla.block.ShakerBlock;
 import cn.jacksigxu.min3halla.block.WasteBinBlock;
+import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.WasteBinBlockEntity;
@@ -18,6 +20,7 @@ public class MHJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(ShakerFluids.INSTANCE, ShakerBlockEntity.class);
         registration.registerBlockDataProvider(WasteBinWaste.INSTANCE, WasteBinBlockEntity.class);
         registration.registerBlockDataProvider(FermentBarrelFluids.INSTANCE, FermentBarrelBlockEntity.class);
+        registration.registerBlockDataProvider(BTCFillingMachineFluids.INSTANCE, BTCFillingMachineBlockEntity.class);
     }
 
     @Override
@@ -25,5 +28,6 @@ public class MHJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(ShakerFluids.INSTANCE, ShakerBlock.class);
         registration.registerBlockComponent(WasteBinWaste.INSTANCE, WasteBinBlock.class);
         registration.registerBlockComponent(FermentBarrelFluids.INSTANCE, FermentBarrelBlock.class);
+        registration.registerBlockComponent(BTCFillingMachineFluids.INSTANCE, BTCFillingMachineBlock.class);
     }
 }

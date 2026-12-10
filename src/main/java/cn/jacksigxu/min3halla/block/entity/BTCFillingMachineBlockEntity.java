@@ -9,12 +9,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -22,6 +23,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.FluidActionResult;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,25 +35,55 @@ import java.util.Optional;
 
 public class BTCFillingMachineBlockEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
 
-    protected static final int SLOT_INPUT = 0;
-    protected static final int SLOT_INPUT2 = 1;
-    protected static final int SLOT_CAN = 2;
-    protected static final int SLOT_OUTPUT = 3;
+    public static final int SLOT_FILL_CONTAINER = 0;
+    public static final int SLOT_EMPTY_CONTAINER = 1;
+    public static final int SLOT_CAN = 2;
+    public static final int SLOT_OUTPUT = 3;
+    public static final int SLOT_COUNT = 4;
 
-    public static final int MAX_PROGRESS = 100;
-    public static final int MAX_DATA_COUNT = 4;
+    public static final int TANK_CAPACITY = 8000;
 
-    protected NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
+    public static final int MAX_DATA_COUNT = 3;
+
+    private static final int[] SLOTS_FOR_UP = new int[]{SLOT_CAN, SLOT_FILL_CONTAINER};
+    private static final int[] SLOTS_FOR_DOWN = new int[]{SLOT_EMPTY_CONTAINER, SLOT_OUTPUT};
+    private static final int[] SLOTS_FOR_SIDES = new int[]{SLOT_FILL_CONTAINER, SLOT_EMPTY_CONTAINER, SLOT_CAN, SLOT_OUTPUT};
+
+    protected NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
+
+    public final FluidTank inputTank = new FluidTank(TANK_CAPACITY) {
+        @Override
+        protected void onContentsChanged() {
+            BTCFillingMachineBlockEntity.this.setChanged();
+            if (BTCFillingMachineBlockEntity.this.level != null
+                    && !BTCFillingMachineBlockEntity.this.level.isClientSide) {
+                BTCFillingMachineBlockEntity.this.level.sendBlockUpdated(
+                        BTCFillingMachineBlockEntity.this.worldPosition,
+                        BTCFillingMachineBlockEntity.this.getBlockState(),
+                        BTCFillingMachineBlockEntity.this.getBlockState(), 3);
+            }
+        }
+    };
 
     private int progress = 0;
+    private int recipeTicks = FillingRecipe.DEFAULT_TICKS;
+
+    private LazyOptional<IFluidHandler> inputFluidHandler = LazyOptional.of(() -> this.inputTank);
 
     protected final ContainerData dataAccess = new ContainerData() {
         public int get(int pIndex) {
-            return BTCFillingMachineBlockEntity.this.progress;
+            return switch (pIndex) {
+                case 0 -> BTCFillingMachineBlockEntity.this.progress;
+                case 1 -> BTCFillingMachineBlockEntity.this.inputTank.getFluidAmount();
+                case 2 -> BTCFillingMachineBlockEntity.this.recipeTicks;
+                default -> 0;
+            };
         }
 
         public void set(int pIndex, int pValue) {
-            BTCFillingMachineBlockEntity.this.progress = pValue;
+            if (pIndex == 0) {
+                BTCFillingMachineBlockEntity.this.progress = pValue;
+            }
         }
 
         public int getCount() {
@@ -61,24 +97,118 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
         super(MHBlockEntityTypes.BTC_FILLING_MACHINE_BLOCK_ENTITY.get(), pPos, pState);
     }
 
+    public ContainerData getDataAccess() {
+        return this.dataAccess;
+    }
+
     public static void serverTick(Level pLevel, BlockPos pPos, BlockState pState, BTCFillingMachineBlockEntity blockEntity) {
-        if (blockEntity.hasRecipe() && !blockEntity.items.get(SLOT_CAN).isEmpty()) {
+        blockEntity.transferFromContainer();
+
+        Optional<FillingRecipe> recipe = blockEntity.findRecipe();
+        if (recipe.isPresent() && blockEntity.canHoldOutput(recipe.get())) {
+            blockEntity.recipeTicks = recipe.get().getTicks();
             blockEntity.progress++;
-            if (blockEntity.progress >= MAX_PROGRESS) {
-                blockEntity.resetProgress();
-                blockEntity.craftItem();
+            if (blockEntity.progress >= blockEntity.recipeTicks) {
+                blockEntity.progress = 0;
+                blockEntity.craft(recipe.get());
             }
         } else {
-            blockEntity.resetProgress();
+            blockEntity.progress = 0;
         }
+    }
+
+    private void transferFromContainer() {
+        ItemStack container = this.items.get(SLOT_FILL_CONTAINER);
+        if (container.isEmpty()) {
+            return;
+        }
+
+        FluidActionResult probe = FluidUtil.tryEmptyContainer(container.copy(), this.inputTank, Integer.MAX_VALUE, null, false);
+        if (!probe.isSuccess() || !this.canInsert(SLOT_EMPTY_CONTAINER, probe.getResult())) {
+            return;
+        }
+
+        FluidActionResult done = FluidUtil.tryEmptyContainer(container, this.inputTank, Integer.MAX_VALUE, null, true);
+        if (!done.isSuccess()) {
+            return;
+        }
+
+        this.items.set(SLOT_FILL_CONTAINER, ItemStack.EMPTY);
+        this.insert(SLOT_EMPTY_CONTAINER, done.getResult());
+        this.setChanged();
+    }
+
+    private boolean canInsert(int slot, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        ItemStack current = this.items.get(slot);
+        if (current.isEmpty()) {
+            return true;
+        }
+        return ItemStack.isSameItemSameTags(current, stack) && current.getCount() + stack.getCount() <= current.getMaxStackSize();
+    }
+
+    private void insert(int slot, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return;
+        }
+        ItemStack current = this.items.get(slot);
+        if (current.isEmpty()) {
+            this.items.set(slot, stack);
+        } else {
+            current.grow(stack.getCount());
+        }
+    }
+
+    private Optional<FillingRecipe> findRecipe() {
+        if (this.level == null) {
+            return Optional.empty();
+        }
+        ItemStack can = this.items.get(SLOT_CAN);
+        FluidStack fluid = this.inputTank.getFluid();
+        for (FillingRecipe recipe : this.level.getRecipeManager().getAllRecipesFor(FillingRecipe.Type.INSTANCE)) {
+            if (recipe.matches(can, fluid)) {
+                return Optional.of(recipe);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private boolean canHoldOutput(FillingRecipe recipe) {
+        ItemStack result = recipe.getResultItem(null);
+        if (result.isEmpty()) {
+            return false;
+        }
+        ItemStack current = this.items.get(SLOT_OUTPUT);
+        if (current.isEmpty()) {
+            return true;
+        }
+        return ItemStack.isSameItemSameTags(current, result)
+                && current.getCount() + result.getCount() <= current.getMaxStackSize();
+    }
+
+    private void craft(FillingRecipe recipe) {
+        this.inputTank.drain(recipe.getInputFluid().getAmount(), IFluidHandler.FluidAction.EXECUTE);
+        this.items.get(SLOT_CAN).shrink(1);
+
+        ItemStack result = recipe.getResultItem(null);
+        ItemStack current = this.items.get(SLOT_OUTPUT);
+        if (current.isEmpty()) {
+            this.items.set(SLOT_OUTPUT, result);
+        } else {
+            current.grow(result.getCount());
+        }
+        this.setChanged();
     }
 
     @Override
     public void load(CompoundTag pTag) {
         super.load(pTag);
-        this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
+        this.items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(pTag, this.items);
         this.progress = pTag.getInt("Progress");
+        this.inputTank.readFromNBT(pTag.getCompound("InputTank"));
     }
 
     @Override
@@ -86,38 +216,47 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
         super.saveAdditional(pTag);
         ContainerHelper.saveAllItems(pTag, this.items);
         pTag.putInt("Progress", this.progress);
+        pTag.put("InputTank", this.inputTank.writeToNBT(new CompoundTag()));
     }
 
     @Override
     public int[] getSlotsForFace(Direction pSide) {
-        if (pSide == Direction.DOWN) {
-            return new int[]{SLOT_OUTPUT};
-        } else if (pSide == Direction.UP) {
-            return new int[]{SLOT_INPUT, SLOT_INPUT2};
+        if (pSide == Direction.UP) {
+            return SLOTS_FOR_UP;
+        } else if (pSide == Direction.DOWN) {
+            return SLOTS_FOR_DOWN;
         } else {
-            return new int[]{SLOT_CAN};
+            return SLOTS_FOR_SIDES;
         }
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int pIndex, ItemStack pItemStack, @Nullable Direction pDirection) {
-        if (pDirection == Direction.NORTH) {
-            return pIndex == SLOT_CAN && pItemStack.is(MHItems.BTC_CAN.get());
-        } else if (pDirection == Direction.DOWN) {
+        if (pDirection == Direction.DOWN) {
             return false;
-        } else {
-            return pIndex == SLOT_INPUT || pIndex == SLOT_INPUT2;
         }
+        if (pIndex == SLOT_CAN) {
+            return pItemStack.is(MHItems.BTC_CAN.get());
+        }
+        if (pIndex == SLOT_FILL_CONTAINER) {
+            return FluidUtil.getFluidHandler(pItemStack)
+                    .map(handler -> !handler.getFluidInTank(0).isEmpty())
+                    .orElse(false);
+        }
+        return false;
     }
 
     @Override
     public boolean canTakeItemThroughFace(int pIndex, ItemStack pStack, Direction pDirection) {
-        return pDirection == Direction.DOWN && pIndex == SLOT_OUTPUT;
+        if (pDirection == Direction.UP) {
+            return false;
+        }
+        return pIndex == SLOT_EMPTY_CONTAINER || pIndex == SLOT_OUTPUT;
     }
 
     @Override
     public int getContainerSize() {
-        return this.items.size();
+        return SLOT_COUNT;
     }
 
     @Override
@@ -127,7 +266,6 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
                 return false;
             }
         }
-
         return true;
     }
 
@@ -148,16 +286,11 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
 
     @Override
     public void setItem(int pSlot, ItemStack pStack) {
-        ItemStack itemstack = this.items.get(pSlot);
-        boolean flag = !pStack.isEmpty() && ItemStack.isSameItemSameTags(itemstack, pStack);
         this.items.set(pSlot, pStack);
         if (pStack.getCount() > this.getMaxStackSize()) {
             pStack.setCount(this.getMaxStackSize());
         }
-
-        if (pSlot == 0 && !flag) {
-            this.setChanged();
-        }
+        this.setChanged();
     }
 
     @Override
@@ -170,74 +303,25 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
         this.items.clear();
     }
 
-    public void craftItem() {
-        Optional<FillingRecipe> recipe = getCurrentRecipe();
-        if (recipe.isEmpty()) {
-            return;
-        }
-
-        ItemStack result = recipe.get().getResultItem(null);
-        ItemStack input = this.items.get(SLOT_INPUT);
-        input.shrink(1);
-        ItemStack input2 = this.items.get(SLOT_INPUT2);
-        input2.shrink(1);
-        ItemStack can = this.items.get(SLOT_CAN);
-        can.shrink(1);
-        this.items.set(SLOT_OUTPUT, new ItemStack(result.getItem(), this.items.get(SLOT_OUTPUT).getCount() + result.getCount()));
-    }
-
-    private Optional<FillingRecipe> getCurrentRecipe() {
-        if (this.level == null) {
-            return Optional.empty();
-        }
-        SimpleContainer inventory = new SimpleContainer(this.items.size());
-        for (int i = 0; i < 2; i++) {
-            inventory.setItem(i, this.items.get(i));
-        }
-        return this.level.getRecipeManager().getRecipeFor(FillingRecipe.Type.INSTANCE, inventory, level);
-    }
-
     @Override
     public Component getDisplayName() {
         return Component.translatable("menu.min3halla.btc_filling_machine");
     }
 
-    private boolean hasRecipe() {
-        Optional<FillingRecipe> recipe = getCurrentRecipe();
-
-        if (recipe.isEmpty()) {
-            return false;
-        }
-
-        if (getLevel() == null) {
-            return false;
-        }
-
-        ItemStack result = recipe.get().getResultItem(getLevel().registryAccess());
-
-        return canInsertAmountIntoOutputSlot(result.getCount()) && canInsertItemIntoOutputSlot(result.getItem());
-    }
-
-    private boolean canInsertItemIntoOutputSlot(Item item) {
-        return this.items.get(SLOT_OUTPUT).isEmpty() || this.items.get(SLOT_OUTPUT).is(item);
-    }
-
-    private boolean canInsertAmountIntoOutputSlot(int count) {
-        return this.items.get(SLOT_OUTPUT).getCount() + count <= this.items.get(SLOT_OUTPUT).getMaxStackSize();
-    }
-
-    private void resetProgress() {
-        this.progress = 0;
-    }
-
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int pContainerId, Inventory pPlayerInventory, Player pPlayer) {
+        if (pPlayer instanceof ServerPlayer serverPlayer) {
+            serverPlayer.connection.send(ClientboundBlockEntityDataPacket.create(this));
+        }
         return new BTCFillingMachineMenu(pContainerId, pPlayerInventory, this, this.dataAccess);
     }
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
+        if (!this.remove && cap == ForgeCapabilities.FLUID_HANDLER) {
+            return this.inputFluidHandler.cast();
+        }
         if (!this.remove && side != null && cap == ForgeCapabilities.ITEM_HANDLER) {
             if (side == Direction.UP) {
                 return itemHandlers[0].cast();
@@ -253,12 +337,26 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
     @Override
     public void invalidateCaps() {
         super.invalidateCaps();
-        for (LazyOptional<?> itemHandler : itemHandlers) itemHandler.invalidate();
+        this.inputFluidHandler.invalidate();
+        for (LazyOptional<?> itemHandler : itemHandlers) {
+            itemHandler.invalidate();
+        }
     }
 
     @Override
     public void reviveCaps() {
         super.reviveCaps();
+        this.inputFluidHandler = LazyOptional.of(() -> this.inputTank);
         this.itemHandlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag() {
+        return this.saveWithoutMetadata();
     }
 }
