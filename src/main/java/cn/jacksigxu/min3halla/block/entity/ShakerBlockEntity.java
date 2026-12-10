@@ -214,20 +214,59 @@ public class ShakerBlockEntity extends BlockEntity {
                     drink.getOrCreateTag().putBoolean("Big", true);
                 }
                 int[] targets = {recipe.ade, recipe.bex, recipe.pwd, recipe.fla, recipe.kar};
-                int score = 0;
-                for (int i = 0; i < targets.length; i++) {
-                    // An unrestricted ingredient has no target deviation.
-                    int difference = targets[i] == -1 ? 0 : Math.abs(contents.amount(i) - targets[i] * MB_PER_PORTION);
-                    score += ingredientScore(difference);
+                if (countScoringTargets(targets) == 0) {
+                    // 没有原料需求的配方（如直接摇瓶装酒）只产出标准品
+                    drink.getOrCreateTag().remove(DrinkItem.SCORE_TAG);
+                    drink.getOrCreateTag().putBoolean(DrinkItem.STANDARD_TAG, true);
+                } else {
+                    int[] ingredientAmounts = new int[targets.length];
+                    for (int i = 0; i < targets.length; i++) {
+                        ingredientAmounts[i] = contents.amount(i);
+                    }
+                    int score = calculateScore(targets, ingredientAmounts, blended, progress);
+                    drink.getOrCreateTag().remove(DrinkItem.STANDARD_TAG);
+                    drink.getOrCreateTag().putShort(DrinkItem.SCORE_TAG, (short) score);
                 }
-                score += techniqueScore(Math.abs(progress - (blended ? 200 : 100)));
-                drink.getOrCreateTag().remove(DrinkItem.STANDARD_TAG);
-                drink.getOrCreateTag().putShort(DrinkItem.SCORE_TAG, (short) score);
                 return drink;
             }
             needsBlend |= recipe.blend;
         }
         return needsBlend ? ItemStack.EMPTY : new ItemStack(MHItems.ERROR_DRINK.get());
+    }
+
+    /** 需求为正数的原料种类数，即参与评分的项目数。 */
+    public static int countScoringTargets(int[] targets) {
+        int count = 0;
+        for (int target : targets) {
+            if (target > 0) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /**
+     * 计算一杯酒的评分。需求为 0 或 -1（不限）的原料不计分，剩余计分项的得分按比例放大，
+     * 让原料部分的满分仍是 5 种原料的总分（targets.length × 2），技巧分单独计算。
+     */
+    public static int calculateScore(int[] targets, int[] amounts, boolean blended, int progress) {
+        int scoringCount = countScoringTargets(targets);
+
+        float ingredientTotal = 0.0F;
+        if (scoringCount > 0) {
+            float ratio = (float) targets.length / scoringCount;
+            for (int i = 0; i < targets.length; i++) {
+                if (targets[i] <= 0) {
+                    continue;
+                }
+                int amount = i < amounts.length ? amounts[i] : 0;
+                int difference = Math.abs(amount - targets[i] * MB_PER_PORTION);
+                ingredientTotal += ingredientScore(difference) * ratio;
+            }
+        }
+
+        int technique = techniqueScore(Math.abs(progress - (blended ? 200 : 100)));
+        return Math.round(ingredientTotal) + technique;
     }
 
     public static int ingredientScore(int difference) {

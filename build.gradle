@@ -165,6 +165,7 @@ dependencies {
 
     // 测试用mod
     implementation fg.deobf("curse.maven:create-328085:7178761")
+    implementation fg.deobf("curse.maven:appleskin-248787:4770828")
 }
 
 tasks.named('processResources', ProcessResources).configure {

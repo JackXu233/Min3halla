@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.item;
 
 import cn.jacksigxu.min3halla.init.MHBlocks;
+import cn.jacksigxu.min3halla.init.MHFoodProperties;
 import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHTags;
 import cn.jacksigxu.min3halla.tool.TooltipTool;
@@ -76,25 +77,72 @@ public class DrinkItem extends PlaceableFoodItem {
 
     @Override
     public @Nullable FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-        if (isBig(stack)) {
-            var food = super.getFoodProperties(stack, entity);
-            var properties = new FoodProperties.Builder();
-            if (food != null) {
-                properties.nutrition(food.getNutrition() * 2).saturationMod(food.getSaturationModifier());
-                if (food.canAlwaysEat()) {
-                    properties.alwaysEat();
-                }
-                if (food.isMeat()) {
-                    properties.meat();
-                }
-                for (var effect : food.getEffects()) {
-                    properties.effect(effect::getFirst, Math.min(1, effect.getSecond() * 2));
-                }
-                return properties.build();
+        FoodProperties base = super.getFoodProperties(stack, entity);
+        if (base == null) {
+            return null;
+        }
+
+        QualityTier tier = getQualityTier(stack);
+        boolean big = isBig(stack);
+        if (!big && tier == QualityTier.NORMAL) {
+            return base;
+        }
+        return applyQuality(base, tier, big);
+    }
+
+    /**
+     * 按评级（和大杯倍率）重建食物属性：正面效果调整时长/等级/概率，营养与饱和度按评级缩放（大杯只翻倍营养），劣质额外附加饥饿。
+     */
+    public static FoodProperties applyQuality(FoodProperties base, QualityTier tier, boolean big) {
+        // 大杯翻倍营养与概率，评级再按倍率叠加；大杯不影响饱和度和效果时长
+        float sizeMultiplier = big ? 2.0F : 1.0F;
+        float tierMultiplier = tier.multiplier();
+        float nutritionMultiplier = sizeMultiplier * tierMultiplier;
+
+        var properties = new FoodProperties.Builder();
+        properties.nutrition(Math.max(0, Math.round(base.getNutrition() * nutritionMultiplier)));
+        properties.saturationMod(base.getSaturationModifier() * tierMultiplier / 2);
+        if (base.canAlwaysEat()) {
+            properties.alwaysEat();
+        }
+        if (base.isMeat()) {
+            properties.meat();
+        }
+        if (base.isFastFood()) {
+            properties.fast();
+        }
+
+        boolean hasHunger = false;
+        for (Pair<MobEffectInstance, Float> entry : base.getEffects()) {
+            MobEffectInstance instance = entry.getFirst();
+            MobEffect effect = instance.getEffect();
+            boolean beneficial = effect.getCategory() == MobEffectCategory.BENEFICIAL;
+
+            int duration = instance.getDuration();
+            int amplifier = instance.getAmplifier();
+            float chance = entry.getSecond() * sizeMultiplier;
+            if (beneficial) {
+                duration = Math.round(duration * tierMultiplier);
+                amplifier = Math.max(0, amplifier + tier.amplifierBonus());
+                chance = entry.getSecond() * sizeMultiplier * tierMultiplier;
+            }
+            chance = Math.min(1.0F, chance);
+
+            int adjustedDuration = duration;
+            int adjustedAmplifier = amplifier;
+            properties.effect(() -> new MobEffectInstance(effect, adjustedDuration, adjustedAmplifier,
+                    instance.isAmbient(), instance.isVisible(), instance.showIcon()), chance);
+            if (effect == MobEffects.HUNGER) {
+                hasHunger = true;
             }
         }
 
-        return super.getFoodProperties(stack, entity);
+        // 劣质饮品额外附加饥饿效果，且不重复添加
+        if (tier == QualityTier.POOR && !hasHunger) {
+            properties.effect(() -> new MobEffectInstance(MobEffects.HUNGER, MHFoodProperties.DEFAULT_HARMFUL_TICK, 0), 1.0F);
+        }
+
+        return properties.build();
     }
 
     @Override
@@ -192,28 +240,71 @@ public class DrinkItem extends PlaceableFoodItem {
         tooltip.add(Component.translatable("des.min3halla.quality", getQuality(stack)).withStyle(ChatFormatting.GOLD));
     }
 
-    public static MutableComponent getQuality(ItemStack stack) {
+    public static String getQualityName(ItemStack stack) {
         var tag = stack.getTag();
         if (tag == null || tag.getBoolean(STANDARD_TAG) || !tag.contains(SCORE_TAG, Tag.TAG_SHORT)) {
-            return Component.translatable("des.min3halla.quality.standard").withStyle(ChatFormatting.AQUA);
+            return "standard";
         }
         short score = tag.getShort(SCORE_TAG);
-        String quality = "superb";
-        var color = ChatFormatting.RED;
         if (score < 0) {
-            quality = "poor";
-            color = ChatFormatting.WHITE;
+            return "poor";
         } else if (score <= 3) {
-            quality = "normal";
-            color = ChatFormatting.AQUA;
+            return "normal";
         } else if (score <= 7) {
-            quality = "fine";
-            color = ChatFormatting.LIGHT_PURPLE;
+            return "fine";
         } else if (score <= 10) {
-            quality = "premium";
-            color = ChatFormatting.GOLD;
+            return "premium";
         }
+        return "superb";
+    }
+
+    public static QualityTier getQualityTier(ItemStack stack) {
+        return switch (getQualityName(stack)) {
+            case "poor" -> QualityTier.POOR;
+            case "fine" -> QualityTier.FINE;
+            case "premium" -> QualityTier.PREMIUM;
+            case "superb" -> QualityTier.SUPERB;
+            default -> QualityTier.NORMAL;
+        };
+    }
+
+    public static MutableComponent getQuality(ItemStack stack) {
+        String quality = getQualityName(stack);
+        ChatFormatting color = switch (quality) {
+            case "poor" -> ChatFormatting.WHITE;
+            case "fine" -> ChatFormatting.LIGHT_PURPLE;
+            case "premium" -> ChatFormatting.GOLD;
+            case "superb" -> ChatFormatting.RED;
+            default -> ChatFormatting.AQUA;
+        };
         return Component.translatable("des.min3halla.quality." + quality).withStyle(color);
+    }
+
+    /**
+     * 评级对应的属性倍率：multiplier 作用于正面效果的时长/概率以及营养饱和度，amplifierBonus 作用于正面效果等级。
+     */
+    public enum QualityTier {
+        POOR(0.5F, -1),
+        NORMAL(1.0F, 0),
+        FINE(1.5F, 0),
+        PREMIUM(2.0F, 1),
+        SUPERB(3.5F, 2);
+
+        private final float multiplier;
+        private final int amplifierBonus;
+
+        QualityTier(float multiplier, int amplifierBonus) {
+            this.multiplier = multiplier;
+            this.amplifierBonus = amplifierBonus;
+        }
+
+        public float multiplier() {
+            return this.multiplier;
+        }
+
+        public int amplifierBonus() {
+            return this.amplifierBonus;
+        }
     }
 
     protected void makeTagTooltip(ItemStack stack, List<Component> tooltips) {
