@@ -3,6 +3,8 @@ package cn.jacksigxu.min3halla.item;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHTags;
+import cn.jacksigxu.min3halla.tool.TooltipTool;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.Tag;
@@ -10,6 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,11 +28,15 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class DrinkItem extends PlaceableFoodItem {
 
     public static final String SCORE_TAG = "Score";
     public static final String STANDARD_TAG = "Standard";
+
+    // 效果提示行的格式：<效果名 + 等级> (<时长>) <概率>
+    public static final String EFFECT_TOOLTIP_KEY = "des.min3halla.drink_effect";
 
     // 默认为0，设置为-1表示这是任意酒精度的饮品
     protected int alcohol;
@@ -63,16 +71,12 @@ public class DrinkItem extends PlaceableFoodItem {
 
     @Override
     public int getUseDuration(ItemStack pStack) {
-        if (pStack.getTag() != null && pStack.getTag().contains("Big") && pStack.getTag().getBoolean("Big")) {
-            return 64;
-        } else {
-            return 32;
-        }
+        return isBig(pStack) ? 64 : 32;
     }
 
     @Override
     public @Nullable FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-        if (stack.getTag() != null && stack.getTag().contains("Big") && stack.getTag().getBoolean("Big")) {
+        if (isBig(stack)) {
             var food = super.getFoodProperties(stack, entity);
             var properties = new FoodProperties.Builder();
             if (food != null) {
@@ -95,22 +99,93 @@ public class DrinkItem extends PlaceableFoodItem {
 
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
-        pTooltipComponents.add(Component.translatable("des." + pStack.getDescriptionId().split("item.")[1])
-                .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+        pTooltipComponents.add(getDescriptionTooltip(pStack));
 
-        if (pStack.getTag() != null && pStack.getTag().contains("Big") && pStack.getTag().getBoolean("Big")) {
-            pTooltipComponents.add(Component.translatable("des.min3halla.big").withStyle(ChatFormatting.WHITE));
+        // 大杯标记、评级、标签、酒精度：按住Shift才显示
+        List<Component> hiddenInfo = new ArrayList<>();
+        if (showsBigLabel() && isBig(pStack)) {
+            hiddenInfo.add(Component.translatable("des.min3halla.big").withStyle(ChatFormatting.WHITE));
         }
-
-        appendQualityTooltip(pStack, pTooltipComponents);
-        makeTagTooltip(pStack, pTooltipComponents);
-
-        if (this.alcohol == -1) {
-            if (pStack.getTag() != null && pStack.getTag().contains("Alcohol") && pStack.getTag().getInt("Alcohol") > 0) {
-                pTooltipComponents.add(Component.translatable("des.min3halla.alcohol", pStack.getTag().getInt("Alcohol")).withStyle(ChatFormatting.AQUA));
+        appendQualityTooltip(pStack, hiddenInfo);
+        if (showsTags()) {
+            makeTagTooltip(pStack, hiddenInfo);
+        }
+        if (showsAlcohol() && this.alcohol == -1) {
+            var tag = pStack.getTag();
+            if (tag != null && tag.contains("Alcohol") && tag.getInt("Alcohol") > 0) {
+                hiddenInfo.add(Component.translatable("des.min3halla.alcohol", tag.getInt("Alcohol")).withStyle(ChatFormatting.AQUA));
             }
         }
-        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
+        TooltipTool.appendHiddenTooltip(pTooltipComponents, hiddenInfo);
+
+        // 状态效果：按住Shift才显示
+        List<Component> effectInfo = new ArrayList<>();
+        appendEffectTooltips(pStack, effectInfo);
+        TooltipTool.appendHiddenTooltip(pTooltipComponents, effectInfo);
+
+        // 未按住Shift时的提示
+        TooltipTool.appendReversedHiddenTooltip(pTooltipComponents,
+                Component.translatable("des.min3halla.shift_info").withStyle(ChatFormatting.DARK_GRAY));
+
+        // 潜行放置提示：无论是否展开都放在最下面
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    public Component getDescriptionTooltip(ItemStack stack) {
+        return Component.translatable("des." + stack.getDescriptionId().split("item.")[1])
+                .withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC);
+    }
+
+    public boolean showsBigLabel() {
+        return true;
+    }
+
+    public boolean showsTags() {
+        return true;
+    }
+
+    public boolean showsAlcohol() {
+        return true;
+    }
+
+    public static boolean isBig(ItemStack stack) {
+        return stack.getTag() != null && stack.getTag().contains("Big") && stack.getTag().getBoolean("Big");
+    }
+
+    public static void appendEffectTooltips(ItemStack stack, List<Component> tooltips) {
+        appendEffectTooltips(stack.getItem().getFoodProperties(stack, null), tooltips);
+    }
+
+    public static void appendEffectTooltips(@Nullable FoodProperties foodProperties, List<Component> tooltips) {
+        if (foodProperties == null) {
+            return;
+        }
+
+        for (Pair<MobEffectInstance, Float> entry : foodProperties.getEffects()) {
+            MobEffectInstance effect = entry.getFirst();
+            MutableComponent effectName = effect.getEffect().getDisplayName().copy();
+            if (effect.getAmplifier() > 0) {
+                effectName = effectName.append(" ")
+                        .append(Component.translatable("potion.potency." + effect.getAmplifier()));
+            }
+
+            MutableComponent line = Component.translatable(EFFECT_TOOLTIP_KEY, effectName,
+                    formatEffectDuration(effect.getDuration()), formatEffectChance(entry.getSecond()));
+            tooltips.add(line.withStyle(getEffectFormatting(effect.getEffect())));
+        }
+    }
+
+    private static String formatEffectDuration(int ticks) {
+        int seconds = Math.max(0, ticks / 20);
+        return String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60);
+    }
+
+    private static String formatEffectChance(float chance) {
+        return Math.round(Math.min(1.0F, Math.max(0.0F, chance)) * 100.0F) + "%";
+    }
+
+    private static ChatFormatting getEffectFormatting(MobEffect effect) {
+        return effect.getCategory() == MobEffectCategory.HARMFUL ? ChatFormatting.RED : ChatFormatting.BLUE;
     }
 
     public static void appendQualityTooltip(ItemStack stack, List<Component> tooltip) {

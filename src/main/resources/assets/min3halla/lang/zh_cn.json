@@ -7,6 +7,7 @@
   "item.min3halla.shaker_pot": "雪克壶",
   "block.min3halla.shaker": "雪克壶",
   "des.min3halla.shift_place": "潜行时右击可以放置在地上",
+  "des.min3halla.shift_info": "<按下 Shift 显示更多信息>",
   "des.min3halla.shaker.pour": "右击打开壶盖，再右击酒杯方块倒出成品",
   "hud.min3halla.shaker.mix": "调制中……%1$s",
   "hud.min3halla.shaker.blend": "调和中……%1$s",
@@ -188,6 +189,8 @@
   "des.min3halla.quality.fine": "优质",
   "des.min3halla.quality.premium": "精品",
   "des.min3halla.quality.superb": "卓越",
+
+  "des.min3halla.drink_effect": "%1$s (%2$s) %3$s",
 
   "advancement.min3halla.drink_mixer": "MIN-3 Hall-A",
   "advancement.min3halla.drink_mixer.des": "“调制饮料，改变人生”",

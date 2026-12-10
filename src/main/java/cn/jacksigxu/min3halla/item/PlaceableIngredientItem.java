@@ -32,6 +32,6 @@ public class PlaceableIngredientItem extends PlaceableFoodItem {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

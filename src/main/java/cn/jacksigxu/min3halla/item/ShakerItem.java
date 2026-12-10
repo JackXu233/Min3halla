@@ -463,7 +463,7 @@ public class ShakerItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (!isFinished(stack) && !hasMachineBatch(stack)) {
-            tooltip.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 }

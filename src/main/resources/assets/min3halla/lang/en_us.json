@@ -7,6 +7,7 @@
   "item.min3halla.shaker_pot": "Shaker Pot",
   "block.min3halla.shaker": "Shaker",
   "des.min3halla.shift_place": "Sneak and right-click to place on the ground",
+  "des.min3halla.shift_info": "<Press Shift for more details>",
   "des.min3halla.shaker.pour": "Right-click to open the lid, then right-click a placed wine glass to pour",
   "hud.min3halla.shaker.mix": "Mixing…%1$s",
   "hud.min3halla.shaker.blend": "Blending…%1$s",
@@ -188,6 +189,8 @@
   "des.min3halla.quality.fine": "Fine",
   "des.min3halla.quality.premium": "Premium",
   "des.min3halla.quality.superb": "Superb",
+
+  "des.min3halla.drink_effect": "%1$s (%2$s) %3$s",
 
   "advancement.min3halla.drink_mixer": "MIN-3 Hall-A",
   "advancement.min3halla.drink_mixer.des": "\"Time to mix drinks and change lives\"",
