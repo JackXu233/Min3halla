@@ -21,5 +21,6 @@ public class ErrorDrink extends DrinkItem {
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         pTooltipComponents.add(Component.translatable("des.min3halla.error_drink").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.OBFUSCATED));
         appendQualityTooltip(pStack, pTooltipComponents);
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 }

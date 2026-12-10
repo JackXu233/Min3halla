@@ -51,6 +51,7 @@ public class BottleDrinkItem extends DrinkItem {
 
         appendQualityTooltip(pStack, pTooltipComponents);
         makeTagTooltip(pStack, pTooltipComponents);
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 
 }

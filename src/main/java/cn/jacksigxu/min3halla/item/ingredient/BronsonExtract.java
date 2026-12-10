@@ -20,5 +20,6 @@ public class BronsonExtract extends PlaceableCanItem {
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         pTooltipComponents.add(Component.translatable("des.min3halla.bronson_extract").withStyle(ChatFormatting.GOLD));
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 }

@@ -110,6 +110,7 @@ public class DrinkItem extends PlaceableFoodItem {
                 pTooltipComponents.add(Component.translatable("des.min3halla.alcohol", pStack.getTag().getInt("Alcohol")).withStyle(ChatFormatting.AQUA));
             }
         }
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 
     public static void appendQualityTooltip(ItemStack stack, List<Component> tooltip) {

@@ -20,5 +20,6 @@ public class Karmotrine extends PlaceableCanItem {
     @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         pTooltipComponents.add(Component.translatable("des.min3halla.karmotrine").withStyle(ChatFormatting.AQUA));
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 }

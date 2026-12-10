@@ -84,6 +84,7 @@ public class JiggerItem extends FluidMeasureItem {
         tooltip.add(Component.translatable(smallEnd ? "des.min3halla.jigger.small_end" : "des.min3halla.jigger.large_end",
                 capacity(smallEnd)).withStyle(ChatFormatting.GRAY));
         super.appendHoverText(stack, level, tooltip, flag);
+        tooltip.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 
     @Override

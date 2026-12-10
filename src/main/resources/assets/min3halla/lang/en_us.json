@@ -6,6 +6,8 @@
   "menu.min3halla.drink_mixer": "QT-SIS Drink Mixer",
   "item.min3halla.shaker_pot": "Shaker Pot",
   "block.min3halla.shaker": "Shaker",
+  "des.min3halla.shift_place": "Sneak and right-click to place on the ground",
+  "des.min3halla.shaker.pour": "Right-click to open the lid, then right-click a placed wine glass to pour",
   "hud.min3halla.shaker.mix": "Mixing…%1$s",
   "hud.min3halla.shaker.blend": "Blending…%1$s",
   "block.min3halla.measuring_cup": "Measuring Cup",

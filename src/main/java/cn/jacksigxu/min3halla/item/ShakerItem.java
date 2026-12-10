@@ -28,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
@@ -41,6 +42,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.BlockEvent;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -320,6 +322,7 @@ public class ShakerItem extends BlockItem {
         stack.removeTagKey(MACHINE_BATCH_TAG);
         stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
         stack.getOrCreateTag().putString(METHOD_TAG, outcome.name());
+        player.displayClientMessage(Component.translatable("des.min3halla.shaker.pour"), true);
     }
 
     private static void clearIngredients(ItemStack shaker) {
@@ -455,5 +458,12 @@ public class ShakerItem extends BlockItem {
                         ? ShakerArmPose.SHAKING : null;
             }
         });
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        if (!isFinished(stack) && !hasMachineBatch(stack)) {
+            tooltip.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
+        }
     }
 }

@@ -7,35 +7,26 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class FriedRice extends ItemNameBlockItem {
+public class FriedRice extends PlaceableFoodItem {
 
     public FriedRice() {
         super(MHBlocks.FRIED_RICE_BLOCK.get(), new Properties().food(MHFoodProperties.FRIED_RICE).stacksTo(16));
     }
 
     @Override
-    public InteractionResult place(BlockPlaceContext pContext) {
-        var player = pContext.getPlayer();
-        if (player != null && player.isShiftKeyDown()) {
-            return super.place(pContext);
-        }
-        return InteractionResult.FAIL;
-    }
-
-    @Override
     public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
         pTooltipComponents.add(Component.translatable("des.min3halla.fried_rice").withStyle(ChatFormatting.GRAY).withStyle(ChatFormatting.ITALIC));
+        pTooltipComponents.add(Component.translatable("des.min3halla.shift_place").withStyle(ChatFormatting.GRAY));
     }
 
     @Override

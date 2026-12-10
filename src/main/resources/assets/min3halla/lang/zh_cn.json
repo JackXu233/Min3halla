@@ -6,6 +6,8 @@
   "menu.min3halla.drink_mixer": "QT-SIS调饮台",
   "item.min3halla.shaker_pot": "雪克壶",
   "block.min3halla.shaker": "雪克壶",
+  "des.min3halla.shift_place": "潜行时右击可以放置在地上",
+  "des.min3halla.shaker.pour": "右击打开壶盖，再右击酒杯方块倒出成品",
   "hud.min3halla.shaker.mix": "调制中……%1$s",
   "hud.min3halla.shaker.blend": "调和中……%1$s",
   "block.min3halla.measuring_cup": "量杯",
