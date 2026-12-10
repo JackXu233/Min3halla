@@ -1,7 +1,7 @@
 package cn.jacksigxu.min3halla.item.ingredient;
 
 import cn.jacksigxu.min3halla.init.MHBlocks;
-import cn.jacksigxu.min3halla.item.PlaceableCanItem;
+import cn.jacksigxu.min3halla.init.MHFluid;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -11,10 +11,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class PowderedDelta extends PlaceableCanItem {
+public class PowderedDelta extends AbstractIngredientCan {
 
     public PowderedDelta() {
-        super(MHBlocks.POWDERED_DELTA_BLOCK.get());
+        super(MHBlocks.POWDERED_DELTA_BLOCK.get(), MHFluid.POWDERED_DELTA_FLUID);
     }
 
     @Override

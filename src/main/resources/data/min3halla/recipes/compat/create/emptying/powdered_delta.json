@@ -1,0 +1,23 @@
+{
+  "type": "create:emptying",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "min3halla:powdered_delta"
+    }
+  ],
+  "results": [
+    {
+      "item": "min3halla:btc_can"
+    },
+    {
+      "amount": 125,
+      "fluid": "min3halla:powdered_delta_fluid"
+    }
+  ]
+}
