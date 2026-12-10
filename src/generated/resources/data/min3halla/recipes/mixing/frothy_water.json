@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 1,
+  "age": true,
+  "bex": 1,
+  "big": false,
+  "blend": false,
+  "fla": 1,
+  "ice": false,
+  "kar": 0,
+  "output": {
+    "item": "min3halla:frothy_water"
+  },
+  "pwd": 1
+}

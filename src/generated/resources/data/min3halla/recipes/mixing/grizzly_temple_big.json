@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 6,
+  "age": false,
+  "bex": 6,
+  "big": true,
+  "blend": true,
+  "fla": 0,
+  "ice": false,
+  "kar": 2,
+  "output": {
+    "item": "min3halla:grizzly_temple"
+  },
+  "pwd": 6
+}

@@ -1,0 +1,18 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 5,
+  "age": false,
+  "bex": 3,
+  "big": false,
+  "blend": false,
+  "dye": {
+    "item": "minecraft:brown_dye"
+  },
+  "fla": 2,
+  "ice": true,
+  "kar": 10,
+  "output": {
+    "item": "min3halla:iced_tea"
+  },
+  "pwd": 0
+}

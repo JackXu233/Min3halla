@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:purple_concrete"
+    },
+    "B": {
+      "item": "minecraft:brewing_stand"
+    },
+    "C": {
+      "item": "minecraft:observer"
+    },
+    "M": {
+      "item": "minecraft:barrel"
+    },
+    "S": {
+      "item": "minecraft:redstone_lamp"
+    }
+  },
+  "pattern": [
+    "#S#",
+    "BCB",
+    "#M#"
+  ],
+  "result": {
+    "item": "min3halla:drink_mixer"
+  },
+  "show_notification": true
+}

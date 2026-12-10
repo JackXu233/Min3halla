@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 4,
+  "age": false,
+  "bex": 0,
+  "big": true,
+  "blend": false,
+  "fla": 6,
+  "ice": true,
+  "kar": 10,
+  "output": {
+    "item": "min3halla:cobalt_velvet"
+  },
+  "pwd": 0
+}

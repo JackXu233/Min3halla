@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": true,
+  "bex": 10,
+  "big": true,
+  "blend": false,
+  "fla": 2,
+  "ice": false,
+  "kar": -1,
+  "output": {
+    "item": "min3halla:gut_punch"
+  },
+  "pwd": 0
+}

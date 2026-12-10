@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:fermenting",
+  "ingredient": {
+    "tag": "min3halla:ferment/alcohol"
+  },
+  "input_fluid": {
+    "amount": 500,
+    "fluid": "minecraft:water"
+  },
+  "output_fluid": {
+    "amount": 500,
+    "fluid": "min3halla:glitch_liquid_fluid"
+  },
+  "tick": 300
+}

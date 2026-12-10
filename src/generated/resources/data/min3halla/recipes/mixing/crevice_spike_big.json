@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 0,
+  "big": true,
+  "blend": true,
+  "fla": 8,
+  "ice": false,
+  "kar": -1,
+  "output": {
+    "item": "min3halla:crevice_spike"
+  },
+  "pwd": 4
+}

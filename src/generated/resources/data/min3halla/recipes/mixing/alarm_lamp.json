@@ -1,0 +1,21 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 3,
+  "age": false,
+  "bex": 1,
+  "big": false,
+  "blend": false,
+  "dye": {
+    "item": "minecraft:blue_dye"
+  },
+  "extra": {
+    "item": "minecraft:red_dye"
+  },
+  "fla": 2,
+  "ice": true,
+  "kar": 6,
+  "output": {
+    "item": "min3halla:alarm_lamp"
+  },
+  "pwd": 3
+}

@@ -1,0 +1,12 @@
+{
+  "type": "min3halla:fermenting",
+  "input_fluid": {
+    "amount": 500,
+    "fluid": "min3halla:glitch_liquid_fluid"
+  },
+  "output_fluid": {
+    "amount": 500,
+    "fluid": "min3halla:hyper_acid_x_fluid"
+  },
+  "tick": 300
+}

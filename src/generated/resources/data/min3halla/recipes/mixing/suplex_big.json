@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 8,
+  "big": true,
+  "blend": false,
+  "fla": 6,
+  "ice": true,
+  "kar": 6,
+  "output": {
+    "item": "min3halla:suplex"
+  },
+  "pwd": 0
+}

@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 6,
+  "age": true,
+  "bex": 0,
+  "big": true,
+  "blend": false,
+  "fla": 0,
+  "ice": false,
+  "kar": -1,
+  "output": {
+    "item": "min3halla:fluffy_dream"
+  },
+  "pwd": 6
+}

@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 6,
+  "big": true,
+  "blend": false,
+  "fla": 6,
+  "ice": false,
+  "kar": 8,
+  "output": {
+    "item": "min3halla:pile_driver"
+  },
+  "pwd": 0
+}

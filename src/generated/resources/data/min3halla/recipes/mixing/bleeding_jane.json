@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 1,
+  "big": false,
+  "blend": true,
+  "fla": 3,
+  "ice": false,
+  "kar": 0,
+  "output": {
+    "item": "min3halla:bleeding_jane"
+  },
+  "pwd": 3
+}

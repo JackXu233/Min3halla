@@ -1,0 +1,21 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 0,
+  "big": false,
+  "blend": true,
+  "dye": {
+    "item": "minecraft:black_dye"
+  },
+  "extra": {
+    "item": "min3halla:error_drink"
+  },
+  "fla": 20,
+  "ice": false,
+  "kar": 0,
+  "output": {
+    "item": "min3halla:fried_rice"
+  },
+  "pwd": 0
+}

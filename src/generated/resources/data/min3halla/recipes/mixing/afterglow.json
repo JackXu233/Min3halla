@@ -1,0 +1,21 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 1,
+  "age": false,
+  "bex": 3,
+  "big": false,
+  "blend": false,
+  "dye": {
+    "item": "minecraft:magenta_dye"
+  },
+  "extra": {
+    "item": "minecraft:glow_berries"
+  },
+  "fla": 4,
+  "ice": true,
+  "kar": 4,
+  "output": {
+    "item": "min3halla:afterglow"
+  },
+  "pwd": 4
+}

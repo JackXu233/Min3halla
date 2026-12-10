@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 0,
+  "age": false,
+  "bex": 6,
+  "big": false,
+  "blend": true,
+  "fla": 4,
+  "ice": false,
+  "kar": 2,
+  "output": {
+    "item": "min3halla:marsblast"
+  },
+  "pwd": 1
+}

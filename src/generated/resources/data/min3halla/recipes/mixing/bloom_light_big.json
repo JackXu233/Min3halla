@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 8,
+  "age": true,
+  "bex": 0,
+  "big": true,
+  "blend": false,
+  "fla": 4,
+  "ice": true,
+  "kar": 6,
+  "output": {
+    "item": "min3halla:bloom_light"
+  },
+  "pwd": 2
+}

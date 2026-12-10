@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "forge:glass_panes/colorless"
+    },
+    "G": {
+      "tag": "forge:glass/colorless"
+    }
+  },
+  "pattern": [
+    "# #",
+    " # ",
+    "GGG"
+  ],
+  "result": {
+    "count": 3,
+    "item": "min3halla:wine_glass"
+  },
+  "show_notification": true
+}

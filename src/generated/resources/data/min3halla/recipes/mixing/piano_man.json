@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 2,
+  "age": false,
+  "bex": 3,
+  "big": false,
+  "blend": false,
+  "fla": 5,
+  "ice": true,
+  "kar": 3,
+  "output": {
+    "item": "min3halla:piano_man"
+  },
+  "pwd": 5
+}

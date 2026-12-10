@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 12,
+  "age": true,
+  "bex": 0,
+  "big": true,
+  "blend": false,
+  "fla": 0,
+  "ice": false,
+  "kar": 2,
+  "output": {
+    "item": "min3halla:brandtini"
+  },
+  "pwd": 6
+}

@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 4,
+  "age": false,
+  "bex": 4,
+  "big": false,
+  "blend": false,
+  "fla": 4,
+  "ice": true,
+  "kar": 4,
+  "output": {
+    "item": "min3halla:zen_star"
+  },
+  "pwd": 4
+}

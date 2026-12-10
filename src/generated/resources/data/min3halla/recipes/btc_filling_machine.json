@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:purple_concrete"
+    },
+    "B": {
+      "item": "min3halla:btc_can"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "#P#",
+    "iHi",
+    "#B#"
+  ],
+  "result": {
+    "item": "min3halla:btc_filling_machine"
+  },
+  "show_notification": true
+}

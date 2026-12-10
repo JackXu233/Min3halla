@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 2,
+  "age": false,
+  "bex": 4,
+  "big": true,
+  "blend": false,
+  "fla": 4,
+  "ice": false,
+  "kar": 8,
+  "output": {
+    "item": "min3halla:beer"
+  },
+  "pwd": 2
+}

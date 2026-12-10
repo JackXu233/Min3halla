@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 2,
+  "age": false,
+  "bex": 2,
+  "big": true,
+  "blend": true,
+  "fla": 6,
+  "ice": true,
+  "kar": 4,
+  "output": {
+    "item": "min3halla:mercuryblast"
+  },
+  "pwd": 6
+}

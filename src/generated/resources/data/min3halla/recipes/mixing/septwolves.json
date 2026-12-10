@@ -1,0 +1,21 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 4,
+  "age": false,
+  "bex": 0,
+  "big": false,
+  "blend": false,
+  "dye": {
+    "item": "minecraft:blue_dye"
+  },
+  "extra": {
+    "item": "minecraft:lead"
+  },
+  "fla": 1,
+  "ice": true,
+  "kar": 3,
+  "output": {
+    "item": "min3halla:septwolves"
+  },
+  "pwd": 2
+}

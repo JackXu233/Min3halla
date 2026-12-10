@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 2,
+  "age": false,
+  "bex": 2,
+  "big": false,
+  "blend": true,
+  "fla": 0,
+  "ice": true,
+  "kar": -1,
+  "output": {
+    "item": "min3halla:sunshine_cloud"
+  },
+  "pwd": 0
+}

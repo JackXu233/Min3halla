@@ -1,32 +1,752 @@
 {
   "variants": {
-    "double_ingredients=false,facing=east": {
+    "double_ingredients=false,facing=east,quality_score=0": {
       "model": "min3halla:block/septwolves",
       "y": 90
     },
-    "double_ingredients=false,facing=north": {
+    "double_ingredients=false,facing=east,quality_score=1": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=10": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=11": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=12": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=13": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=14": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=15": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=16": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=17": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=18": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=19": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=2": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=20": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=21": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=22": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=23": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=24": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=3": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=4": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=5": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=6": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=7": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=8": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=east,quality_score=9": {
+      "model": "min3halla:block/septwolves",
+      "y": 90
+    },
+    "double_ingredients=false,facing=north,quality_score=0": {
       "model": "min3halla:block/septwolves"
     },
-    "double_ingredients=false,facing=south": {
+    "double_ingredients=false,facing=north,quality_score=1": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=10": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=11": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=12": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=13": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=14": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=15": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=16": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=17": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=18": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=19": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=2": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=20": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=21": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=22": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=23": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=24": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=3": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=4": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=5": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=6": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=7": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=8": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=north,quality_score=9": {
+      "model": "min3halla:block/septwolves"
+    },
+    "double_ingredients=false,facing=south,quality_score=0": {
       "model": "min3halla:block/septwolves",
       "y": 180
     },
-    "double_ingredients=false,facing=west": {
+    "double_ingredients=false,facing=south,quality_score=1": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=10": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=11": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=12": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=13": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=14": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=15": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=16": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=17": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=18": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=19": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=2": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=20": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=21": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=22": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=23": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=24": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=3": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=4": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=5": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=6": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=7": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=8": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=south,quality_score=9": {
+      "model": "min3halla:block/septwolves",
+      "y": 180
+    },
+    "double_ingredients=false,facing=west,quality_score=0": {
       "model": "min3halla:block/septwolves",
       "y": 270
     },
-    "double_ingredients=true,facing=east": {
+    "double_ingredients=false,facing=west,quality_score=1": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=10": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=11": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=12": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=13": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=14": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=15": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=16": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=17": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=18": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=19": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=2": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=20": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=21": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=22": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=23": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=24": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=3": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=4": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=5": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=6": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=7": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=8": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=false,facing=west,quality_score=9": {
+      "model": "min3halla:block/septwolves",
+      "y": 270
+    },
+    "double_ingredients=true,facing=east,quality_score=0": {
       "model": "min3halla:block/septwolves_big",
       "y": 90
     },
-    "double_ingredients=true,facing=north": {
+    "double_ingredients=true,facing=east,quality_score=1": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=10": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=11": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=12": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=13": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=14": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=15": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=16": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=17": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=18": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=19": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=2": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=20": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=21": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=22": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=23": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=24": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=3": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=4": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=5": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=6": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=7": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=8": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=east,quality_score=9": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 90
+    },
+    "double_ingredients=true,facing=north,quality_score=0": {
       "model": "min3halla:block/septwolves_big"
     },
-    "double_ingredients=true,facing=south": {
+    "double_ingredients=true,facing=north,quality_score=1": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=10": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=11": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=12": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=13": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=14": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=15": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=16": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=17": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=18": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=19": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=2": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=20": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=21": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=22": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=23": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=24": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=3": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=4": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=5": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=6": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=7": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=8": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=north,quality_score=9": {
+      "model": "min3halla:block/septwolves_big"
+    },
+    "double_ingredients=true,facing=south,quality_score=0": {
       "model": "min3halla:block/septwolves_big",
       "y": 180
     },
-    "double_ingredients=true,facing=west": {
+    "double_ingredients=true,facing=south,quality_score=1": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=10": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=11": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=12": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=13": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=14": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=15": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=16": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=17": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=18": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=19": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=2": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=20": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=21": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=22": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=23": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=24": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=3": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=4": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=5": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=6": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=7": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=8": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=south,quality_score=9": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 180
+    },
+    "double_ingredients=true,facing=west,quality_score=0": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=1": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=10": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=11": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=12": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=13": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=14": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=15": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=16": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=17": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=18": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=19": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=2": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=20": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=21": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=22": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=23": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=24": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=3": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=4": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=5": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=6": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=7": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=8": {
+      "model": "min3halla:block/septwolves_big",
+      "y": 270
+    },
+    "double_ingredients=true,facing=west,quality_score=9": {
       "model": "min3halla:block/septwolves_big",
       "y": 270
     }

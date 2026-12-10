@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 8,
+  "age": true,
+  "bex": 0,
+  "big": true,
+  "blend": false,
+  "fla": 2,
+  "ice": false,
+  "kar": -1,
+  "output": {
+    "item": "min3halla:blue_fairy"
+  },
+  "pwd": 0
+}

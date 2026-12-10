@@ -1,0 +1,21 @@
+{
+  "type": "min3halla:mixing",
+  "ade": 1,
+  "age": true,
+  "bex": 9,
+  "big": false,
+  "blend": true,
+  "dye": {
+    "item": "minecraft:lime_dye"
+  },
+  "extra": {
+    "item": "minecraft:snowball"
+  },
+  "fla": 9,
+  "ice": true,
+  "kar": 0,
+  "output": {
+    "item": "min3halla:superb_basketball"
+  },
+  "pwd": 1
+}
