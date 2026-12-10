@@ -22,12 +22,12 @@ public class JiggerRenderer extends BlockEntityWithoutLevelRenderer implements B
     private static final float MODEL_HEIGHT = 8.45F / 16;
     // Each step holds approximately its share of the modeled cavity's volume.
     private static final List<FluidVolumeRenderer.Volume> LARGE_END = List.of(
-            new FluidVolumeRenderer.Volume(26, 0.98F / 16, 3.71F / 16, 5.45F / 16),
-            new FluidVolumeRenderer.Volume(99, 1.48F / 16, 5.46F / 16, 8.39F / 16));
+            new FluidVolumeRenderer.Volume(52, 0.98F / 16, 3.71F / 16, 5.45F / 16),
+            new FluidVolumeRenderer.Volume(198, 1.48F / 16, 5.46F / 16, 8.39F / 16));
     private static final List<FluidVolumeRenderer.Volume> SMALL_END = List.of(
-            new FluidVolumeRenderer.Volume(8, 0.98F / 16, 6.26F / 16, 7.0F / 16),
-            new FluidVolumeRenderer.Volume(22, 1.48F / 16, 7.01F / 16, 7.95F / 16),
-            new FluidVolumeRenderer.Volume(20, 1.98F / 16, 7.96F / 16, 8.39F / 16));
+            new FluidVolumeRenderer.Volume(20, 0.98F / 16, 6.26F / 16, 7.0F / 16),
+            new FluidVolumeRenderer.Volume(55, 1.48F / 16, 7.01F / 16, 7.95F / 16),
+            new FluidVolumeRenderer.Volume(50, 1.98F / 16, 7.96F / 16, 8.39F / 16));
 
     public JiggerRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet) {
         super(dispatcher, modelSet);

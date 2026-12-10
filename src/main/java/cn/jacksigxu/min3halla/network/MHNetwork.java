@@ -23,5 +23,7 @@ public class MHNetwork {
                 ShakerStrokeMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(5, FermentBarrelSyncPacket.class, FermentBarrelSyncPacket::encode, FermentBarrelSyncPacket::decode,
                 FermentBarrelSyncPacket::handler, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(6, ToggleJiggerMessage.class, ToggleJiggerMessage::encode, ToggleJiggerMessage::decode,
+                ToggleJiggerMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 }

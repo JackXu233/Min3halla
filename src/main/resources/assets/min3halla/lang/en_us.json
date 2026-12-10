@@ -13,7 +13,7 @@
   "hud.min3halla.shaker.blend": "Blending…%1$s",
   "block.min3halla.measuring_cup": "Measuring Cup",
   "block.min3halla.jigger": "Jigger",
-  "des.min3halla.jigger": "Right-click while sneaking to switch L/S End",
+  "des.min3halla.jigger": "Left-click while sneaking to switch L/S End",
   "des.min3halla.jigger.large_end": "Large End (%s mB)",
   "des.min3halla.jigger.small_end": "Small End (%s mB)",
   "des.min3halla.measuring_cup.fluid": "%s (%s/%s mB)",
