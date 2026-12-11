@@ -1,7 +1,7 @@
 package cn.jacksigxu.min3halla.client.resource;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.block.drink.BedrockDrinkBlock;
+import cn.jacksigxu.min3halla.item.DrinkItem;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.animation.BedrockAnimation;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockAnimationFile;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockModelPOJO;
@@ -33,6 +33,8 @@ public final class BedrockDrinkResources extends SimplePreparableReloadListener<
     private static final FileToIdConverter ANIMATIONS = new FileToIdConverter("animations/bedrock/block", ".animation.json");
     private static final FileToIdConverter TEXTURES = new FileToIdConverter("textures/bedrock/block", ".png");
 
+    private static final FileToIdConverter BLOCK_TEXTURES = new FileToIdConverter("textures/block", ".png");
+
     private Map<ResourceLocation, DrinkModel> drinks = Map.of();
 
     @Nullable
@@ -46,10 +48,13 @@ public final class BedrockDrinkResources extends SimplePreparableReloadListener<
         resources.listResources(MODEL_DIRECTORY, location -> MHMod.MOD_ID.equals(location.getNamespace())
                 && location.getPath().endsWith(MODEL_EXTENSION)).forEach((path, resource) -> {
             ResourceLocation id = MODELS.fileToId(path);
-            if (!(ForgeRegistries.BLOCKS.getValue(id) instanceof BedrockDrinkBlock)) {
+            if (!(ForgeRegistries.ITEMS.getValue(id) instanceof DrinkItem)) {
                 return;
             }
             ResourceLocation texture = TEXTURES.idToFile(id);
+            if (resources.getResource(texture).isEmpty()) {
+                texture = BLOCK_TEXTURES.idToFile(id);
+            }
             if (resources.getResource(texture).isEmpty()) {
                 LOGGER.warn("Missing Bedrock drink texture {}", texture);
                 return;

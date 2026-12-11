@@ -11,10 +11,8 @@ import java.util.function.Function;
 public class MHBlockShapes {
 
     public static final VoxelShape BAD_TOUCH = Block.box(5, 0, 5, 11, 14, 11);
-    public static final VoxelShape BAD_TOUCH_BIG = Block.box(3.5, 0, 3.5, 12.5, 21, 12.5);
 
     public static final VoxelShape CREVICE_SPIKE = Block.box(2, 0, 2, 14, 13, 14);
-    public static final VoxelShape CREVICE_SPIKE_BIG = Block.box(0.5, 0, 0.5, 15.5, 13.5, 15.5);
 
     public static final VoxelShape ABSINTHE_NORTH = Shapes.or(
             Block.box(1.5, 0, 1.5, 8.5, 13, 8.5),

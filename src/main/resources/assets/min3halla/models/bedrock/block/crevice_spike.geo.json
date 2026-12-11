@@ -1,0 +1,119 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.crevice_spike",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "Root",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-5.9997, 0.0003, -5.9997],
+              "size": [11.9994, 12.9994, 11.9994],
+              "uv": {
+                "north": {
+                  "uv": [0, 0],
+                  "uv_size": [12, 13]
+                },
+                "east": {
+                  "uv": [12, 0],
+                  "uv_size": [12, 13]
+                },
+                "south": {
+                  "uv": [0, 13],
+                  "uv_size": [12, 13]
+                },
+                "west": {
+                  "uv": [12, 13],
+                  "uv_size": [12, 13]
+                },
+                "up": {
+                  "uv": [36, 38],
+                  "uv_size": [-12, -12],
+                  "uv_rotation": 180
+                },
+                "down": {
+                  "uv": [48, 0],
+                  "uv_size": [-12, 12],
+                  "uv_rotation": 180
+                }
+              }
+            },
+            {
+              "origin": [-4.5, 2, -4.5],
+              "size": [9, 8, 9],
+              "uv": {
+                "north": {
+                  "uv": [0, 39],
+                  "uv_size": [9, 8]
+                },
+                "east": {
+                  "uv": [9, 39],
+                  "uv_size": [9, 8]
+                },
+                "south": {
+                  "uv": [33, 45],
+                  "uv_size": [9, 8]
+                },
+                "west": {
+                  "uv": [45, 36],
+                  "uv_size": [9, 8]
+                },
+                "up": {
+                  "uv": [45, 45],
+                  "uv_size": [-9, -9],
+                  "uv_rotation": 180
+                },
+                "down": {
+                  "uv": [33, 38],
+                  "uv_size": [-9, 9],
+                  "uv_rotation": 180
+                }
+              }
+            },
+            {
+              "origin": [5.9995, 12.9995, 5.9995],
+              "size": [-11.999, -12.999, -11.999],
+              "uv": {
+                "north": {
+                  "uv": [24, 0],
+                  "uv_size": [12, 13]
+                },
+                "east": {
+                  "uv": [24, 13],
+                  "uv_size": [12, 13]
+                },
+                "south": {
+                  "uv": [0, 26],
+                  "uv_size": [12, 13]
+                },
+                "west": {
+                  "uv": [12, 26],
+                  "uv_size": [12, 13]
+                },
+                "up": {
+                  "uv": [48, 24],
+                  "uv_size": [-12, -12],
+                  "uv_rotation": 180
+                },
+                "down": {
+                  "uv": [48, 24],
+                  "uv_size": [-12, 12],
+                  "uv_rotation": 180
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

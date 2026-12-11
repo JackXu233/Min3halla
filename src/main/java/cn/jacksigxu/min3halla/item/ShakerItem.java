@@ -141,7 +141,7 @@ public class ShakerItem extends BlockItem {
     }
 
     private static boolean hasDrinkBlock(ItemStack result) {
-        return result.getItem() instanceof DrinkItem drink && drink.getBlock().asItem() == drink;
+        return result.getItem() instanceof DrinkItem;
     }
 
     private static boolean canPourIntoGlass(UseOnContext context) {
@@ -193,7 +193,7 @@ public class ShakerItem extends BlockItem {
         }
 
         var pos = context.getClickedPos();
-        if (hasDrinkBlock(result) && result.getItem() instanceof DrinkItem drinkItem) {
+        if (result.getItem() instanceof DrinkItem drinkItem) {
             var hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(), pos, context.isInside());
             var placement = new BlockPlaceContext(level, player, context.getHand(), result, hit) {
                 @Override
@@ -206,7 +206,6 @@ public class ShakerItem extends BlockItem {
             if (state == null || !state.canSurvive(level, pos) || !level.setBlockAndUpdate(pos, state)) {
                 return InteractionResult.FAIL;
             }
-            BlockItem.updateCustomBlockEntityTag(level, player, pos, result);
             block.setPlacedBy(level, pos, state, player, result);
             resetAfterPour(shaker);
             level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));

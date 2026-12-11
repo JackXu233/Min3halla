@@ -86,6 +86,7 @@
   "item.min3halla.glitch_liquid_bucket": "断路口服液桶",
   "block.min3halla.glitch_liquid_fluid": "断路口服液",
   "fluid_type.min3halla.glitch_liquid_fluid": "断路口服液",
+  "block.min3halla.placed_drink": "饮品",
   "des.min3halla.big": "大杯",
   "des.min3halla.alcohol": "酒精含量：%1$s（罐）",
   "des.min3halla.flavor.sweet": "甜味",

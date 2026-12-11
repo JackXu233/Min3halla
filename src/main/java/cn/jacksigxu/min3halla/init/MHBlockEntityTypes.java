@@ -1,9 +1,7 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.block.drink.BedrockDrinkBlock;
 import cn.jacksigxu.min3halla.block.entity.*;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -39,8 +37,7 @@ public class MHBlockEntityTypes {
                     () -> BlockEntityType.Builder.of(IceBucketBlockEntity::new, MHBlocks.ICE_BUCKET.get()).build(null));
     public static final RegistryObject<BlockEntityType<BedrockDrinkBlockEntity>> BEDROCK_DRINK_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("bedrock_drink_block_entity",
-                    () -> BlockEntityType.Builder.of(BedrockDrinkBlockEntity::new, MHBlocks.BLOCKS.getEntries().stream()
-                            .map(RegistryObject::get).filter(BedrockDrinkBlock.class::isInstance).toArray(Block[]::new)).build(null));
+                    () -> BlockEntityType.Builder.of(BedrockDrinkBlockEntity::new, MHBlocks.PLACED_DRINK.get()).build(null));
     public static final RegistryObject<BlockEntityType<FermentBarrelBlockEntity>> FERMENT_BARREL_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("ferment_barrel_block_entity",
                     () -> BlockEntityType.Builder.of(FermentBarrelBlockEntity::new, MHBlocks.FERMENT_BARREL.get()).build(null));

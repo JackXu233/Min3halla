@@ -8,6 +8,7 @@ import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.ShakerBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.WasteBinBlockEntity;
+import cn.jacksigxu.min3halla.init.MHBlocks;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -25,6 +26,7 @@ public class MHJadePlugin implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        registration.usePickedResult(MHBlocks.PLACED_DRINK.get());
         registration.registerBlockComponent(ShakerFluids.INSTANCE, ShakerBlock.class);
         registration.registerBlockComponent(WasteBinWaste.INSTANCE, WasteBinBlock.class);
         registration.registerBlockComponent(FermentBarrelFluids.INSTANCE, FermentBarrelBlock.class);

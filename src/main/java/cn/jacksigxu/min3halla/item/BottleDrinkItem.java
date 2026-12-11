@@ -2,16 +2,11 @@ package cn.jacksigxu.min3halla.item;
 
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 
 public class BottleDrinkItem extends DrinkItem {
 
-    public BottleDrinkItem(Block block, FoodProperties foodProperties) {
-        this(block, foodProperties, 0);
-    }
-
-    public BottleDrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
-        super(block, foodProperties, alcohol);
+    public BottleDrinkItem(FoodProperties foodProperties) {
+        super(foodProperties);
     }
 
     @Override

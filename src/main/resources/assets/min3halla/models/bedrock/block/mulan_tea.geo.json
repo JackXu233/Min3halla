@@ -1,0 +1,87 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.mulan_tea",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "Root",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2.4997, 0.0003, -2.4997],
+              "size": [4.9994, 13.9994, 4.9994],
+              "uv": {
+                "north": {
+                  "uv": [0, 0],
+                  "uv_size": [5, 14]
+                },
+                "east": {
+                  "uv": [5, 0],
+                  "uv_size": [5, 14]
+                },
+                "south": {
+                  "uv": [10, 0],
+                  "uv_size": [5, 14]
+                },
+                "west": {
+                  "uv": [0, 14],
+                  "uv_size": [5, 14]
+                },
+                "up": {
+                  "uv": [10, 19],
+                  "uv_size": [-5, -5],
+                  "uv_rotation": 180
+                },
+                "down": {
+                  "uv": [15, 14],
+                  "uv_size": [-5, 5],
+                  "uv_rotation": 180
+                }
+              }
+            },
+            {
+              "origin": [-1.4997, 14.0003, -1.4997],
+              "size": [2.9994, 5.9994, 2.9994],
+              "uv": {
+                "north": {
+                  "uv": [15, 0],
+                  "uv_size": [3, 6]
+                },
+                "east": {
+                  "uv": [15, 6],
+                  "uv_size": [3, 6]
+                },
+                "south": {
+                  "uv": [15, 12],
+                  "uv_size": [3, 6]
+                },
+                "west": {
+                  "uv": [18, 0],
+                  "uv_size": [3, 6]
+                },
+                "up": {
+                  "uv": [21, 9],
+                  "uv_size": [-3, -3],
+                  "uv_rotation": 180
+                },
+                "down": {
+                  "uv": [21, 9],
+                  "uv_size": [-3, 3],
+                  "uv_rotation": 180
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

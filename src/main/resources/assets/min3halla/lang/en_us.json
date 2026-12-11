@@ -86,6 +86,7 @@
   "item.min3halla.glitch_liquid_bucket": "Glitch Liquid Bucket",
   "block.min3halla.glitch_liquid_fluid": "Glitch Liquid",
   "fluid_type.min3halla.glitch_liquid_fluid": "Glitch Liquid",
+  "block.min3halla.placed_drink": "Placed Drink",
   "des.min3halla.big": "Big",
   "des.min3halla.alcohol": "Alcohol content: %1$s (can)",
   "des.min3halla.flavor.sweet": "Sweet",

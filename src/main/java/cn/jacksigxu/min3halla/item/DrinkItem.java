@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.item;
 
+import cn.jacksigxu.min3halla.block.drink.PlacedDrinkBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHFoodProperties;
 import cn.jacksigxu.min3halla.init.MHItems;
@@ -20,16 +21,20 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class DrinkItem extends PlaceableFoodItem {
 
@@ -42,22 +47,40 @@ public class DrinkItem extends PlaceableFoodItem {
     // 默认为0，设置为-1表示这是任意酒精度的饮品
     protected int alcohol;
 
-    // TODO 删掉带有默认block的方法
     public DrinkItem(FoodProperties foodProperties) {
-        this(MHBlocks.FRIED_RICE_BLOCK.get(), foodProperties, 0);
-    }
-
-    public DrinkItem(Block block, FoodProperties foodProperties) {
-        this(block, foodProperties, 0);
+        this(foodProperties, 0);
     }
 
     public DrinkItem(FoodProperties foodProperties, int alcohol) {
-        this(MHBlocks.FRIED_RICE_BLOCK.get(), foodProperties, alcohol);
+        this(MHBlocks.PLACED_DRINK.get(), foodProperties, alcohol);
     }
 
-    public DrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
+    protected DrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
         super(block, new Properties().food(foodProperties).stacksTo(16));
         this.alcohol = alcohol;
+    }
+
+    @Override
+    public void registerBlocks(Map<Block, Item> blockItems, Item item) {
+        // Shared drinks resolve their item from the block entity.
+        if (getBlock() != MHBlocks.PLACED_DRINK.get()) {
+            super.registerBlocks(blockItems, item);
+        }
+    }
+
+    @Override
+    protected @Nullable BlockState getPlacementState(BlockPlaceContext context) {
+        if (getBlock() != MHBlocks.PLACED_DRINK.get()) {
+            return super.getPlacementState(context);
+        }
+        BlockState state = getBlock().getStateForPlacement(context);
+        if (state == null || !state.canSurvive(context.getLevel(), context.getClickedPos())) {
+            return null;
+        }
+        var pos = context.getClickedPos();
+        var level = context.getLevel();
+        var shape = PlacedDrinkBlock.getDrinkShape(this, state);
+        return level.isUnobstructed(null, shape.move(pos.getX(), pos.getY(), pos.getZ())) ? state : null;
     }
 
     @Override
