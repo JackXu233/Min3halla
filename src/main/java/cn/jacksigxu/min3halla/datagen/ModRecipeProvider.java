@@ -4,6 +4,8 @@ import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.init.MHFluid;
 import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHTags;
+import cn.jacksigxu.min3halla.recipe.FermentingRecipe;
+import cn.jacksigxu.min3halla.recipe.builder.ExtractingRecipeBuilder;
 import cn.jacksigxu.min3halla.recipe.builder.FermentingRecipeBuilder;
 import cn.jacksigxu.min3halla.recipe.builder.FillingRecipeBuilder;
 import cn.jacksigxu.min3halla.recipe.builder.MixingRecipeBuilder;
@@ -36,6 +38,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         craftingRecipes(pWriter);
         fermentingRecipes(pWriter);
         fillingRecipes(pWriter);
+        extractingRecipes(pWriter);
 
         MixingRecipeBuilder.builder(MHItems.AFTERGLOW.get())
                 .ingredients(1, 3, 4, 4, 4)
@@ -483,11 +486,26 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_material", has(Items.SUGAR))
                 .save(pWriter, MHMod.loc("fermenting/glitch_liquid_from_sugar"));
 
-        FermentingRecipeBuilder.builder(MHFluid.HYPER_ACID_X_FLUID.get(), 500)
-                .inputFluid(MHFluid.GLITCH_LIQUID_FLUID.get(), 500)
+        FermentingRecipeBuilder.builder(MHFluid.HYPER_ACID_X_FLUID.get(), 1000)
+                .ingredient(Ingredient.of(Items.BLAZE_ROD))
+                .inputFluid(MHFluid.GLITCH_LIQUID_FLUID.get(), 1000)
                 .ticks(300)
                 .unlockedBy("has_material", has(MHItems.GLITCH_LIQUID_BUCKET.get()))
                 .save(pWriter, MHMod.loc("fermenting/hyper_acid_x_from_glitch_liquid"));
+
+        FermentingRecipeBuilder.builder(MHFluid.POWDERED_DELTA_FLUID.get(), 250)
+                .ingredient(Ingredient.of(Items.GLOWSTONE_DUST))
+                .inputFluid(MHFluid.HYPER_ACID_X_FLUID.get(), 250)
+                .ticks(300)
+                .unlockedBy("has_material", has(MHItems.HYPER_ACID_X_BUCKET.get()))
+                .save(pWriter, MHMod.loc("fermenting/powdered_delta_in_fermenting_machine"));
+
+        FermentingRecipeBuilder.builder(MHFluid.KARMOTRINE_FLUID.get(), 250)
+                .ingredient(Ingredient.of(Items.BLAZE_POWDER))
+                .inputFluid(MHFluid.GLITCH_LIQUID_FLUID.get(), 250)
+                .ticks(300)
+                .unlockedBy("has_material", has(MHItems.GLITCH_LIQUID_BUCKET.get()))
+                .save(pWriter, MHMod.loc("fermenting/karmotrine_in_fermenting_machine"));
 
     }
 
@@ -508,6 +526,43 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .ticks(100)
                 .unlockedBy("has_material", has(MHItems.BTC_CAN.get()))
                 .save(pWriter, MHMod.loc("filling/" + name));
+    }
+
+    private static void extractingRecipes(Consumer<FinishedRecipe> pWriter) {
+        ExtractingRecipeBuilder.builder(MHFluid.ADELHYDE_FLUID.get(), 250)
+                .input(Items.SUGAR)
+                .input(Items.BEETROOT)
+                .ticks(100)
+                .unlockedBy("has_material", has(Items.SUGAR))
+                .save(pWriter, MHMod.loc("extracting/adelhyde"));
+
+        ExtractingRecipeBuilder.builder(MHFluid.BRONSON_EXTRACT_FLUID.get(), 1000)
+                .input(Items.WARPED_WART_BLOCK)
+                .input(Items.ENDER_PEARL)
+                .ticks(100)
+                .unlockedBy("has_material", has(Items.WARPED_WART_BLOCK))
+                .save(pWriter, MHMod.loc("extracting/bronson_extract"));
+
+        ExtractingRecipeBuilder.builder(MHFluid.POWDERED_DELTA_FLUID.get(), 250)
+                .input(MHItems.HYPER_ACID_X.get())
+                .input(Items.GLOWSTONE_DUST)
+                .ticks(100)
+                .unlockedBy("has_material", has(MHItems.HYPER_ACID_X.get()))
+                .save(pWriter, MHMod.loc("extracting/powdered_delta"));
+
+        ExtractingRecipeBuilder.builder(MHFluid.FLANERGIDE_FLUID.get(), 250)
+                .input(Items.NETHER_WART_BLOCK)
+                .input(Items.WEEPING_VINES)
+                .ticks(100)
+                .unlockedBy("has_material", has(Items.NETHER_WART_BLOCK))
+                .save(pWriter, MHMod.loc("extracting/flanergide"));
+
+        ExtractingRecipeBuilder.builder(MHFluid.KARMOTRINE_FLUID.get(), 250)
+                .input(MHItems.GLITCH_LIQUID.get())
+                .input(Items.BLAZE_POWDER)
+                .ticks(100)
+                .unlockedBy("has_material", has(MHItems.GLITCH_LIQUID.get()))
+                .save(pWriter, MHMod.loc("extracting/karmotrine"));
     }
 
     public static void specialMixing(Consumer<FinishedRecipe> pWriter, ItemLike item, String name) {

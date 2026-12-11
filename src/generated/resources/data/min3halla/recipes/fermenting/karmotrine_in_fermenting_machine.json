@@ -1,0 +1,15 @@
+{
+  "type": "min3halla:fermenting",
+  "ingredient": {
+    "item": "minecraft:blaze_powder"
+  },
+  "input_fluid": {
+    "amount": 250,
+    "fluid": "min3halla:glitch_liquid_fluid"
+  },
+  "output_fluid": {
+    "amount": 250,
+    "fluid": "min3halla:karmotrine_fluid"
+  },
+  "tick": 300
+}

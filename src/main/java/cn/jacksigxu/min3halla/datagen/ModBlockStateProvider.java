@@ -36,6 +36,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(MHBlocks.FERMENT_BARREL.get(), models().cubeBottomTop("ferment_barrel", MHMod.loc("block/ferment_barrel_side"),
                 MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
+        horizontalBlock(MHBlocks.EXTRACTOR.get(), file("block/extractor"));
 
         smallIngredientCanBlock(MHBlocks.BTC_CAN_BLOCK.get(), "btc_can");
         smallIngredientCanBlock(MHBlocks.ADELHYDE_BLOCK.get(), "adelhyde");

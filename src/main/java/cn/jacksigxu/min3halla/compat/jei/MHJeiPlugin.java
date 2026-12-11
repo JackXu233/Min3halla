@@ -3,8 +3,10 @@ package cn.jacksigxu.min3halla.compat.jei;
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.gui.screen.BTCFillingMachineScreen;
 import cn.jacksigxu.min3halla.gui.screen.DrinkMixerScreen;
+import cn.jacksigxu.min3halla.gui.screen.ExtractorScreen;
 import cn.jacksigxu.min3halla.gui.screen.FermentBarrelScreen;
 import cn.jacksigxu.min3halla.init.MHItems;
+import cn.jacksigxu.min3halla.recipe.ExtractingRecipe;
 import cn.jacksigxu.min3halla.recipe.FermentingRecipe;
 import cn.jacksigxu.min3halla.recipe.FillingRecipe;
 import cn.jacksigxu.min3halla.recipe.MixingRecipe;
@@ -29,6 +31,7 @@ public class MHJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(new MixingCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new FermentingCategory(registration.getJeiHelpers().getGuiHelper()));
+        registration.addRecipeCategories(new ExtractingCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new FillingCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
@@ -36,6 +39,7 @@ public class MHJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(MHItems.DRINK_MIXER.get()), MixingCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(MHItems.FERMENT_BARREL.get()), FermentingCategory.TYPE);
+        registration.addRecipeCatalyst(new ItemStack(MHItems.EXTRACTOR.get()), ExtractingCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(MHItems.BTC_FILLING_MACHINE.get()), FillingCategory.TYPE);
     }
 
@@ -43,15 +47,15 @@ public class MHJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         RecipeManager recipeManager = Minecraft.getInstance().level.getRecipeManager();
 
-        // 调饮台
         List<MixingRecipe> mixingRecipes = recipeManager.getAllRecipesFor(MixingRecipe.Type.INSTANCE);
         registration.addRecipes(MixingCategory.TYPE, mixingRecipes.stream().filter(recipe -> !recipe.big).toList());
 
-        // 发酵桶
         List<FermentingRecipe> fermentingRecipes = recipeManager.getAllRecipesFor(FermentingRecipe.Type.INSTANCE);
         registration.addRecipes(FermentingCategory.TYPE, fermentingRecipes);
 
-        // 灌装机
+        List<ExtractingRecipe> extractingRecipes = recipeManager.getAllRecipesFor(ExtractingRecipe.Type.INSTANCE);
+        registration.addRecipes(ExtractingCategory.TYPE, extractingRecipes);
+
         List<FillingRecipe> fillingRecipes = recipeManager.getAllRecipesFor(FillingRecipe.Type.INSTANCE);
         registration.addRecipes(FillingCategory.TYPE, fillingRecipes);
     }
@@ -60,6 +64,7 @@ public class MHJeiPlugin implements IModPlugin {
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addRecipeClickArea(DrinkMixerScreen.class, 98, 88, 46, 13, MixingCategory.TYPE);
         registration.addRecipeClickArea(FermentBarrelScreen.class, 77, 33, 22, 15, FermentingCategory.TYPE);
+        registration.addRecipeClickArea(ExtractorScreen.class, 77, 33, 22, 15, ExtractingCategory.TYPE);
         registration.addRecipeClickArea(BTCFillingMachineScreen.class, 82, 33, 22, 15, FillingCategory.TYPE);
     }
 

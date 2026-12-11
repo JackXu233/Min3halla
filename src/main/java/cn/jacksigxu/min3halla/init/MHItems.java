@@ -20,6 +20,8 @@ public class MHItems {
             () -> new BlockItem(MHBlocks.DRINK_MIXER.get(), new Item.Properties()));
     public static final RegistryObject<Item> FERMENT_BARREL = ITEMS.register("ferment_barrel",
             () -> new BlockItem(MHBlocks.FERMENT_BARREL.get(), new Item.Properties()));
+    public static final RegistryObject<Item> EXTRACTOR = ITEMS.register("extractor",
+            () -> new BlockItem(MHBlocks.EXTRACTOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> BTC_FILLING_MACHINE = ITEMS.register("btc_filling_machine",
             () -> new BlockItem(MHBlocks.BTC_FILLING_MACHINE.get(), new Item.Properties()));
 

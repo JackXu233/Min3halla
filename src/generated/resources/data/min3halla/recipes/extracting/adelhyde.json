@@ -1,0 +1,16 @@
+{
+  "type": "min3halla:extracting",
+  "inputs": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:beetroot"
+    }
+  ],
+  "output_fluid": {
+    "amount": 250,
+    "fluid": "min3halla:adelhyde_fluid"
+  },
+  "tick": 100
+}

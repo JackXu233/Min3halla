@@ -1,0 +1,16 @@
+{
+  "type": "min3halla:extracting",
+  "inputs": [
+    {
+      "item": "min3halla:glitch_liquid"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "output_fluid": {
+    "amount": 250,
+    "fluid": "min3halla:karmotrine_fluid"
+  },
+  "tick": 100
+}

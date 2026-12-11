@@ -1,0 +1,16 @@
+{
+  "type": "min3halla:extracting",
+  "inputs": [
+    {
+      "item": "minecraft:nether_wart_block"
+    },
+    {
+      "item": "minecraft:weeping_vines"
+    }
+  ],
+  "output_fluid": {
+    "amount": 250,
+    "fluid": "min3halla:flanergide_fluid"
+  },
+  "tick": 100
+}

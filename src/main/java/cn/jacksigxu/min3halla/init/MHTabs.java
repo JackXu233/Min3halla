@@ -20,6 +20,7 @@ public class MHTabs {
             .displayItems((pParameters, pOutput) -> {
                 pOutput.accept(MHItems.DRINK_MIXER.get());
                 pOutput.accept(MHItems.FERMENT_BARREL.get());
+                pOutput.accept(MHItems.EXTRACTOR.get());
                 pOutput.accept(MHItems.BTC_FILLING_MACHINE.get());
 
                 pOutput.accept(MHItems.SHAKER_POT.get());

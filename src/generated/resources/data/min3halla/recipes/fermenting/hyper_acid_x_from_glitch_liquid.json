@@ -1,11 +1,14 @@
 {
   "type": "min3halla:fermenting",
+  "ingredient": {
+    "item": "minecraft:blaze_rod"
+  },
   "input_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "fluid": "min3halla:glitch_liquid_fluid"
   },
   "output_fluid": {
-    "amount": 500,
+    "amount": 1000,
     "fluid": "min3halla:hyper_acid_x_fluid"
   },
   "tick": 300

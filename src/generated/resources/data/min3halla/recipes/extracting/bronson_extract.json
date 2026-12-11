@@ -1,0 +1,16 @@
+{
+  "type": "min3halla:extracting",
+  "inputs": [
+    {
+      "item": "minecraft:warped_wart_block"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "output_fluid": {
+    "amount": 1000,
+    "fluid": "min3halla:bronson_extract_fluid"
+  },
+  "tick": 100
+}

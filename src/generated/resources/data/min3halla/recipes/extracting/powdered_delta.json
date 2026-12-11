@@ -1,0 +1,16 @@
+{
+  "type": "min3halla:extracting",
+  "inputs": [
+    {
+      "item": "min3halla:hyper_acid_x"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "output_fluid": {
+    "amount": 250,
+    "fluid": "min3halla:powdered_delta_fluid"
+  },
+  "tick": 100
+}

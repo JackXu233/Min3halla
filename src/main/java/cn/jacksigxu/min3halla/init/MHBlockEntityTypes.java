@@ -44,5 +44,8 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<BTCFillingMachineBlockEntity>> BTC_FILLING_MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("btc_filling_machine_block_entity",
                     () -> BlockEntityType.Builder.of(BTCFillingMachineBlockEntity::new, MHBlocks.BTC_FILLING_MACHINE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<ExtractorBlockEntity>> EXTRACTOR_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("extractor_block_entity",
+                    () -> BlockEntityType.Builder.of(ExtractorBlockEntity::new, MHBlocks.EXTRACTOR.get()).build(null));
 
 }
