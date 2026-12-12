@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.mobeffect.DrunkEffect;
 import cn.jacksigxu.min3halla.mobeffect.GutPunchEffect;
 import cn.jacksigxu.min3halla.mobeffect.HangoverEffect;
 import cn.jacksigxu.min3halla.mobeffect.SoberingEffect;
@@ -15,4 +16,5 @@ public class MHEffects {
     public static final RegistryObject<SoberingEffect> SOBERING = EFFECTS.register("sobering", SoberingEffect::new);
     public static final RegistryObject<HangoverEffect> HANGOVER = EFFECTS.register("hangover", HangoverEffect::new);
     public static final RegistryObject<GutPunchEffect> GUT_PUNCH = EFFECTS.register("gut_punch", GutPunchEffect::new);
+    public static final RegistryObject<DrunkEffect> DRUNK = EFFECTS.register("drunk", DrunkEffect::new);
 }
