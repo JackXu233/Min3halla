@@ -57,6 +57,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties FLUFFY_DREAM = new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.SWEET_DREAM.get(), 20 * 10), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, DEFAULT_BENEFICIAL_TICK * 2, 0), DEFAULT_PROB)
             .build();
 
@@ -115,6 +116,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties SUGAR_RUSH = new FoodProperties.Builder().nutrition(1).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.SUGAR_RUSH.get(), 20 * 30), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, DEFAULT_BENEFICIAL_TICK, 0), DEFAULT_PROB)
             .build();
 

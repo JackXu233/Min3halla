@@ -48,7 +48,8 @@ public final class DrunkInputClient {
         var player = client.player;
         if (owner != null && owner != player) reset(client);
         var effect = player == null ? null : player.getEffect(MHEffects.DRUNK.get());
-        if (effect == null || effect.getAmplifier() + 1 < DrunkEffect.STUMBLE_MIN_LEVEL || !canStumble(client)) {
+        if (effect == null || effect.getAmplifier() + 1 < DrunkEffect.STUMBLE_MIN_LEVEL
+                || player.hasEffect(MHEffects.SWEET_DREAM.get()) || !canStumble(client)) {
             reset(client);
             return;
         }

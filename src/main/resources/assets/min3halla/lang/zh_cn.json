@@ -206,6 +206,9 @@
   "effect.min3halla.hangover": "后劲",
   "effect.min3halla.gut_punch": "直击要害",
   "effect.min3halla.drunk": "醉酒",
+  "effect.min3halla.sugar_rush": "甜蜜冲刺",
+  "effect.min3halla.sweet_dream": "好梦",
+  "message.min3halla.wake": "快速连按移动、跳跃或潜行键清醒（%s/10）",
 
   "advancement.min3halla.drink_mixer": "MIN-3 Hall-A",
   "advancement.min3halla.drink_mixer.des": "“调制饮料，改变人生”",

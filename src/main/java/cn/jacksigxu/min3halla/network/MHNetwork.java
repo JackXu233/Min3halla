@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public class MHNetwork {
 
-    public static final String NETWORK_VERSION = "1.1";
+    public static final String NETWORK_VERSION = "1.2";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(MHMod.loc("network"),
             () -> NETWORK_VERSION, NETWORK_VERSION::equals, NETWORK_VERSION::equals);
 
@@ -25,5 +25,7 @@ public class MHNetwork {
                 FermentBarrelSyncPacket::handler, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(6, ToggleJiggerMessage.class, ToggleJiggerMessage::encode, ToggleJiggerMessage::decode,
                 ToggleJiggerMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(7, WakeInputMessage.class, WakeInputMessage::encode, WakeInputMessage::decode,
+                WakeInputMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 }

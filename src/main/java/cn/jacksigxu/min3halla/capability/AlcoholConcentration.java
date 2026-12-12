@@ -54,6 +54,8 @@ public final class AlcoholConcentration implements ICapabilitySerializable<Compo
         int previousLevel = getDrunkLevel();
         var sobering = player.getEffect(MHEffects.SOBERING.get());
         int rate = sobering == null ? 1 : 1 + 5 * (sobering.getAmplifier() + 1);
+        var dream = player.getEffect(MHEffects.SWEET_DREAM.get());
+        if (dream != null) rate += 5 * (dream.getAmplifier() + 1);
         remainingTicks = Math.max(0, remainingTicks - rate);
 
         if (getDrunkLevel() < previousLevel) {

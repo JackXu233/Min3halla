@@ -206,6 +206,9 @@
   "effect.min3halla.hangover": "Hangover",
   "effect.min3halla.gut_punch": "Gut Punch",
   "effect.min3halla.drunk": "Drunk",
+  "effect.min3halla.sugar_rush": "Sugar Rush",
+  "effect.min3halla.sweet_dream": "Sweet Dream",
+  "message.min3halla.wake": "Tap movement, jump or sneak keys rapidly to wake up (%s/10)",
 
   "advancement.min3halla.drink_mixer": "MIN-3 Hall-A",
   "advancement.min3halla.drink_mixer.des": "\"Time to mix drinks and change lives\"",
