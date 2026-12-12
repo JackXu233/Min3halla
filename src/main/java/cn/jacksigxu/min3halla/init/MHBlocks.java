@@ -15,6 +15,7 @@ public class MHBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MHMod.MOD_ID);
 
     public static final RegistryObject<Block> DRINK_MIXER = BLOCKS.register("drink_mixer", DrinkMixerBlock::new);
+    public static final RegistryObject<Block> RECIPE_PROJECTOR = BLOCKS.register("recipe_projector", RecipeProjectorBlock::new);
     public static final RegistryObject<Block> SHAKER = BLOCKS.register("shaker", ShakerBlock::new);
     public static final RegistryObject<Block> WINE_GLASS = BLOCKS.register("wine_glass", WineGlassBlock::new);
     public static final RegistryObject<Block> MEASURING_CUP = BLOCKS.register("measuring_cup", MeasuringCupBlock::new);

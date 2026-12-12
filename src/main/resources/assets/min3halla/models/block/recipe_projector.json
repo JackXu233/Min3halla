@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "min3halla:block/btc_filling_machine_side",
+    "case": "#particle",
+    "screen": "min3halla:gui/recipe_projector"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "up": { "texture": "#case", "cullface": "up" },
+        "down": { "texture": "#case", "cullface": "down" },
+        "east": { "texture": "#case", "cullface": "east" },
+        "west": { "texture": "#case", "cullface": "west" },
+        "north": { "texture": "#case", "cullface": "north" },
+        "south": { "texture": "#case", "cullface": "south" }
+      }
+    },
+    {
+      "from": [1, 3, -0.01], "to": [15, 13, 16.01],
+      "faces": {
+        "north": { "texture": "#screen", "uv": [0, 0, 11, 7.25] },
+        "south": { "texture": "#screen", "uv": [0, 0, 11, 7.25] }
+      }
+    }
+  ]
+}

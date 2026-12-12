@@ -23,6 +23,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         evenSimplerBlockItem(MHBlocks.DRINK_MIXER);
+        evenSimplerBlockItem(MHBlocks.RECIPE_PROJECTOR);
         evenSimplerBlockItem(MHBlocks.EXTRACTOR);
         evenSimplerBlockItem(MHBlocks.BTC_FILLING_MACHINE);
         withExistingParent(MHItems.MEASURING_CUP.getId().getPath(), modLoc("displaysettings/measuring_cup"));
