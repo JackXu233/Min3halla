@@ -11,6 +11,9 @@ public class MHBlockEntityTypes {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MHMod.MOD_ID);
 
+    public static final RegistryObject<BlockEntityType<RecipeProjectorBlockEntity>> RECIPE_PROJECTOR =
+            BLOCK_ENTITY_TYPES.register("recipe_projector",
+                    () -> BlockEntityType.Builder.of(RecipeProjectorBlockEntity::new, MHBlocks.RECIPE_PROJECTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<DrinkMixerBlockEntity>> DRINK_MIXER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("drink_mixer_block_entity",
                     () -> BlockEntityType.Builder.of(DrinkMixerBlockEntity::new, MHBlocks.DRINK_MIXER.get()).build(null));
