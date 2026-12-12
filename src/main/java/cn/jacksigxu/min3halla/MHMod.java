@@ -22,6 +22,7 @@ public class MHMod {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         MHItems.register(modEventBus);
+        MHEffects.EFFECTS.register(modEventBus);
         MHTabs.register(modEventBus);
         MHBlocks.BLOCKS.register(modEventBus);
         MHBlockEntityTypes.BLOCK_ENTITY_TYPES.register(modEventBus);

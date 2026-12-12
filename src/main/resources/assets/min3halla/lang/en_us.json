@@ -202,6 +202,10 @@
 
   "des.min3halla.drink_effect": "%1$s (%2$s) %3$s",
 
+  "effect.min3halla.sobering": "Sobering",
+  "effect.min3halla.hangover": "Hangover",
+  "effect.min3halla.gut_punch": "Gut Punch",
+
   "advancement.min3halla.drink_mixer": "MIN-3 Hall-A",
   "advancement.min3halla.drink_mixer.des": "\"Time to mix drinks and change lives\"",
   "advancement.min3halla.shaker_pot": "\"Time to mix lives and change... drinks?\"",

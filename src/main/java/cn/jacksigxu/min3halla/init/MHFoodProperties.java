@@ -22,6 +22,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties BLEEDING_JANE = new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.SOBERING.get(), 20 * 20), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, DEFAULT_BENEFICIAL_TICK, 0), DEFAULT_PROB)
             .build();
 
@@ -46,6 +47,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties CREVICE_SPIKE = new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.SOBERING.get(), 20 * 15, 1), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, DEFAULT_BENEFICIAL_TICK, 0), DEFAULT_PROB)
             .build();
 
@@ -59,6 +61,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties FRINGE_WEAVER = new FoodProperties.Builder().nutrition(1).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.HANGOVER.get(), 20 * 45), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DEFAULT_BENEFICIAL_TICK * 2, 0), DEFAULT_PROB)
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, DEFAULT_HARMFUL_TICK, 0), 0.9F)
             .build();
@@ -73,6 +76,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties GUT_PUNCH = new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.GUT_PUNCH.get(), 20 * 30), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DEFAULT_BENEFICIAL_TICK * 2, 0), DEFAULT_PROB)
             .build();
 
@@ -119,6 +123,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties SUPLEX = new FoodProperties.Builder().nutrition(2).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.GUT_PUNCH.get(), 20 * 15), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DEFAULT_BENEFICIAL_TICK, 1), DEFAULT_PROB)
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, DEFAULT_HARMFUL_TICK, 0), 0.3F)
             .build();
