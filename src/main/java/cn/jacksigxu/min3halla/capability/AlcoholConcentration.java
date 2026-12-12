@@ -25,9 +25,10 @@ public final class AlcoholConcentration implements ICapabilitySerializable<Compo
     // 按自然代谢所需的 tick 存储，避免逐 tick 累积浮点误差。
     private static final int TICKS_PER_POINT = 20;
     private static final int PER_PORTION = 5 * TICKS_PER_POINT;
-    private static final int THRESHOLD = 70 * TICKS_PER_POINT;
-    private static final int LEVEL_STEP = 60 * TICKS_PER_POINT;
-    private static final int MAXIMUM = 400 * TICKS_PER_POINT;
+    private static final int THRESHOLD = 100 * TICKS_PER_POINT;
+    private static final int LEVEL_STEP = 50 * TICKS_PER_POINT;
+    private static final int MAXIMUM = 500 * TICKS_PER_POINT;
+    private static final int MAX_LEVEL = 8;
 
     private LazyOptional<AlcoholConcentration> self = LazyOptional.of(() -> this);
     private int remainingTicks;
@@ -37,7 +38,8 @@ public final class AlcoholConcentration implements ICapabilitySerializable<Compo
     }
 
     public int getDrunkLevel() {
-        return remainingTicks < THRESHOLD ? 0 : 1 + (remainingTicks - THRESHOLD) / LEVEL_STEP;
+        if (remainingTicks < THRESHOLD) return 0;
+        return Math.min(MAX_LEVEL, 1 + (remainingTicks - THRESHOLD) / LEVEL_STEP);
     }
 
     public void drink(ServerPlayer player, int portions) {

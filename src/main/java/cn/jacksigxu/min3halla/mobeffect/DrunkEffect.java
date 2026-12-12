@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public class DrunkEffect extends MobEffect {
+    public static final int STUMBLE_MIN_LEVEL = 3;
     private static final Direction8[] DIRECTIONS = Direction8.values();
     private static final int BASE_STEP_TICKS = 40;
     private static final int MIN_STEP_TICKS = 4;
@@ -31,7 +32,7 @@ public class DrunkEffect extends MobEffect {
 
     @Override
     public boolean isDurationEffectTick(int duration, int amplifier) {
-        return true;
+        return amplifier + 1 >= STUMBLE_MIN_LEVEL;
     }
 
     @Override

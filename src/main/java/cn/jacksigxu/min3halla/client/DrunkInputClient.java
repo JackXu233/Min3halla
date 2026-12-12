@@ -29,7 +29,7 @@ public final class DrunkInputClient {
     private static final double GUI_STUMBLE_SPEED = 0.15;
     private static final int SWAY_INTERVAL = 4;
     private static final int SWAY_HOLD_TICKS = 3;
-    private static final int CLICK_MIN_LEVEL = 4;
+    private static final int CLICK_MIN_LEVEL = 6;
     private static final int CLICK_HOLD_TICKS = 2;
     private static final Set<Key> held = new HashSet<>();
     private static LocalPlayer owner;
@@ -48,7 +48,7 @@ public final class DrunkInputClient {
         var player = client.player;
         if (owner != null && owner != player) reset(client);
         var effect = player == null ? null : player.getEffect(MHEffects.DRUNK.get());
-        if (effect == null || !canStumble(client)) {
+        if (effect == null || effect.getAmplifier() + 1 < DrunkEffect.STUMBLE_MIN_LEVEL || !canStumble(client)) {
             reset(client);
             return;
         }
