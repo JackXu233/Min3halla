@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.item;
 
 import cn.jacksigxu.min3halla.block.drink.PlacedDrinkBlock;
+import cn.jacksigxu.min3halla.capability.AlcoholConcentration;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHFoodProperties;
 import cn.jacksigxu.min3halla.init.MHItems;
@@ -12,6 +13,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffect;
@@ -400,20 +402,25 @@ public class DrinkItem extends PlaceableFoodItem {
         tooltips.add(result.withStyle(ChatFormatting.YELLOW));
     }
 
+    private int karmotrinePortions(ItemStack stack) {
+        // 自选酒精的 NBT 已记录整杯的实际投料量。
+        if (alcohol == -1) {
+            var tag = stack.getTag();
+            return tag == null ? 0 : Math.max(0, tag.getInt("Alcohol"));
+        }
+        return isBig(stack) ? alcohol * 2 : alcohol;
+    }
+
     @Override
     public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
-        // 酒精含量不固定的饮品，才根据加入的酒精量进行效果的处理，固定饮品则在FoodProperties中进行处理
-        if (this.alcohol == -1) {
-            int alcohol = pStack.getOrCreateTag().getInt("Alcohol");
-
-            if (!pLevel.isClientSide) {
-                if (pLevel.random.nextDouble() < alcohol * 0.1) {
-                    pLivingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
-                }
-            }
+        int portions = karmotrinePortions(pStack);
+        if (alcohol == -1 && !pLevel.isClientSide && pLevel.random.nextDouble() < portions * 0.1) {
+            pLivingEntity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 300, 0));
         }
-
         ItemStack itemstack = super.finishUsingItem(pStack, pLevel, pLivingEntity);
+        if (portions > 0 && pLivingEntity instanceof ServerPlayer player) {
+            player.getCapability(AlcoholConcentration.CAPABILITY).ifPresent(value -> value.drink(player, portions));
+        }
         ItemStack result = new ItemStack(MHItems.WINE_GLASS.get());
 
         if (itemstack.isEmpty()) {
