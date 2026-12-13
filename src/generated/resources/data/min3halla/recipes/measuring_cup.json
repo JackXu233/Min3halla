@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:hopper"
+    },
+    "G": {
+      "tag": "forge:glass/colorless"
+    }
+  },
+  "pattern": [
+    "G#G",
+    "GGG"
+  ],
+  "result": {
+    "item": "min3halla:measuring_cup"
+  },
+  "show_notification": true
+}

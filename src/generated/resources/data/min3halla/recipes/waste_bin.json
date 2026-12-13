@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:bucket"
+    },
+    "B": {
+      "item": "minecraft:blue_concrete"
+    }
+  },
+  "pattern": [
+    "B B",
+    "BAB",
+    "BBB"
+  ],
+  "result": {
+    "item": "min3halla:waste_bin"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:hopper"
+    },
+    "A": {
+      "tag": "minecraft:planks"
+    },
+    "G": {
+      "tag": "forge:glass/colorless"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "G#G",
+    "AAA"
+  ],
+  "result": {
+    "item": "min3halla:ingredient_tank"
+  },
+  "show_notification": true
+}

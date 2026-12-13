@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 
 public class IceBucketItem extends BlockItem {
     public IceBucketItem(Block block) {
-        super(block, new Properties());
+        super(block, new Properties().stacksTo(1));
     }
 
     public static ItemStack createFullStack() {

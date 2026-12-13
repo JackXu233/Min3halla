@@ -5,14 +5,11 @@
     "#": {
       "item": "minecraft:purple_concrete"
     },
-    "B": {
-      "item": "min3halla:btc_can"
-    },
     "H": {
       "item": "minecraft:hopper"
     },
     "P": {
-      "item": "minecraft:piston"
+      "item": "minecraft:redstone"
     },
     "i": {
       "item": "minecraft:iron_ingot"
@@ -21,7 +18,7 @@
   "pattern": [
     "#P#",
     "iHi",
-    "#B#"
+    "#P#"
   ],
   "result": {
     "item": "min3halla:btc_filling_machine"

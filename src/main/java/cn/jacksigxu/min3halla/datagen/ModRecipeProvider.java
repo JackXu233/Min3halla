@@ -4,7 +4,6 @@ import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.init.MHFluid;
 import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.init.MHTags;
-import cn.jacksigxu.min3halla.recipe.FermentingRecipe;
 import cn.jacksigxu.min3halla.recipe.builder.ExtractingRecipeBuilder;
 import cn.jacksigxu.min3halla.recipe.builder.FermentingRecipeBuilder;
 import cn.jacksigxu.min3halla.recipe.builder.FillingRecipeBuilder;
@@ -15,6 +14,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -418,14 +418,24 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.BTC_FILLING_MACHINE.get(), 1)
                 .pattern("#P#")
                 .pattern("iHi")
-                .pattern("#B#")
+                .pattern("#P#")
+                .define('#', Items.PURPLE_CONCRETE)
+                .define('P', Items.REDSTONE)
+                .define('i', Items.IRON_INGOT)
+                .define('H', Items.HOPPER)
+                .unlockedBy("has_material", has(Items.PURPLE_CONCRETE))
+                .save(pWriter, MHMod.loc("btc_filling_machine"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.EXTRACTOR.get(), 1)
+                .pattern("#P#")
+                .pattern("iHi")
+                .pattern("#P#")
                 .define('#', Items.PURPLE_CONCRETE)
                 .define('P', Items.PISTON)
                 .define('i', Items.IRON_INGOT)
                 .define('H', Items.HOPPER)
-                .define('B', MHItems.BTC_CAN.get())
                 .unlockedBy("has_material", has(Items.PURPLE_CONCRETE))
-                .save(pWriter, MHMod.loc("btc_filling_machine"));
+                .save(pWriter, MHMod.loc("extractor"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.DRINK_MIXER.get(), 1)
                 .pattern("#S#")
@@ -469,6 +479,70 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_material", has(Tags.Items.GLASS_PANES_COLORLESS))
                 .save(pWriter, MHMod.loc("wine_glass"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.MEASURING_CUP.get())
+                .pattern("G#G")
+                .pattern("GGG")
+                .define('#', Items.HOPPER)
+                .define('G', Tags.Items.GLASS_COLORLESS)
+                .unlockedBy("has_material", has(Tags.Items.GLASS_COLORLESS))
+                .save(pWriter, MHMod.loc("measuring_cup"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.JIGGER.get())
+                .pattern("G")
+                .pattern("A")
+                .pattern("G")
+                .define('G', Items.HOPPER)
+                .define('A', Items.IRON_INGOT)
+                .unlockedBy("has_material", has(Items.HOPPER))
+                .save(pWriter, MHMod.loc("jigger"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.INGREDIENT_TANK.get())
+                .pattern("GGG")
+                .pattern("G#G")
+                .pattern("AAA")
+                .define('#', Items.HOPPER)
+                .define('A', ItemTags.PLANKS)
+                .define('G', Tags.Items.GLASS_COLORLESS)
+                .unlockedBy("has_material", has(Tags.Items.GLASS_COLORLESS))
+                .save(pWriter, MHMod.loc("ingredient_tank"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.WASTE_BIN.get())
+                .pattern("B B")
+                .pattern("BAB")
+                .pattern("BBB")
+                .define('B', Items.BLUE_CONCRETE)
+                .define('A', Items.BUCKET)
+                .unlockedBy("has_material", has(Items.BLUE_CONCRETE))
+                .save(pWriter, MHMod.loc("waste_bin"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.STIRRING_SPOON.get())
+                .pattern("A")
+                .pattern("B")
+                .pattern("C")
+                .define('A', Items.IRON_NUGGET)
+                .define('B', Items.STICK)
+                .define('C', Items.IRON_INGOT)
+                .unlockedBy("has_material", has(Items.IRON_INGOT))
+                .save(pWriter, MHMod.loc("stirring_spoon"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.ICE_SHOVEL.get())
+                .pattern(" B ")
+                .pattern("ABA")
+                .pattern(" C ")
+                .define('A', Items.IRON_NUGGET)
+                .define('B', Items.STICK)
+                .define('C', Items.IRON_INGOT)
+                .unlockedBy("has_material", has(Items.IRON_INGOT))
+                .save(pWriter, MHMod.loc("ice_shovel"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.ICE_BUCKET.get())
+                .pattern("CBC")
+                .pattern("AAA")
+                .define('A', Items.IRON_INGOT)
+                .define('B', Items.BUCKET)
+                .define('C', Items.IRON_NUGGET)
+                .unlockedBy("has_material", has(Items.IRON_INGOT))
+                .save(pWriter, MHMod.loc("ice_bucket"));
     }
 
     private static void fermentingRecipes(Consumer<FinishedRecipe> pWriter) {
