@@ -2,6 +2,7 @@ package cn.jacksigxu.min3halla.client.resource;
 
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.item.DrinkItem;
+import cn.jacksigxu.min3halla.item.WineGlassItem;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.animation.BedrockAnimation;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockAnimationFile;
 import com.github.mcmodderanchor.simplebedrockmodel.v1.common.resource.pojo.BedrockModelPOJO;
@@ -48,7 +49,8 @@ public final class BedrockDrinkResources extends SimplePreparableReloadListener<
         resources.listResources(MODEL_DIRECTORY, location -> MHMod.MOD_ID.equals(location.getNamespace())
                 && location.getPath().endsWith(MODEL_EXTENSION)).forEach((path, resource) -> {
             ResourceLocation id = MODELS.fileToId(path);
-            if (!(ForgeRegistries.ITEMS.getValue(id) instanceof DrinkItem)) {
+            var item = ForgeRegistries.ITEMS.getValue(id);
+            if (!(item instanceof DrinkItem || item instanceof WineGlassItem)) {
                 return;
             }
             ResourceLocation texture = TEXTURES.idToFile(id);

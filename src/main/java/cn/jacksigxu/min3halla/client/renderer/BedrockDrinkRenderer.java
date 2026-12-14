@@ -43,7 +43,7 @@ public class BedrockDrinkRenderer implements BlockEntityRenderer<BedrockDrinkBlo
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
         poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.getValue(PlacedDrinkBlock.FACING).toYRot()));
-        instance.renderToBuffer(poseStack, buffers, RenderType.entityCutout(model.texture()),
+        model.instance().renderToBuffer(poseStack, buffers, RenderType.entityCutout(model.texture()),
                 BedrockModelRenderTypes.polyMeshCutout(model.texture()), packedLight, packedOverlay);
         poseStack.popPose();
     }
