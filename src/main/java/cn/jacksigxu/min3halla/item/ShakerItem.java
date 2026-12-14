@@ -295,7 +295,11 @@ public class ShakerItem extends BlockItem {
         if (session == null || session.stack != stack || player.getItemInHand(player.getUsedItemHand()) != stack) {
             return;
         }
-        ShakeOutcome outcome = ShakeOutcome.of(session.progress);
+        finishShake(stack, level, player, session.progress);
+    }
+
+    private static void finishShake(ItemStack stack, Level level, Player player, int progress) {
+        ShakeOutcome outcome = ShakeOutcome.of(progress);
         if (outcome == ShakeOutcome.NONE || !hasIngredients(stack)) {
             return;
         }
@@ -303,7 +307,7 @@ public class ShakerItem extends BlockItem {
         ItemStack drink = ItemStack.EMPTY;
         if (outcome.isValid()) {
             if (batch == null) {
-                drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended(), session.progress);
+                drink = ShakerBlockEntity.mixItem(stack, level, outcome.isBlended(), progress);
             } else if (batch.getBoolean(BLEND_TAG) == outcome.isBlended()) {
                 drink = ItemStack.of(batch.getCompound(RESULT_TAG));
             }
@@ -383,7 +387,13 @@ public class ShakerItem extends BlockItem {
     @Override
     public void onStopUsing(ItemStack stack, LivingEntity entity, int remainingTicks) {
         if (!entity.level().isClientSide && entity instanceof Player player) {
-            SESSIONS.remove(player);
+            ShakeSession session = SESSIONS.remove(player);
+            // A hand swap moves the stack before stopping use and skips releaseUsing.
+            InteractionHand otherHand = player.getUsedItemHand() == InteractionHand.MAIN_HAND
+                    ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+            if (session != null && session.stack == stack && player.getItemInHand(otherHand) == stack) {
+                finishShake(stack, player.level(), player, session.progress);
+            }
             stack.removeTagKey(PROGRESS_TAG);
         }
     }

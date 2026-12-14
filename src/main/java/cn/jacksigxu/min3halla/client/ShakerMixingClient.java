@@ -8,15 +8,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -89,6 +87,11 @@ public final class ShakerMixingClient {
         lastMotionTime = now;
     }
 
+    public static HumanoidArm shakerArm(Player player) {
+        HumanoidArm main = player.getMainArm();
+        return player.getUsedItemHand() == InteractionHand.OFF_HAND ? main.getOpposite() : main;
+    }
+
     public static void transformHeldShaker(ItemDisplayContext context, PoseStack poseStack) {
         if (context != ItemDisplayContext.FIRST_PERSON_LEFT_HAND && context != ItemDisplayContext.FIRST_PERSON_RIGHT_HAND) {
             return;
@@ -100,11 +103,7 @@ public final class ShakerMixingClient {
         var player = client.player;
         if (player == null) return;
 
-        HumanoidArm arm = player.getMainArm();
-        if (player.getUsedItemHand() == InteractionHand.OFF_HAND) {
-            arm = arm.getOpposite();
-        }
-        if ((arm == HumanoidArm.LEFT) != (context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)) {
+        if ((shakerArm(player) == HumanoidArm.LEFT) != (context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)) {
             return;
         }
         dampMotion();
@@ -125,45 +124,5 @@ public final class ShakerMixingClient {
         float pitch = (float) (motionY * CAMERA_DEGREES_PER_HAND_MOTION);
         event.setYaw(event.getYaw() + yaw);
         event.setPitch(event.getPitch() + (client.options.getCameraType().isMirrored() ? -pitch : pitch));
-    }
-
-    @SubscribeEvent
-    public static void renderProgress(RenderGuiOverlayEvent.Post event) {
-        if (!VanillaGuiOverlay.HOTBAR.id().equals(event.getOverlay().id())) {
-            return;
-        }
-        Minecraft client = Minecraft.getInstance();
-        if (!isShaking(client)) {
-            return;
-        }
-        var player = client.player;
-        if (player == null) return;
-
-        var graphics = event.getGuiGraphics();
-        int progress = ShakerItem.getShakeProgress(player.getItemInHand(player.getUsedItemHand()));
-        int filled = Mth.clamp(progress, 0, ShakerItem.MAX_PROGRESS);
-        int center = graphics.guiWidth() / 2;
-        int left = center - 60;
-        int top = graphics.guiHeight() / 2 + 24;
-        int span = 120;
-        int boundary = ShakerItem.MIX_PROGRESS + ShakerItem.PERFECT_RANGE;
-        int divider = left + span * boundary / ShakerItem.MAX_PROGRESS;
-        int fillEnd = left + span * filled / ShakerItem.MAX_PROGRESS;
-        graphics.fill(left - 1, top - 1, center + 61, top + 6, 0xD0202020);
-        for (int target : new int[]{ShakerItem.MIX_PROGRESS, ShakerItem.BLEND_PROGRESS}) {
-            int start = left + span * (target - ShakerItem.PERFECT_RANGE) / ShakerItem.MAX_PROGRESS;
-            int end = left + span * (target + ShakerItem.PERFECT_RANGE) / ShakerItem.MAX_PROGRESS;
-            graphics.fill(start, top - 2, end + 1, top + 7, 0x806E9B78);
-        }
-        graphics.fill(left, top, Math.min(divider, fillEnd), top + 5, 0xFFEBB957);
-        if (fillEnd > divider) {
-            graphics.fill(divider, top, fillEnd, top + 5, 0xFF55C4B0);
-        }
-        int mixTarget = left + span * ShakerItem.MIX_PROGRESS / ShakerItem.MAX_PROGRESS;
-        int blendTarget = left + span * ShakerItem.BLEND_PROGRESS / ShakerItem.MAX_PROGRESS;
-        graphics.fill(mixTarget, top, mixTarget + 1, top + 5, 0xC0FFFFFF);
-        graphics.fill(blendTarget, top, blendTarget + 1, top + 5, 0xC0FFFFFF);
-        String label = filled > boundary ? "hud.min3halla.shaker.blend" : "hud.min3halla.shaker.mix";
-        graphics.drawCenteredString(client.font, Component.translatable(label, progress + "%"), center, top - 12, 0xFFFFFF);
     }
 }
