@@ -21,6 +21,8 @@ public class MHBlocks {
     public static final RegistryObject<Block> MEASURING_CUP = BLOCKS.register("measuring_cup", MeasuringCupBlock::new);
     public static final RegistryObject<Block> JIGGER = BLOCKS.register("jigger", JiggerBlock::new);
     public static final RegistryObject<Block> INGREDIENT_TANK = BLOCKS.register("ingredient_tank", IngredientTankBlock::new);
+    public static final RegistryObject<Block> FAUCET = BLOCKS.register("faucet", FaucetBlock::new);
+    public static final RegistryObject<Block> FAUCET_HANDLE = BLOCKS.register("faucet_handle", FaucetHandleBlock::new);
     public static final RegistryObject<Block> WASTE_BIN = BLOCKS.register("waste_bin", WasteBinBlock::new);
     public static final RegistryObject<Block> ICE_BUCKET = BLOCKS.register("ice_bucket", IceBucketBlock::new);
     public static final RegistryObject<Block> FERMENT_BARREL = BLOCKS.register("ferment_barrel", FermentBarrelBlock::new);

@@ -39,6 +39,14 @@ public final class MHBedrockModels {
         }
     }
 
+    public static void renderFaucet(int gear, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
+        var model = models.get(Variant.FAUCET);
+        if (model == null) return;
+        var pump = model.getBone("pump");
+        if (pump != null) pump.rotation.rotationX((float) Math.toRadians(-12 * gear));
+        render(Variant.FAUCET, poseStack, buffers, light, overlay);
+    }
+
     public static void renderIceBucket(int ice, PoseStack poseStack, MultiBufferSource buffers, int light, int overlay) {
         BedrockModel model = models.get(Variant.ICE_BUCKET);
         if (model == null) {
@@ -61,6 +69,7 @@ public final class MHBedrockModels {
         MEASURING_CUP("measuring_cup", "measuring_cup"),
         JIGGER("jigger", "jigger"),
         INGREDIENT_TANK("ingredient_tank", "ingredient_tank"),
+        FAUCET("faucet", "faucet"),
         WASTE_BIN("waste_bin", "waste_bin"),
         ICE_BUCKET("ice_bucket", "ice_bucket");
 

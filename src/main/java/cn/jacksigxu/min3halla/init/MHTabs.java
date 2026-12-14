@@ -28,6 +28,7 @@ public class MHTabs {
                 pOutput.accept(MHItems.MEASURING_CUP.get());
                 pOutput.accept(MHItems.JIGGER.get());
                 pOutput.accept(MHItems.INGREDIENT_TANK.get());
+                pOutput.accept(MHItems.FAUCET.get());
                 pOutput.accept(MHItems.WASTE_BIN.get());
                 pOutput.accept(MHItems.ICE_SHOVEL.get());
                 pOutput.accept(IceShovelItem.createFullStack());

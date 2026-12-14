@@ -26,6 +26,7 @@ public class ClientRenderHandler {
     @SubscribeEvent
     public static void registerOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "mixing_progress", new ShakerMixingOverlay());
+        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "faucet_progress", new FaucetOverlay());
     }
 
     @SubscribeEvent
@@ -50,6 +51,7 @@ public class ClientRenderHandler {
         event.registerBlockEntityRenderer(MHBlockEntityTypes.INGREDIENT_TANK_BLOCK_ENTITY.get(),
                 context -> new IngredientTankRenderer(context.getBlockEntityRenderDispatcher(), context.getModelSet()));
         event.registerBlockEntityRenderer(MHBlockEntityTypes.BEDROCK_DRINK_BLOCK_ENTITY.get(), context -> new BedrockDrinkRenderer());
+        event.registerBlockEntityRenderer(MHBlockEntityTypes.FAUCET_BLOCK_ENTITY.get(), context -> new FaucetRenderer());
         event.registerBlockEntityRenderer(MHBlockEntityTypes.WASTE_BIN_BLOCK_ENTITY.get(), context -> new WasteBinRenderer());
         event.registerBlockEntityRenderer(MHBlockEntityTypes.ICE_BUCKET_BLOCK_ENTITY.get(), context -> new IceBucketRenderer());
     }

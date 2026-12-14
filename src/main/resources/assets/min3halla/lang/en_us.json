@@ -40,6 +40,8 @@
   "des.min3halla.shaker.flags": "Ice: %s  Aged: %s",
   "des.min3halla.shaker.ruined": "Failed",
   "block.min3halla.ingredient_tank": "Ingredient Tank",
+  "block.min3halla.faucet": "Faucet",
+  "block.min3halla.faucet_handle": "Faucet",
   "block.min3halla.waste_bin": "Waste Bin",
   "config.jade.plugin_min3halla.waste_bin_fluid": "Waste Bin Fluid",
   "des.min3halla.waste_bin.fluid": "Waste Fluid %s/%s mB",

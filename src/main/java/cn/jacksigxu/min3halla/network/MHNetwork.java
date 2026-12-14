@@ -10,11 +10,13 @@ import java.util.Optional;
 
 public class MHNetwork {
 
-    public static final String NETWORK_VERSION = "1.3";
+    public static final String NETWORK_VERSION = "1.4";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(MHMod.loc("network"),
             () -> NETWORK_VERSION, NETWORK_VERSION::equals, NETWORK_VERSION::equals);
 
     public static void init() {
+        CHANNEL.registerMessage(9, FaucetMessage.class, FaucetMessage::encode, FaucetMessage::decode,
+                FaucetMessage::handler, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(0, MixMessage.class, MixMessage::encode, MixMessage::decode, MixMessage::handler);
         CHANNEL.registerMessage(1, ResetMessage.class, ResetMessage::encode, ResetMessage::decode, ResetMessage::handler);
         CHANNEL.registerMessage(2, IngredientAdjustMessage.class, IngredientAdjustMessage::encode, IngredientAdjustMessage::decode, IngredientAdjustMessage::handler);

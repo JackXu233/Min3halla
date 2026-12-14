@@ -40,6 +40,8 @@
   "des.min3halla.shaker.flags": "加冰：%s　陈化：%s",
   "des.min3halla.shaker.ruined": "失败",
   "block.min3halla.ingredient_tank": "原料储罐",
+  "block.min3halla.faucet": "水龙头",
+  "block.min3halla.faucet_handle": "水龙头",
   "block.min3halla.waste_bin": "废液桶",
   "config.jade.plugin_min3halla.waste_bin_fluid": "废液",
   "des.min3halla.waste_bin.fluid": "废液 %s/%s mB",

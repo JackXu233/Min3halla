@@ -29,6 +29,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", mcLoc("block/iron_block")));
         simpleBlock(MHBlocks.INGREDIENT_TANK.get(), models().getBuilder("ingredient_tank_particles")
                 .texture("particle", mcLoc("block/iron_block")));
+        simpleBlock(MHBlocks.FAUCET.get(), models().getBuilder("faucet_particles")
+                .texture("particle", mcLoc("block/iron_block")));
+        simpleBlock(MHBlocks.FAUCET_HANDLE.get(), models().getBuilder("faucet_particles"));
         simpleBlock(MHBlocks.WASTE_BIN.get(), models().getBuilder("waste_bin_particles")
                 .texture("particle", mcLoc("block/iron_block")));
         simpleBlock(MHBlocks.ICE_BUCKET.get(), models().getBuilder("ice_bucket_particles")

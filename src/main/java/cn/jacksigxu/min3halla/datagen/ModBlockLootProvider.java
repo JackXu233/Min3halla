@@ -66,6 +66,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         this.add(placedDrink, LootTable.lootTable().withPool(this.applyExplosionCondition(placedDrink, LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1)).add(DynamicLoot.dynamicEntry(PlacedDrinkBlock.CONTENTS_DROP)))));
 
+        this.dropSelf(MHBlocks.FAUCET.get());
+        this.dropOther(MHBlocks.FAUCET_HANDLE.get(), MHBlocks.FAUCET.get());
         this.dropSelf(MHBlocks.WASTE_BIN.get());
         Block iceBucket = MHBlocks.ICE_BUCKET.get();
         var emptyBucket = LootItemBlockStatePropertyCondition.hasBlockStateProperties(iceBucket)

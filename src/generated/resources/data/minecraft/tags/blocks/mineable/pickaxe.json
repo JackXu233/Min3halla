@@ -7,6 +7,8 @@
     "min3halla:measuring_cup",
     "min3halla:jigger",
     "min3halla:ingredient_tank",
+    "min3halla:faucet",
+    "min3halla:faucet_handle",
     "min3halla:waste_bin",
     "min3halla:ice_bucket"
   ]

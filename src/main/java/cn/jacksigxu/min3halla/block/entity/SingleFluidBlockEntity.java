@@ -47,6 +47,10 @@ public abstract class SingleFluidBlockEntity extends BlockEntity {
         return level != null && !level.isClientSide && !isRemoved();
     }
 
+    protected final IFluidHandler fluidHandler() {
+        return tank;
+    }
+
     public FluidStack getFluid() {
         return tank.getFluid().copy();
     }
