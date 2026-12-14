@@ -1,12 +1,14 @@
 package cn.jacksigxu.min3halla.datagen;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
 import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
+import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
@@ -36,8 +38,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", mcLoc("block/iron_block")));
         simpleBlock(MHBlocks.ICE_BUCKET.get(), models().getBuilder("ice_bucket_particles")
                 .texture("particle", mcLoc("block/iron_block")));
-        simpleBlockWithItem(MHBlocks.FERMENT_BARREL.get(), models().cubeBottomTop("ferment_barrel", MHMod.loc("block/ferment_barrel_side"),
-                MHMod.loc("block/ferment_barrel_bottom"), MHMod.loc("block/ferment_barrel_top")));
+        ModelFile fermentBarrelModel = models().cubeBottomTop("ferment_barrel",
+                MHMod.loc("block/ferment_barrel_side"),
+                MHMod.loc("block/ferment_barrel_bottom"),
+                MHMod.loc("block/ferment_barrel_top"));
+        getVariantBuilder(MHBlocks.FERMENT_BARREL.get()).forAllStates(state ->
+                switch (state.getValue(FermentBarrelBlock.FACING)) {
+                    case UP -> ConfiguredModel.builder().modelFile(fermentBarrelModel).build();
+                    case DOWN -> ConfiguredModel.builder().modelFile(fermentBarrelModel).rotationX(180).build();
+                    case NORTH -> ConfiguredModel.builder().modelFile(fermentBarrelModel).rotationX(90).build();
+                    case SOUTH -> ConfiguredModel.builder().modelFile(fermentBarrelModel).rotationX(90).rotationY(180).build();
+                    case EAST -> ConfiguredModel.builder().modelFile(fermentBarrelModel).rotationX(90).rotationY(90).build();
+                    case WEST -> ConfiguredModel.builder().modelFile(fermentBarrelModel).rotationX(90).rotationY(270).build();
+                });
+        simpleBlockItem(MHBlocks.FERMENT_BARREL.get(), fermentBarrelModel);
         horizontalBlock(MHBlocks.BTC_FILLING_MACHINE.get(), file("block/btc_filling_machine"));
         horizontalBlock(MHBlocks.EXTRACTOR.get(), file("block/extractor"));
 

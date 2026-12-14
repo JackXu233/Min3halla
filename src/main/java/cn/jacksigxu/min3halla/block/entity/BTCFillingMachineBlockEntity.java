@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.block.entity;
 
+import cn.jacksigxu.min3halla.block.BTCFillingMachineBlock;
 import cn.jacksigxu.min3halla.gui.menu.BTCFillingMachineMenu;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import cn.jacksigxu.min3halla.init.MHItems;
@@ -219,39 +220,64 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
         pTag.put("InputTank", this.inputTank.writeToNBT(new CompoundTag()));
     }
 
+    private Direction facing() {
+        return this.getBlockState().getValue(BTCFillingMachineBlock.FACING);
+    }
+
+    private final IFluidHandler fillOnlyHandler = new IFluidHandler() {
+        @Override
+        public int getTanks() {
+            return 1;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            return BTCFillingMachineBlockEntity.this.inputTank.getFluid();
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return BTCFillingMachineBlockEntity.this.inputTank.getCapacity();
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return true;
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return BTCFillingMachineBlockEntity.this.inputTank.fill(resource, action);
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+    };
+
     @Override
     public int[] getSlotsForFace(Direction pSide) {
-        if (pSide == Direction.UP) {
-            return SLOTS_FOR_UP;
-        } else if (pSide == Direction.DOWN) {
-            return SLOTS_FOR_DOWN;
-        } else {
-            return SLOTS_FOR_SIDES;
+        if (pSide == this.facing()) {
+            return new int[0];
         }
+        return new int[]{SLOT_CAN, SLOT_OUTPUT};
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int pIndex, ItemStack pItemStack, @Nullable Direction pDirection) {
-        if (pDirection == Direction.DOWN) {
-            return false;
-        }
-        if (pIndex == SLOT_CAN) {
-            return pItemStack.is(MHItems.BTC_CAN.get());
-        }
-        if (pIndex == SLOT_FILL_CONTAINER) {
-            return FluidUtil.getFluidHandler(pItemStack)
-                    .map(handler -> !handler.getFluidInTank(0).isEmpty())
-                    .orElse(false);
-        }
-        return false;
+        return pDirection != null && pDirection != this.facing()
+                && pIndex == SLOT_CAN && pItemStack.is(MHItems.BTC_CAN.get());
     }
 
     @Override
     public boolean canTakeItemThroughFace(int pIndex, ItemStack pStack, Direction pDirection) {
-        if (pDirection == Direction.UP) {
-            return false;
-        }
-        return pIndex == SLOT_EMPTY_CONTAINER || pIndex == SLOT_OUTPUT;
+        return pDirection != this.facing() && pIndex == SLOT_OUTPUT;
     }
 
     @Override
@@ -319,16 +345,15 @@ public class BTCFillingMachineBlockEntity extends BlockEntity implements Worldly
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.FLUID_HANDLER) {
-            return this.inputFluidHandler.cast();
-        }
-        if (!this.remove && side != null && cap == ForgeCapabilities.ITEM_HANDLER) {
-            if (side == Direction.UP) {
-                return itemHandlers[0].cast();
-            } else if (side == Direction.DOWN) {
-                return itemHandlers[1].cast();
-            } else {
-                return itemHandlers[2].cast();
+        if (!this.remove && side != null) {
+            if (side == this.facing()) {
+                return LazyOptional.empty();
+            }
+            if (cap == ForgeCapabilities.FLUID_HANDLER) {
+                return LazyOptional.of(() -> this.fillOnlyHandler).cast();
+            }
+            if (cap == ForgeCapabilities.ITEM_HANDLER) {
+                return LazyOptional.of(() -> new SidedInvWrapper(this, side)).cast();
             }
         }
         return super.getCapability(cap, side);

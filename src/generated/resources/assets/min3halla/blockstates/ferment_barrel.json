@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
+    "facing=down": {
+      "model": "min3halla:block/ferment_barrel",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "min3halla:block/ferment_barrel",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "min3halla:block/ferment_barrel",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "min3halla:block/ferment_barrel",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
       "model": "min3halla:block/ferment_barrel"
+    },
+    "facing=west": {
+      "model": "min3halla:block/ferment_barrel",
+      "x": 90,
+      "y": 270
     }
   }
 }

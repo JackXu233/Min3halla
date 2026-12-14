@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.block.entity;
 
+import cn.jacksigxu.min3halla.block.ExtractorBlock;
 import cn.jacksigxu.min3halla.gui.menu.ExtractorMenu;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import cn.jacksigxu.min3halla.recipe.ExtractingRecipe;
@@ -210,36 +211,74 @@ public class ExtractorBlockEntity extends BlockEntity implements WorldlyContaine
         pTag.put("OutputTank", this.outputTank.writeToNBT(new CompoundTag()));
     }
 
+    private Direction facing() {
+        return this.getBlockState().getValue(ExtractorBlock.FACING);
+    }
+
+    private final IFluidHandler drainOnlyHandler = new IFluidHandler() {
+        @Override
+        public int getTanks() {
+            return 1;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            return ExtractorBlockEntity.this.outputTank.getFluid();
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return ExtractorBlockEntity.this.outputTank.getCapacity();
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return false;
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return 0;
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            return ExtractorBlockEntity.this.outputTank.drain(resource, action);
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return ExtractorBlockEntity.this.outputTank.drain(maxDrain, action);
+        }
+    };
+
     @Override
     public int[] getSlotsForFace(Direction pSide) {
-        if (pSide == Direction.UP) {
-            return SLOTS_FOR_UP;
-        } else if (pSide == Direction.DOWN) {
-            return SLOTS_FOR_DOWN;
-        } else {
-            return SLOTS_FOR_SIDES;
+        Direction facing = this.facing();
+        if (pSide == facing.getClockWise()) {
+            return new int[]{SLOT_INPUT_1};
         }
+        if (pSide == facing.getCounterClockWise()) {
+            return new int[]{SLOT_INPUT_2};
+        }
+        return new int[0];
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int pIndex, ItemStack pItemStack, @Nullable Direction pDirection) {
-        if (pDirection == Direction.DOWN) {
-            return false;
+        Direction facing = this.facing();
+        if (pDirection == facing.getClockWise()) {
+            return pIndex == SLOT_INPUT_1;
         }
-        if (pIndex == SLOT_DRAIN_CONTAINER) {
-            return FluidUtil.getFluidHandler(pItemStack)
-                    .map(handler -> handler.getFluidInTank(0).isEmpty() && handler.getTankCapacity(0) > 0)
-                    .orElse(false);
+        if (pDirection == facing.getCounterClockWise()) {
+            return pIndex == SLOT_INPUT_2;
         }
-        return pIndex == SLOT_INPUT_1 || pIndex == SLOT_INPUT_2;
+        return false;
     }
 
     @Override
     public boolean canTakeItemThroughFace(int pIndex, ItemStack pStack, Direction pDirection) {
-        if (pDirection == Direction.UP) {
-            return false;
-        }
-        return pIndex == SLOT_FULL_CONTAINER;
+        return false;
     }
 
     @Override
@@ -307,16 +346,19 @@ public class ExtractorBlockEntity extends BlockEntity implements WorldlyContaine
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.FLUID_HANDLER) {
-            return this.outputFluidHandler.cast();
-        }
-        if (!this.remove && side != null && cap == ForgeCapabilities.ITEM_HANDLER) {
-            if (side == Direction.UP) {
-                return itemHandlers[0].cast();
-            } else if (side == Direction.DOWN) {
-                return itemHandlers[1].cast();
-            } else {
-                return itemHandlers[2].cast();
+        if (!this.remove && side != null) {
+            Direction facing = this.facing();
+            if (side == Direction.UP || side == Direction.DOWN || side == facing.getOpposite()) {
+                if (cap == ForgeCapabilities.FLUID_HANDLER) {
+                    return LazyOptional.of(() -> this.drainOnlyHandler).cast();
+                }
+                return LazyOptional.empty();
+            }
+            if (side == facing.getCounterClockWise() || side == facing.getClockWise()) {
+                if (cap == ForgeCapabilities.ITEM_HANDLER) {
+                    return LazyOptional.of(() -> new SidedInvWrapper(this, side)).cast();
+                }
+                return LazyOptional.empty();
             }
         }
         return super.getCapability(cap, side);

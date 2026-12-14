@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.block.entity;
 
+import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
 import cn.jacksigxu.min3halla.gui.menu.FermentBarrelMenu;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import cn.jacksigxu.min3halla.network.MHNetwork;
@@ -311,31 +312,65 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
         pTag.put("OutputTank", this.outputTank.writeToNBT(new CompoundTag()));
     }
 
+    private Direction facing() {
+        return this.getBlockState().getValue(FermentBarrelBlock.FACING);
+    }
+
+    private final IFluidHandler combinedFluidHandler = new IFluidHandler() {
+        @Override
+        public int getTanks() {
+            return 2;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            return tank == 0 ? FermentBarrelBlockEntity.this.inputTank.getFluid()
+                    : FermentBarrelBlockEntity.this.outputTank.getFluid();
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return tank == 0 ? FermentBarrelBlockEntity.this.inputTank.getCapacity()
+                    : FermentBarrelBlockEntity.this.outputTank.getCapacity();
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return tank == 0 && FermentBarrelBlockEntity.this.inputTank.isFluidValid(tank, stack);
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return FermentBarrelBlockEntity.this.inputTank.fill(resource, action);
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            return FermentBarrelBlockEntity.this.outputTank.drain(resource, action);
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return FermentBarrelBlockEntity.this.outputTank.drain(maxDrain, action);
+        }
+    };
+
     @Override
     public int[] getSlotsForFace(Direction pSide) {
-        if (pSide == Direction.UP) {
-            return SLOTS_FOR_UP;
-        } else if (pSide == Direction.DOWN) {
-            return SLOTS_FOR_DOWN;
-        } else {
-            return SLOTS_FOR_SIDES;
+        if (pSide == this.facing()) {
+            return new int[0];
         }
+        return new int[]{SLOT_ITEM_INPUT};
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int pIndex, ItemStack pItemStack, @Nullable Direction pDirection) {
-        if (pDirection == Direction.DOWN) {
-            return false;
-        }
-        return pIndex == SLOT_ITEM_INPUT || pIndex == SLOT_FILL_CONTAINER || pIndex == SLOT_DRAIN_CONTAINER;
+        return pDirection != null && pDirection != this.facing() && pIndex == SLOT_ITEM_INPUT;
     }
 
     @Override
     public boolean canTakeItemThroughFace(int pIndex, ItemStack pStack, Direction pDirection) {
-        if (pDirection == Direction.UP) {
-            return false;
-        }
-        return pIndex == SLOT_EMPTY_CONTAINER || pIndex == SLOT_FULL_CONTAINER;
+        return false;
     }
 
     @Override
@@ -407,16 +442,15 @@ public class FermentBarrelBlockEntity extends BlockEntity implements WorldlyCont
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (!this.remove && cap == ForgeCapabilities.FLUID_HANDLER) {
-            return (side == Direction.DOWN ? this.outputFluidHandler : this.inputFluidHandler).cast();
-        }
-        if (!this.remove && side != null && cap == ForgeCapabilities.ITEM_HANDLER) {
-            if (side == Direction.UP) {
-                return itemHandlers[0].cast();
-            } else if (side == Direction.DOWN) {
-                return itemHandlers[1].cast();
-            } else {
-                return itemHandlers[2].cast();
+        if (!this.remove && side != null) {
+            if (side == this.facing()) {
+                return LazyOptional.empty();
+            }
+            if (cap == ForgeCapabilities.FLUID_HANDLER) {
+                return LazyOptional.of(() -> this.combinedFluidHandler).cast();
+            }
+            if (cap == ForgeCapabilities.ITEM_HANDLER) {
+                return LazyOptional.of(() -> new SidedInvWrapper(this, side)).cast();
             }
         }
         return super.getCapability(cap, side);
