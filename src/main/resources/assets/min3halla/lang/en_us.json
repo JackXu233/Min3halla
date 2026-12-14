@@ -176,6 +176,7 @@
   "menu.min3halla.extractor": "Extractor",
   "des.min3halla.extractor.output_fluid": "Output: %s",
   "des.min3halla.extractor.empty": "Empty",
+  "des.min3halla.drink_mixer.recipe_guide": "Open Recipe Book",
   "config.jade.plugin_min3halla_extractor_fluids": "Extractor Fluid",
   "config.jade.plugin_min3halla.extractor_fluids": "Extractor Fluid",
   "item.min3halla.superb_basketball": "Superb Basketball",

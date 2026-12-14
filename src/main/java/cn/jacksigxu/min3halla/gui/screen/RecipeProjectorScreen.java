@@ -49,7 +49,7 @@ public final class RecipeProjectorScreen extends Screen {
     private RecipeProjectorScreen(Player player, RecipeProjectorBlockEntity projector) {
         super(Component.translatable("block.min3halla.recipe_projector"));
         this.projector = projector;
-        playerName = player.getName();
+        playerName = projector.owner().isEmpty() ? player.getName() : Component.literal(projector.owner());
         var catalog = ProjectorRecipes.read(player.level());
         recipes = catalog.regular();
         bottles = catalog.bottles();

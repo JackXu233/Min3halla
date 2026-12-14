@@ -176,6 +176,7 @@
   "menu.min3halla.extractor": "提取机",
   "des.min3halla.extractor.output_fluid": "输出：%s",
   "des.min3halla.extractor.empty": "空",
+  "des.min3halla.drink_mixer.recipe_guide": "打开调酒指南",
   "config.jade.plugin_min3halla_extractor_fluids": "提取机流体",
   "config.jade.plugin_min3halla.extractor_fluids": "提取机流体",
   "item.min3halla.superb_basketball": "卓越篮球",

@@ -153,6 +153,10 @@ public class DrinkMixerMenu extends AbstractContainerMenu {
         return itemstack;
     }
 
+    public ContainerLevelAccess getAccess() {
+        return this.access;
+    }
+
     @Override
     public boolean stillValid(Player pPlayer) {
         return this.container.stillValid(pPlayer);

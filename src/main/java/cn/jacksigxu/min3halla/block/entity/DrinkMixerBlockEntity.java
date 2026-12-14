@@ -483,6 +483,10 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
         return Component.translatable("menu.min3halla.drink_mixer");
     }
 
+    public ContainerData getDataAccess() {
+        return this.dataAccess;
+    }
+
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int pContainerId, Inventory pPlayerInventory, Player pPlayer) {

@@ -15,6 +15,7 @@ public class RecipeProjectorBlockEntity extends BlockEntity {
     private int page;
     private boolean bottled;
     private boolean hasPage;
+    private String ownerName = "";
 
     public RecipeProjectorBlockEntity(BlockPos pos, BlockState state) {
         super(MHBlockEntityTypes.RECIPE_PROJECTOR.get(), pos, state);
@@ -23,7 +24,15 @@ public class RecipeProjectorBlockEntity extends BlockEntity {
     public int page() { return page; }
     public boolean bottled() { return bottled; }
     public boolean hasPage() { return hasPage; }
+    public String owner() { return ownerName; }
     public boolean active() { return !isRemoved() && !getBlockState().getValue(RecipeProjectorBlock.POWERED); }
+
+    public void setOwner(String name) {
+        if (ownerName.equals(name)) return;
+        ownerName = name;
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
 
     public void select(boolean bottles, int index) {
         if (level == null || level.isClientSide || !active()) return;
@@ -59,6 +68,7 @@ public class RecipeProjectorBlockEntity extends BlockEntity {
         tag.putInt("Page", page);
         tag.putBoolean("Bottled", bottled);
         tag.putBoolean("HasPage", hasPage);
+        tag.putString("Owner", ownerName);
     }
 
     @Override
@@ -67,6 +77,7 @@ public class RecipeProjectorBlockEntity extends BlockEntity {
         hasPage = tag.getBoolean("HasPage");
         bottled = hasPage && tag.getBoolean("Bottled");
         page = hasPage ? Math.max(0, tag.getInt("Page")) : 0;
+        ownerName = tag.getString("Owner");
     }
 
     @Override

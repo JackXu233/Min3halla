@@ -2,6 +2,7 @@ package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
+import cn.jacksigxu.min3halla.block.entity.DrinkMixerBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.ExtractorBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.gui.menu.BTCFillingMachineMenu;
@@ -9,6 +10,7 @@ import cn.jacksigxu.min3halla.gui.menu.DrinkMixerMenu;
 import cn.jacksigxu.min3halla.gui.menu.ExtractorMenu;
 import cn.jacksigxu.min3halla.gui.menu.FermentBarrelMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.extensions.IForgeMenuType;
@@ -22,7 +24,15 @@ public class MHMenuTypes {
 
     public static final RegistryObject<MenuType<DrinkMixerMenu>> DRINK_MIXER_MENU =
             MENU_TYPES.register("drink_mixer_menu",
-                    () -> IForgeMenuType.create((windowId, inv, data) -> new DrinkMixerMenu(windowId, inv)));
+                    () -> IForgeMenuType.create((windowId, inv, data) -> {
+                        BlockPos pos = data.readBlockPos();
+                        BlockEntity blockEntity = inv.player.getCommandSenderWorld().getBlockEntity(pos);
+                        if (blockEntity instanceof DrinkMixerBlockEntity mixer) {
+                            return new DrinkMixerMenu(windowId, inv, mixer, mixer.getDataAccess(),
+                                    ContainerLevelAccess.create(inv.player.getCommandSenderWorld(), pos));
+                        }
+                        throw new IllegalStateException("Missing drink mixer at " + pos);
+                    }));
     public static final RegistryObject<MenuType<FermentBarrelMenu>> FERMENT_BARREL_MENU =
             MENU_TYPES.register("ferment_barrel_menu",
                     () -> IForgeMenuType.create((windowId, inv, data) -> {

@@ -25,7 +25,7 @@ public final class ProjectorPage {
     static final List<TagKey<Item>> SECONDARY = List.of(Items.SECONDARY_BLAND, Items.SECONDARY_BURNING,
             Items.SECONDARY_HAPPY, Items.SECONDARY_SOBERING, Items.SECONDARY_SOFT,
             Items.SECONDARY_STRONG, Items.SECONDARY_VINTAGE);
-    private static final int[] COLORS = {0xff3658, 0xffdc21, 0x65ec59, 0xa893ff, 0x21dbe5};
+    private static final int[] COLORS = {0xff0229, 0xffdf21, 0x87b3ff, 0xacdf69, 0x3ce2e2};
 
     public record Line(FormattedCharSequence text, int x, int y, float scale) {}
 
