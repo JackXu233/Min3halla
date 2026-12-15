@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "min3halla.refmap.json",
   "mixins": [
-    "MobEffectInstanceAccessor"
+    "MobEffectInstanceAccessor",
+    "ServerGamePacketListenerImplMixin"
   ],
   "client": [
     "MouseHandlerInvoker",
