@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "min3halla:displaysettings/drink",
   "textures": {
-    "layer0": "min3halla:item/grizzly_temple"
+    "particle": "min3halla:item/grizzly_temple"
   }
 }

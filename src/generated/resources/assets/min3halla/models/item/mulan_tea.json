@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "min3halla:displaysettings/drink",
   "textures": {
-    "layer0": "min3halla:item/mulan_tea"
+    "particle": "min3halla:item/mulan_tea"
   }
 }

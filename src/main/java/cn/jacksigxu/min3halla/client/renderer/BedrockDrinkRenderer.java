@@ -12,7 +12,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.Level;
 
 public class BedrockDrinkRenderer implements BlockEntityRenderer<BedrockDrinkBlockEntity> {
     private static final SimpleEulerAdditiveBlender BLENDER = new SimpleEulerAdditiveBlender(
@@ -21,7 +21,6 @@ public class BedrockDrinkRenderer implements BlockEntityRenderer<BedrockDrinkBlo
     @Override
     public void render(BedrockDrinkBlockEntity drink, float partialTick, PoseStack poseStack, MultiBufferSource buffers,
                        int packedLight, int packedOverlay) {
-        BlockState state = drink.getBlockState();
         var id = drink.getDrinkId();
         if (id == null) {
             return;
@@ -31,19 +30,27 @@ public class BedrockDrinkRenderer implements BlockEntityRenderer<BedrockDrinkBlo
             return;
         }
 
+        float rotation = 180.0F - drink.getBlockState().getValue(PlacedDrinkBlock.FACING).toYRot();
+        renderDrink(model, drink.getLevel(), partialTick, rotation, false, poseStack, buffers, packedLight, packedOverlay);
+    }
+
+    public static void renderDrink(BedrockDrinkResources.DrinkModel model, Level level, float partialTick,
+                                    float rotation, boolean item, PoseStack poseStack, MultiBufferSource buffers,
+                                    int packedLight, int packedOverlay) {
         var instance = model.instance();
         instance.resetPose();
         var idle = model.idle();
-        if (idle != null && drink.getLevel() != null && idle.getSpecifiedEndTimeS() > 0) {
-            double elapsed = (drink.getLevel().getGameTime() + (double) partialTick) / 20.0;
+        if (idle != null && level != null && idle.getSpecifiedEndTimeS() > 0) {
+            double elapsed = (level.getGameTime() + (double) partialTick) / 20.0;
             float time = (float) (elapsed % idle.getSpecifiedEndTimeS());
             instance.applyPose(BLENDER.blend(instance.getBindPose(), idle.evaluate(time)));
         }
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.getValue(PlacedDrinkBlock.FACING).toYRot()));
-        model.instance().renderToBuffer(poseStack, buffers, RenderType.entityCutout(model.texture()),
+        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+        var renderType = item ? RenderType.entityCutoutNoCull(model.texture()) : RenderType.entityCutout(model.texture());
+        instance.renderToBuffer(poseStack, buffers, renderType,
                 BedrockModelRenderTypes.polyMeshCutout(model.texture()), packedLight, packedOverlay);
         poseStack.popPose();
     }

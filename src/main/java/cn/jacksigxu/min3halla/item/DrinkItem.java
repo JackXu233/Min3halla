@@ -2,6 +2,7 @@ package cn.jacksigxu.min3halla.item;
 
 import cn.jacksigxu.min3halla.block.drink.PlacedDrinkBlock;
 import cn.jacksigxu.min3halla.capability.AlcoholConcentration;
+import cn.jacksigxu.min3halla.client.renderer.DrinkItemRenderer;
 import cn.jacksigxu.min3halla.init.MHBlocks;
 import cn.jacksigxu.min3halla.init.MHFoodProperties;
 import cn.jacksigxu.min3halla.init.MHItems;
@@ -10,6 +11,7 @@ import cn.jacksigxu.min3halla.tool.TooltipTool;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -31,12 +33,14 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class DrinkItem extends PlaceableFoodItem {
 
@@ -60,6 +64,16 @@ public class DrinkItem extends PlaceableFoodItem {
     protected DrinkItem(Block block, FoodProperties foodProperties, int alcohol) {
         super(block, new Properties().food(foodProperties).stacksTo(16));
         this.alcohol = alcohol;
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new IClientItemExtensions() {
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return DrinkItemRenderer.INSTANCE;
+            }
+        });
     }
 
     @Override

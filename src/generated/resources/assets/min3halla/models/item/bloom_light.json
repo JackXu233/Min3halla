@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "min3halla:displaysettings/drink",
   "textures": {
-    "layer0": "min3halla:item/bloom_light"
+    "particle": "min3halla:item/bloom_light"
   }
 }

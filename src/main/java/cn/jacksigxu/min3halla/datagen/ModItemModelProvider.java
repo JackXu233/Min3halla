@@ -45,44 +45,44 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(MHItems.HYPER_ACID_X);
         simpleItem(MHItems.GLITCH_LIQUID);
 
-        simpleItem(MHItems.BAD_TOUCH);
-        simpleItem(MHItems.BEER);
-        simpleItem(MHItems.BLEEDING_JANE);
-        simpleItem(MHItems.BLOOM_LIGHT);
-        simpleItem(MHItems.BLUE_FAIRY);
-        simpleItem(MHItems.BRANDTINI);
-        simpleItem(MHItems.COBALT_VELVET);
-        simpleItem(MHItems.CREVICE_SPIKE);
-        simpleItem(MHItems.FLAMING_MOAI);
-        simpleItem(MHItems.FLUFFY_DREAM);
-        simpleItem(MHItems.FRINGE_WEAVER);
-        simpleItem(MHItems.FROTHY_WATER);
-        simpleItem(MHItems.GRIZZLY_TEMPLE);
-        simpleItem(MHItems.GUT_PUNCH);
-        simpleItem(MHItems.MARSBLAST);
-        simpleItem(MHItems.MERCURYBLAST);
-        simpleItem(MHItems.MOONBLAST);
-        simpleItem(MHItems.PIANO_MAN);
-        simpleItem(MHItems.PIANO_WOMAN);
-        simpleItem(MHItems.PILE_DRIVER);
-        simpleItem(MHItems.SPARKLE_STAR);
-        simpleItem(MHItems.SUGAR_RUSH);
-        simpleItem(MHItems.SUNSHINE_CLOUD);
-        simpleItem(MHItems.SUPLEX);
-        simpleItem(MHItems.ZEN_STAR);
-        simpleItem(MHItems.MULAN_TEA);
-        simpleItem(MHItems.A_FEDORA);
-        simpleItem(MHItems.RUM);
-        simpleItem(MHItems.ABSINTHE);
+        drinkItem(MHItems.BAD_TOUCH);
+        drinkItem(MHItems.BEER);
+        drinkItem(MHItems.BLEEDING_JANE);
+        drinkItem(MHItems.BLOOM_LIGHT);
+        drinkItem(MHItems.BLUE_FAIRY);
+        drinkItem(MHItems.BRANDTINI);
+        drinkItem(MHItems.COBALT_VELVET);
+        drinkItem(MHItems.CREVICE_SPIKE);
+        drinkItem(MHItems.FLAMING_MOAI);
+        drinkItem(MHItems.FLUFFY_DREAM);
+        drinkItem(MHItems.FRINGE_WEAVER);
+        drinkItem(MHItems.FROTHY_WATER);
+        drinkItem(MHItems.GRIZZLY_TEMPLE);
+        drinkItem(MHItems.GUT_PUNCH);
+        drinkItem(MHItems.MARSBLAST);
+        drinkItem(MHItems.MERCURYBLAST);
+        drinkItem(MHItems.MOONBLAST);
+        drinkItem(MHItems.PIANO_MAN);
+        drinkItem(MHItems.PIANO_WOMAN);
+        drinkItem(MHItems.PILE_DRIVER);
+        drinkItem(MHItems.SPARKLE_STAR);
+        drinkItem(MHItems.SUGAR_RUSH);
+        drinkItem(MHItems.SUNSHINE_CLOUD);
+        drinkItem(MHItems.SUPLEX);
+        drinkItem(MHItems.ZEN_STAR);
+        drinkItem(MHItems.MULAN_TEA);
+        drinkItem(MHItems.A_FEDORA);
+        drinkItem(MHItems.RUM);
+        drinkItem(MHItems.ABSINTHE);
 
         simpleItem(MHItems.ERROR_DRINK);
 
-        simpleItem(MHItems.SUPERB_BASKETBALL);
-        simpleItem(MHItems.ICED_TEA);
-        simpleItem(MHItems.SEPTWOLVES);
-        simpleItem(MHItems.ALARM_LAMP);
-        simpleItem(MHItems.AFTERGLOW);
-        simpleItem(MHItems.FOX_WINE);
+        drinkItem(MHItems.SUPERB_BASKETBALL);
+        drinkItem(MHItems.ICED_TEA);
+        drinkItem(MHItems.SEPTWOLVES);
+        drinkItem(MHItems.ALARM_LAMP);
+        drinkItem(MHItems.AFTERGLOW);
+        drinkItem(MHItems.FOX_WINE);
 
         simpleItem(MHItems.FRIED_RICE);
 
@@ -94,6 +94,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(MHItems.KARMOTRINE_BUCKET);
         simpleItem(MHItems.HYPER_ACID_X_BUCKET);
         simpleItem(MHItems.GLITCH_LIQUID_BUCKET);
+    }
+
+    private void drinkItem(RegistryObject<Item> item) {
+        String name = item.getId().getPath();
+        withExistingParent(name, modLoc("displaysettings/drink")).texture("particle", modLoc("item/" + name));
     }
 
     private ItemModelBuilder simpleItem(RegistryObject<Item> item) {

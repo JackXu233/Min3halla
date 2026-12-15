@@ -1,0 +1,6 @@
+{
+  "parent": "min3halla:displaysettings/wine_glass",
+  "display": {
+    "gui": {}
+  }
+}
