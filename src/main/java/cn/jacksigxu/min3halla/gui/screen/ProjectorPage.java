@@ -31,15 +31,17 @@ public final class ProjectorPage {
     static final List<TagKey<Item>> SECONDARY = List.of(Items.SECONDARY_BLAND, Items.SECONDARY_BURNING,
             Items.SECONDARY_HAPPY, Items.SECONDARY_SOBERING, Items.SECONDARY_SOFT,
             Items.SECONDARY_STRONG, Items.SECONDARY_VINTAGE);
-    private static final ChatFormatting[] COLORS = {ChatFormatting.RED, ChatFormatting.GOLD,
-            ChatFormatting.BLUE, ChatFormatting.GREEN, ChatFormatting.AQUA};
+    private static final int[] COLORS = {0xff0229, 0xffdf21, 0x87b3ff, 0xacdf69, 0x3ce2e2};
 
-    public record Line(FormattedCharSequence text, int x, int y, float scale) {}
+    public record Line(FormattedCharSequence text, int x, int y, float scale) {
+    }
 
     private final Font font;
     private final List<Line> lines = new ArrayList<>();
 
-    public List<Line> lines() { return lines; }
+    public List<Line> lines() {
+        return lines;
+    }
 
     static Component description(Entry entry) {
         String key = "des." + entry.id().getNamespace() + "." + entry.id().getPath();
@@ -74,10 +76,11 @@ public final class ProjectorPage {
         for (int i = 0; i < amounts.length; i++) {
             if (amounts[i] == 0) continue;
             Component name = ingredients.get(i).getItems()[0].getHoverName();
+            int color = COLORS[i];
             if (amounts[i] == -1) {
-                optional.add(tr("optional", name).withStyle(COLORS[i]));
+                optional.add(tr("optional", name).withStyle(style -> style.withColor(color)));
             } else {
-                required.add(Component.literal(amounts[i] + " ").append(name).withStyle(COLORS[i]));
+                required.add(Component.literal(amounts[i] + " ").append(name).withStyle(style -> style.withColor(color)));
             }
         }
         if (optional.isEmpty()) return required;
