@@ -131,6 +131,7 @@ public class MHFoodProperties {
             .build();
 
     public static final FoodProperties ZEN_STAR = new FoodProperties.Builder().nutrition(10).saturationMod(0.4F).alwaysEat()
+            .effect(() -> new MobEffectInstance(MHEffects.DYNAMIC_PROGRAMMING.get(), 20 * 5), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, DEFAULT_BENEFICIAL_TICK, 1), DEFAULT_PROB * 2)
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, DEFAULT_HARMFUL_TICK, 0), 0.4F)
             .build();

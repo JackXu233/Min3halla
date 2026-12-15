@@ -16,4 +16,5 @@ public class MHEffects {
     public static final RegistryObject<DrunkEffect> DRUNK = EFFECTS.register("drunk", DrunkEffect::new);
     public static final RegistryObject<SugarRushEffect> SUGAR_RUSH = EFFECTS.register("sugar_rush", SugarRushEffect::new);
     public static final RegistryObject<SweetDreamEffect> SWEET_DREAM = EFFECTS.register("sweet_dream", SweetDreamEffect::new);
+    public static final RegistryObject<DynamicProgrammingEffect> DYNAMIC_PROGRAMMING = EFFECTS.register("dynamic_programming", DynamicProgrammingEffect::new);
 }
