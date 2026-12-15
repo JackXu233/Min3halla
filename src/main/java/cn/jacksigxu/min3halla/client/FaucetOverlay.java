@@ -10,7 +10,7 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 public final class FaucetOverlay implements IGuiOverlay {
     private static final ResourceLocation BAR = MHMod.loc("textures/gui/faucet_progress.png");
-    private static final int[] MARKS = {7, 19, 41, 64, 87, 109};
+    private static final int[] MARKS = {7, 29, 51, 74, 97, 119};
     private static final int BAR_OFFSET = 84;
 
     @Override
