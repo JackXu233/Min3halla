@@ -17,6 +17,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public final class MHBedrockModels {
+    private static final RenderType PROJECTOR_OFF = RenderType.entityCutoutNoCull(
+            MHMod.loc("textures/bedrock/block/recipe_projector_off.png"));
     private static Map<Variant, BedrockModel> models = Map.of();
 
     public static void reload(ResourceManager resources) {
@@ -33,9 +35,19 @@ public final class MHBedrockModels {
     }
 
     public static void render(Variant variant, PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        render(variant, variant.renderType, poseStack, buffers, packedLight, packedOverlay);
+    }
+
+    public static void renderProjector(boolean active, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        render(Variant.RECIPE_PROJECTOR, active ? Variant.RECIPE_PROJECTOR.renderType : PROJECTOR_OFF,
+                pose, buffers, light, overlay);
+    }
+
+    private static void render(Variant variant, RenderType type, PoseStack poseStack, MultiBufferSource buffers,
+                               int packedLight, int packedOverlay) {
         BedrockModel model = models.get(variant);
         if (model != null) {
-            model.renderToBuffer(poseStack, buffers.getBuffer(variant.renderType), packedLight, packedOverlay);
+            model.renderToBuffer(poseStack, buffers.getBuffer(type), packedLight, packedOverlay);
         }
     }
 
@@ -70,6 +82,7 @@ public final class MHBedrockModels {
         JIGGER("jigger", "jigger"),
         INGREDIENT_TANK("ingredient_tank", "ingredient_tank"),
         FAUCET("faucet", "faucet"),
+        RECIPE_PROJECTOR("recipe_projector", "recipe_projector"),
         WASTE_BIN("waste_bin", "waste_bin"),
         ICE_BUCKET("ice_bucket", "ice_bucket");
 

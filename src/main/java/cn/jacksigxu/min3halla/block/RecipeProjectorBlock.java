@@ -12,23 +12,37 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class RecipeProjectorBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    private static final VoxelShape NORTH_SOUTH = box(1, 0, 2, 15, 6, 14);
-    private static final VoxelShape EAST_WEST = box(2, 0, 1, 14, 6, 15);
+    // SBM mirrors Bedrock X, so the north-facing body is offset one pixel west of the lens.
+    private static final VoxelShape NORTH = Shapes.or(
+            box(0, 1, 3, 14, 5, 13),
+            box(5, 5, 5, 11, 7, 11),
+            box(0, 0, 3, 2, 1, 13),
+            box(12, 0, 3, 14, 1, 13));
+    private static final VoxelShape EAST = rotateClockwise(NORTH);
+    private static final VoxelShape SOUTH = rotateClockwise(EAST);
+    private static final VoxelShape WEST = rotateClockwise(SOUTH);
+
+    private static VoxelShape rotateClockwise(VoxelShape shape) {
+        VoxelShape result = Shapes.empty();
+        for (var box : shape.toAabbs()) {
+            result = Shapes.or(result, Shapes.box(1 - box.maxZ, box.minY, box.minX,
+                    1 - box.minZ, box.maxY, box.maxX));
+        }
+        return result;
+    }
 
     public RecipeProjectorBlock() {
         super(Properties.of().strength(1.5F).sound(SoundType.METAL).noOcclusion().lightLevel(state -> state.getValue(POWERED) ? 0 : 5));
@@ -60,8 +74,18 @@ public class RecipeProjectorBlock extends HorizontalDirectionalBlock implements 
     }
 
     @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return state.getValue(FACING).getAxis() == Direction.Axis.Z ? NORTH_SOUTH : EAST_WEST;
+        return switch (state.getValue(FACING)) {
+            case EAST -> EAST;
+            case SOUTH -> SOUTH;
+            case WEST -> WEST;
+            default -> NORTH;
+        };
     }
 
     @Override

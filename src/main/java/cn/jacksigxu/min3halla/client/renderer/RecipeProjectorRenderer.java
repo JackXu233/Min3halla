@@ -10,12 +10,16 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.Direction;
 import net.minecraft.locale.Language;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RecipesUpdatedEvent;
@@ -27,7 +31,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = MHMod.MOD_ID, value = Dist.CLIENT)
-public class RecipeProjectorRenderer implements BlockEntityRenderer<RecipeProjectorBlockEntity> {
+public class RecipeProjectorRenderer extends BlockEntityWithoutLevelRenderer implements BlockEntityRenderer<RecipeProjectorBlockEntity> {
     private static final RenderType PANEL = RenderType.text(MHMod.loc("textures/gui/recipe_projector.png"));
     private static int revision;
     private int loadedRevision;
@@ -36,19 +40,40 @@ public class RecipeProjectorRenderer implements BlockEntityRenderer<RecipeProjec
     private ProjectorRecipes catalog;
     private final Map<ProjectorRecipes.Entry, ProjectorPage> layouts = new HashMap<>();
 
+    public RecipeProjectorRenderer() {
+        super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
+    }
+
+    @Override
+    public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
+                             int light, int overlay) {
+        renderBody(Direction.NORTH, true, pose, buffers, light, overlay);
+    }
+
+    private static void renderBody(Direction facing, boolean active, PoseStack pose, MultiBufferSource buffers,
+                                   int light, int overlay) {
+        pose.pushPose();
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(180 - facing.toYRot()));
+        MHBedrockModels.renderProjector(active, pose, buffers, light, overlay);
+        pose.popPose();
+    }
+
     @SubscribeEvent
     public static void recipesUpdated(RecipesUpdatedEvent event) {
         revision++;
     }
 
     @Override
-    public int getViewDistance() { return 24; }
-
-    @Override
     public void render(RecipeProjectorBlockEntity projector, float partialTick, PoseStack pose,
                        MultiBufferSource buffers, int light, int overlay) {
         var level = projector.getLevel();
-        if (level == null || !projector.active()) return;
+        if (level == null || projector.isRemoved()) return;
+        var facing = projector.getBlockState().getValue(RecipeProjectorBlock.FACING);
+        boolean active = projector.active();
+        renderBody(facing, active, pose, buffers, light, overlay);
+        if (!active || !projector.getBlockPos().closerToCenterThan(
+                Minecraft.getInstance().gameRenderer.getMainCamera().getPosition(), 24)) return;
         var client = Minecraft.getInstance();
         if (manager != level.getRecipeManager() || loadedRevision != revision || language != Language.getInstance()) {
             manager = level.getRecipeManager();
@@ -63,9 +88,8 @@ public class RecipeProjectorRenderer implements BlockEntityRenderer<RecipeProjec
         float time = (level.getGameTime() % 24000 + partialTick);
         float lift = 58 + 2 * (float) Math.sin(time * Math.PI / 40);
         pose.pushPose();
-        pose.translate(0.5, 0.375, 0.5);
+        pose.translate(0.5, 7.0 / 16, 0.5);
         // Draw only the visible face of the fixed plane so translucent layers never overlap.
-        var facing = projector.getBlockState().getValue(RecipeProjectorBlock.FACING);
         var eye = client.gameRenderer.getMainCamera().getPosition().subtract(projector.getBlockPos().getCenter());
         if (eye.x * facing.getStepX() + eye.z * facing.getStepZ() < 0) facing = facing.getOpposite();
         pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));

@@ -1,7 +1,0 @@
-{
-  "parent": "min3halla:block/recipe_projector",
-  "textures": {
-    "side": "min3halla:block/recipe_projector_side_off",
-    "top": "min3halla:block/recipe_projector_top_off"
-  }
-}

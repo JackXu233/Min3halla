@@ -35,11 +35,14 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> pWriter) {
+        mixingRecipes(pWriter);
         craftingRecipes(pWriter);
         fermentingRecipes(pWriter);
         fillingRecipes(pWriter);
         extractingRecipes(pWriter);
+    }
 
+    private static void mixingRecipes(Consumer<FinishedRecipe> pWriter) {
         MixingRecipeBuilder.builder(MHItems.AFTERGLOW.get())
                 .ingredients(1, 3, 4, 4, 4)
                 .ice()
@@ -543,6 +546,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .define('C', Items.IRON_NUGGET)
                 .unlockedBy("has_material", has(Items.IRON_INGOT))
                 .save(pWriter, MHMod.loc("ice_bucket"));
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.RECIPE_PROJECTOR.get())
+                .pattern("A#G")
+                .pattern("ARG")
+                .define('#', Items.OBSERVER)
+                .define('R', Items.REDSTONE_LAMP)
+                .define('A', Items.BLACK_CONCRETE)
+                .define('G', Items.PURPLE_CONCRETE)
+                .unlockedBy("has_material", has(Items.OBSERVER))
+                .save(pWriter, MHMod.loc("recipe_projector"));
     }
 
     private static void fermentingRecipes(Consumer<FinishedRecipe> pWriter) {

@@ -10,6 +10,7 @@
     "min3halla:faucet",
     "min3halla:faucet_handle",
     "min3halla:waste_bin",
-    "min3halla:ice_bucket"
+    "min3halla:ice_bucket",
+    "min3halla:recipe_projector"
   ]
 }
