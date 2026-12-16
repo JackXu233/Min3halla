@@ -2,6 +2,7 @@ package cn.jacksigxu.min3halla.gui.screen;
 
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.block.entity.RecipeProjectorBlockEntity;
+import cn.jacksigxu.min3halla.init.MHItems;
 import cn.jacksigxu.min3halla.network.MHNetwork;
 import cn.jacksigxu.min3halla.network.message.ProjectorPageMessage;
 import cn.jacksigxu.min3halla.recipe.ProjectorRecipes;
@@ -15,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Predicate;
 
 import static cn.jacksigxu.min3halla.gui.screen.ProjectorPage.*;
@@ -22,6 +24,18 @@ import static cn.jacksigxu.min3halla.gui.screen.ProjectorPage.*;
 public final class RecipeProjectorScreen extends Screen {
     private static final ResourceLocation TEXTURE = MHMod.loc("textures/gui/recipe_projector.png");
     private static final int ROWS = 6;
+    // 显式列出原作饮品，避免依赖运行时的物品数字 ID 或注册顺序。
+    private static final Set<ResourceLocation> ORIGINAL_DRINKS = Set.of(
+            MHItems.BAD_TOUCH.getId(), MHItems.BEER.getId(), MHItems.BLEEDING_JANE.getId(),
+            MHItems.BLOOM_LIGHT.getId(), MHItems.BLUE_FAIRY.getId(), MHItems.BRANDTINI.getId(),
+            MHItems.COBALT_VELVET.getId(), MHItems.CREVICE_SPIKE.getId(), MHItems.FLAMING_MOAI.getId(),
+            MHItems.FLUFFY_DREAM.getId(), MHItems.FRINGE_WEAVER.getId(), MHItems.FROTHY_WATER.getId(),
+            MHItems.GRIZZLY_TEMPLE.getId(), MHItems.GUT_PUNCH.getId(), MHItems.MARSBLAST.getId(),
+            MHItems.MERCURYBLAST.getId(), MHItems.MOONBLAST.getId(), MHItems.PIANO_MAN.getId(),
+            MHItems.PIANO_WOMAN.getId(), MHItems.PILE_DRIVER.getId(), MHItems.SPARKLE_STAR.getId(),
+            MHItems.SUGAR_RUSH.getId(), MHItems.SUNSHINE_CLOUD.getId(), MHItems.SUPLEX.getId(),
+            MHItems.ZEN_STAR.getId(), MHItems.MULAN_TEA.getId(), MHItems.A_FEDORA.getId(),
+            MHItems.RUM.getId(), MHItems.ABSINTHE.getId());
     private enum Tab { NAME, FLAVOR, TYPE, BOTTLED }
 
     private record Hit(int x, int y, int w, int h, Runnable action) {
@@ -157,12 +171,18 @@ public final class RecipeProjectorScreen extends Screen {
             label(g, text, x, y, cell - 4, hover || selection == i ? 0xffffff : 0x888888);
         }
         if (selection < 0) return;
+        boolean showIds = names && !"en_us".equals(minecraft.getLanguageManager().getSelected());
         if (results.isEmpty()) label(g, tr("empty"), 180, 56, 136, 0x888888);
         for (int i = 0; i < ROWS && page * ROWS + i < results.size(); i++) {
             Entry entry = results.get(page * ROWS + i);
             int y = 48 + i * 23;
             boolean hover = hit(177, y - 5, 148, 22, () -> showDetail(recipes.indexOf(entry)));
-            label(g, entry.output().getHoverName(), 180, y, 142, hover ? 0xffffff : 0x888888);
+            boolean annotated = showIds && !ORIGINAL_DRINKS.contains(entry.id());
+            label(g, entry.output().getHoverName(), 180, annotated ? y - 4 : y, 142, hover ? 0xffffff : 0x888888);
+            if (annotated) {
+                label(g, Component.literal("(" + entry.id().getPath() + ")"), 180, y + 6, 142,
+                        hover ? 0xcccccc : 0x777777);
+            }
         }
         if (results.size() > ROWS) pager(g, page, (results.size() + ROWS - 1) / ROWS);
     }
