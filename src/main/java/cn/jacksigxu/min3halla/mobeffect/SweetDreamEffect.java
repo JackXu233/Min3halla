@@ -2,11 +2,13 @@ package cn.jacksigxu.min3halla.mobeffect;
 
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.init.MHEffects;
+import com.google.common.collect.MapMaker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.TickEvent;
@@ -15,27 +17,38 @@ import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayDeque;
-import java.util.Collections;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 @Mod.EventBusSubscriber(modid = MHMod.MOD_ID)
 public class SweetDreamEffect extends MobEffect {
-    // 单人游戏中逻辑两端共用此表，各自持有不同的玩家实例
-    private static final Map<Player, ArrayDeque<Integer>> PRESSES = Collections.synchronizedMap(new WeakHashMap<>());
+    // Entity.equals 按实体 ID 比较。weakKeys 按对象身份区分单人游戏两端的同 ID 玩家
+    private static final Map<Player, ArrayDeque<Integer>> PRESSES = new MapMaker().weakKeys().makeMap();
 
     public SweetDreamEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xB6A3FF);
+    }
+
+    @Nullable
+    private static MobEffectInstance activeDream(Player player) {
+        var dream = player.getEffect(MHEffects.SWEET_DREAM.get());
+        // 客户端在收到服务端移除包前，可能仍保留时长已归零的效果
+        return player.isAlive() && dream != null && (dream.isInfiniteDuration() || dream.getDuration() > 0)
+                ? dream : null;
+    }
+
+    public static boolean isDreaming(Player player) {
+        return activeDream(player) != null;
     }
 
     @SubscribeEvent
     public static void sleep(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
         Player player = event.player;
-        var dream = player.getEffect(MHEffects.SWEET_DREAM.get());
-        if (dream == null || !player.isAlive()) {
+        var dream = activeDream(player);
+        if (dream == null) {
             if (PRESSES.remove(player) != null) {
                 if (player.getForcedPose() == Pose.SLEEPING) player.setForcedPose(null);
                 if (player instanceof ServerPlayer serverPlayer) serverPlayer.displayClientMessage(Component.empty(), true);
@@ -63,7 +76,7 @@ public class SweetDreamEffect extends MobEffect {
 
     public static void press(ServerPlayer player) {
         var presses = PRESSES.get(player);
-        if (presses == null || !player.hasEffect(MHEffects.SWEET_DREAM.get())) return;
+        if (presses == null || !isDreaming(player)) return;
         expirePresses(player, presses);
         presses.addLast(player.tickCount);
         if (presses.size() >= 10) {
@@ -80,7 +93,7 @@ public class SweetDreamEffect extends MobEffect {
 
     @SubscribeEvent
     public static void protect(LivingAttackEvent event) {
-        if (event.getEntity() instanceof Player player && player.hasEffect(MHEffects.SWEET_DREAM.get())
+        if (event.getEntity() instanceof Player player && isDreaming(player)
                 && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             event.setCanceled(true);
         }
@@ -88,11 +101,11 @@ public class SweetDreamEffect extends MobEffect {
 
     @SubscribeEvent
     public static void preventAttack(AttackEntityEvent event) {
-        if (event.getEntity().hasEffect(MHEffects.SWEET_DREAM.get())) event.setCanceled(true);
+        if (isDreaming(event.getEntity())) event.setCanceled(true);
     }
 
     @SubscribeEvent
     public static void preventInteraction(PlayerInteractEvent event) {
-        if (event.isCancelable() && event.getEntity().hasEffect(MHEffects.SWEET_DREAM.get())) event.setCanceled(true);
+        if (event.isCancelable() && isDreaming(event.getEntity())) event.setCanceled(true);
     }
 }

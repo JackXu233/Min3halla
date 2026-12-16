@@ -4,6 +4,7 @@ import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.init.MHEffects;
 import cn.jacksigxu.min3halla.mixin.MouseHandlerInvoker;
 import cn.jacksigxu.min3halla.mobeffect.DrunkEffect;
+import cn.jacksigxu.min3halla.mobeffect.SweetDreamEffect;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.InputConstants.Key;
 import net.minecraft.client.KeyMapping;
@@ -49,7 +50,7 @@ public final class DrunkInputClient {
         if (owner != null && owner != player) reset(client);
         var effect = player == null ? null : player.getEffect(MHEffects.DRUNK.get());
         if (effect == null || effect.getAmplifier() + 1 < DrunkEffect.STUMBLE_MIN_LEVEL
-                || player.hasEffect(MHEffects.SWEET_DREAM.get()) || !canStumble(client)) {
+                || SweetDreamEffect.isDreaming(player) || !canStumble(client)) {
             reset(client);
             return;
         }

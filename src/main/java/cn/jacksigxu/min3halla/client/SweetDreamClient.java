@@ -1,7 +1,7 @@
 package cn.jacksigxu.min3halla.client;
 
 import cn.jacksigxu.min3halla.MHMod;
-import cn.jacksigxu.min3halla.init.MHEffects;
+import cn.jacksigxu.min3halla.mobeffect.SweetDreamEffect;
 import cn.jacksigxu.min3halla.network.MHNetwork;
 import cn.jacksigxu.min3halla.network.message.WakeInputMessage;
 import net.minecraft.client.Minecraft;
@@ -26,7 +26,7 @@ public final class SweetDreamClient {
 
     private static void wake(int code, int scanCode, boolean mouse) {
         var client = Minecraft.getInstance();
-        if (client.screen != null || client.player == null || !client.player.hasEffect(MHEffects.SWEET_DREAM.get())) return;
+        if (client.screen != null || client.player == null || !SweetDreamEffect.isDreaming(client.player)) return;
         var keys = client.options;
         for (var key : java.util.List.of(keys.keyUp, keys.keyDown, keys.keyLeft, keys.keyRight, keys.keyJump, keys.keyShift)) {
             if (mouse ? key.matchesMouse(code) : key.matches(code, scanCode)) {
@@ -38,7 +38,7 @@ public final class SweetDreamClient {
 
     @SubscribeEvent
     public static void stopMovement(MovementInputUpdateEvent event) {
-        if (!event.getEntity().hasEffect(MHEffects.SWEET_DREAM.get())) return;
+        if (!SweetDreamEffect.isDreaming(event.getEntity())) return;
         var input = event.getInput();
         input.forwardImpulse = input.leftImpulse = 0;
         input.up = input.down = input.left = input.right = false;
