@@ -510,11 +510,12 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(pWriter, MHMod.loc("ingredient_tank"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.WASTE_BIN.get())
-                .pattern("B B")
+                .pattern("BCB")
                 .pattern("BAB")
                 .pattern("BBB")
                 .define('B', Items.BLUE_CONCRETE)
                 .define('A', Items.BUCKET)
+                .define('C', ItemTags.TRAPDOORS)
                 .unlockedBy("has_material", has(Items.BLUE_CONCRETE))
                 .save(pWriter, MHMod.loc("waste_bin"));
 

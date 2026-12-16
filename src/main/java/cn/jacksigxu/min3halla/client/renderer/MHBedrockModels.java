@@ -17,6 +17,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public final class MHBedrockModels {
+    private static final RenderType WASTE_BIN_CLOSED = RenderType.entityCutoutNoCull(
+            MHMod.loc("textures/bedrock/block/waste_bin_close.png"));
     private static final RenderType PROJECTOR_OFF = RenderType.entityCutoutNoCull(
             MHMod.loc("textures/bedrock/block/recipe_projector_off.png"));
     private static Map<Variant, BedrockModel> models = Map.of();
@@ -36,6 +38,10 @@ public final class MHBedrockModels {
 
     public static void render(Variant variant, PoseStack poseStack, MultiBufferSource buffers, int packedLight, int packedOverlay) {
         render(variant, variant.renderType, poseStack, buffers, packedLight, packedOverlay);
+    }
+
+    public static void renderWasteBin(boolean open, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        render(Variant.WASTE_BIN, open ? Variant.WASTE_BIN.renderType : WASTE_BIN_CLOSED, pose, buffers, light, overlay);
     }
 
     public static void renderProjector(boolean active, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

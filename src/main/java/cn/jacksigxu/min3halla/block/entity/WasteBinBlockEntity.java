@@ -1,5 +1,6 @@
 package cn.jacksigxu.min3halla.block.entity;
 
+import cn.jacksigxu.min3halla.block.WasteBinBlock;
 import cn.jacksigxu.min3halla.init.MHBlockEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,8 +34,12 @@ public class WasteBinBlockEntity extends BlockEntity {
         return wasteAmount;
     }
 
+    public boolean isOpen() {
+        return getBlockState().getValue(WasteBinBlock.OPEN);
+    }
+
     public boolean tryFillGlass() {
-        if (level == null || level.isClientSide || isRemoved()
+        if (level == null || level.isClientSide || isRemoved() || !isOpen()
                 || level.hasNeighborSignal(worldPosition) || wasteAmount < DRINK_COST) {
             return false;
         }
@@ -127,12 +132,12 @@ public class WasteBinBlockEntity extends BlockEntity {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return tank == 0 && !stack.isEmpty();
+            return tank == 0 && !stack.isEmpty() && !isRemoved() && isOpen();
         }
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
-            if (resource.isEmpty() || level == null || level.isClientSide || isRemoved()) {
+            if (level == null || level.isClientSide || !isFluidValid(0, resource)) {
                 return 0;
             }
             if (level.hasNeighborSignal(worldPosition)) {

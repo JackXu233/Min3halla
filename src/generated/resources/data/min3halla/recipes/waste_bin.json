@@ -7,10 +7,13 @@
     },
     "B": {
       "item": "minecraft:blue_concrete"
+    },
+    "C": {
+      "tag": "minecraft:trapdoors"
     }
   },
   "pattern": [
-    "B B",
+    "BCB",
     "BAB",
     "BBB"
   ],
