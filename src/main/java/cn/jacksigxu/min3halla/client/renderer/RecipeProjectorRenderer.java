@@ -129,7 +129,8 @@ public class RecipeProjectorRenderer extends BlockEntityWithoutLevelRenderer imp
             String number = (index + 1) + "/" + entries.size();
             text(font, buffers, pose, number, 176 - font.width(number) / 2, 192, 0xffffffff);
         } else if (client.player != null) {
-            String welcome = I18n.get("gui.min3halla.projector.welcome", client.player.getName().getString());
+            String owner = projector.owner().isEmpty() ? client.player.getName().getString() : projector.owner();
+            String welcome = I18n.get("gui.min3halla.projector.welcome", owner);
             pose.pushPose();
             pose.translate(218, 93, 0);
             float fit = Math.min(1F, 105F / Math.max(1, font.width(welcome)));
