@@ -20,6 +20,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
+import java.util.Optional;
+
 @OnlyIn(Dist.CLIENT)
 public class DrinkMixerScreen extends AbstractContainerScreen<DrinkMixerMenu> {
 
@@ -106,20 +108,20 @@ public class DrinkMixerScreen extends AbstractContainerScreen<DrinkMixerMenu> {
     }
 
     private RecipeProjectorBlockEntity findProjector() {
-        return menu.getAccess().evaluate((level, pos) -> {
+        return menu.getAccess().<Optional<RecipeProjectorBlockEntity>>evaluate((level, pos) -> {
             BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
             for (int dx = -PROJECTOR_RANGE; dx <= PROJECTOR_RANGE; dx++) {
                 for (int dy = -PROJECTOR_RANGE; dy <= PROJECTOR_RANGE; dy++) {
                     for (int dz = -PROJECTOR_RANGE; dz <= PROJECTOR_RANGE; dz++) {
                         cursor.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
                         if (level.getBlockEntity(cursor) instanceof RecipeProjectorBlockEntity found && found.active()) {
-                            return found;
+                            return Optional.of(found);
                         }
                     }
                 }
             }
-            return null;
-        }).orElse(null);
+            return Optional.empty();
+        }, Optional.empty()).orElse(null);
     }
 
     @Override
