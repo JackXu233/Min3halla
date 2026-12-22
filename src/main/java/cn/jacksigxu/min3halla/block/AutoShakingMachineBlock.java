@@ -77,10 +77,12 @@ public class AutoShakingMachineBlock extends Block implements EntityBlock {
 
     @Override
     public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pMovedByPiston) {
-        if (pLevel instanceof ServerLevel serverLevel) {
-            BlockEntity blockentity = pLevel.getBlockEntity(pPos);
-            if (blockentity instanceof AutoShakingMachineBlockEntity blockEntity) {
-                Containers.dropContents(serverLevel, pPos, blockEntity);
+        if (pState.getBlock() != pNewState.getBlock()) {
+            if (pLevel instanceof ServerLevel serverLevel) {
+                BlockEntity blockentity = pLevel.getBlockEntity(pPos);
+                if (blockentity instanceof AutoShakingMachineBlockEntity blockEntity) {
+                    Containers.dropContents(serverLevel, pPos, blockEntity);
+                }
             }
         }
 
