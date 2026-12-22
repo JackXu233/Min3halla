@@ -30,8 +30,12 @@ def getGitCommitHash() {
     }
 }
 
+def getDate() {
+    return new Date().format("yyyyMMdd")
+}
+
 group = mod_group_id
-version = "${minecraft_version}-${mod_version}-${getGitCommitHash()}"
+version = "${minecraft_version}-${mod_version}-${getGitCommitHash()}-${getDate()}"
 
 base {
     archivesName = mod_id

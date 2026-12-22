@@ -17,6 +17,9 @@ public class MHBlockEntityTypes {
     public static final RegistryObject<BlockEntityType<DrinkMixerBlockEntity>> DRINK_MIXER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("drink_mixer_block_entity",
                     () -> BlockEntityType.Builder.of(DrinkMixerBlockEntity::new, MHBlocks.DRINK_MIXER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<AutoShakingMachineBlockEntity>> AUTO_SHAKING_MACHINE_BLOCK_ENTITY =
+            BLOCK_ENTITY_TYPES.register("auto_shaking_machine_block_entity",
+                    () -> BlockEntityType.Builder.of(AutoShakingMachineBlockEntity::new, MHBlocks.AUTO_SHAKING_MACHINE.get()).build(null));
     public static final RegistryObject<BlockEntityType<ShakerBlockEntity>> SHAKER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("shaker_block_entity",
                     () -> BlockEntityType.Builder.of(ShakerBlockEntity::new, MHBlocks.SHAKER.get()).build(null));

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "min3halla:block/auto_shaking_machine_bottom",
+    "east": "min3halla:block/auto_shaking_machine_side",
+    "north": "min3halla:block/auto_shaking_machine_north_blend",
+    "particle": "min3halla:block/auto_shaking_machine_side",
+    "south": "min3halla:block/auto_shaking_machine_side",
+    "up": "min3halla:block/auto_shaking_machine_top",
+    "west": "min3halla:block/auto_shaking_machine_side"
+  }
+}

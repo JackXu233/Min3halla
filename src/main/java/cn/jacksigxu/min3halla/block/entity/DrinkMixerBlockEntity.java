@@ -253,18 +253,20 @@ public class DrinkMixerBlockEntity extends BlockEntity implements WorldlyContain
     public boolean canPlaceItemThroughFace(int pIndex, ItemStack pItemStack, @Nullable Direction pDirection) {
         if (pDirection == Direction.UP) {
             return pIndex == SLOT_SHAKER_POT && ShakerItem.canLoadIntoMixer(pItemStack);
-        } else {
-            return switch (pIndex) {
-                case SLOT_ADELHYDE -> pItemStack.is(MHItems.ADELHYDE.get());
-                case SLOT_BRONSON_EXTRACT -> pItemStack.is(MHItems.BRONSON_EXTRACT.get());
-                case SLOT_POWDERED_DELTA -> pItemStack.is(MHItems.POWDERED_DELTA.get());
-                case SLOT_FLANERGIDE -> pItemStack.is(MHItems.FLANERGIDE.get());
-                case SLOT_KARMOTRINE -> pItemStack.is(MHItems.KARMOTRINE.get());
-                case SLOT_ICE -> pItemStack.is(Items.ICE);
-                case SLOT_AGED -> pItemStack.is(Items.REDSTONE);
-                default -> false;
-            };
         }
+        if (pIndex == SLOT_SHAKER_POT) {
+            return pDirection == Direction.DOWN && ShakerItem.canLoadIntoMixer(pItemStack);
+        }
+        return switch (pIndex) {
+            case SLOT_ADELHYDE -> pItemStack.is(MHItems.ADELHYDE.get());
+            case SLOT_BRONSON_EXTRACT -> pItemStack.is(MHItems.BRONSON_EXTRACT.get());
+            case SLOT_POWDERED_DELTA -> pItemStack.is(MHItems.POWDERED_DELTA.get());
+            case SLOT_FLANERGIDE -> pItemStack.is(MHItems.FLANERGIDE.get());
+            case SLOT_KARMOTRINE -> pItemStack.is(MHItems.KARMOTRINE.get());
+            case SLOT_ICE -> pItemStack.is(Items.ICE);
+            case SLOT_AGED -> pItemStack.is(Items.REDSTONE);
+            default -> false;
+        };
     }
 
     @Override

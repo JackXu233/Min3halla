@@ -19,6 +19,7 @@ public class MHTabs {
             .icon(() -> new ItemStack(MHItems.SUGAR_RUSH.get()))
             .displayItems((pParameters, pOutput) -> {
                 pOutput.accept(MHItems.DRINK_MIXER.get());
+                pOutput.accept(MHItems.AUTO_SHAKING_MACHINE.get());
                 pOutput.accept(MHItems.RECIPE_PROJECTOR.get());
                 pOutput.accept(MHItems.FERMENT_BARREL.get());
                 pOutput.accept(MHItems.EXTRACTOR.get());

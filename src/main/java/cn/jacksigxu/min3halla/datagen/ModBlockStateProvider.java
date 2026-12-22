@@ -1,6 +1,7 @@
 package cn.jacksigxu.min3halla.datagen;
 
 import cn.jacksigxu.min3halla.MHMod;
+import cn.jacksigxu.min3halla.block.AutoShakingMachineBlock;
 import cn.jacksigxu.min3halla.block.FermentBarrelBlock;
 import cn.jacksigxu.min3halla.block.IngredientCanBlock;
 import cn.jacksigxu.min3halla.init.MHBlocks;
@@ -21,6 +22,28 @@ public class ModBlockStateProvider extends BlockStateProvider {
     @Override
     protected void registerStatesAndModels() {
         horizontalBlock(MHBlocks.DRINK_MIXER.get(), file("block/drink_mixer"));
+        ModelFile autoShakingMachine = autoShakingMachineModel("auto_shaking_machine",
+                "auto_shaking_machine_north", "auto_shaking_machine_top");
+        ModelFile autoShakingMachineBlend = autoShakingMachineModel("auto_shaking_machine_blend",
+                "auto_shaking_machine_north_blend", "auto_shaking_machine_top");
+        ModelFile autoShakingMachineOff = autoShakingMachineModel("auto_shaking_machine_off",
+                "auto_shaking_machine_north", "auto_shaking_machine_top_off");
+        ModelFile autoShakingMachineBlendOff = autoShakingMachineModel("auto_shaking_machine_blend_off",
+                "auto_shaking_machine_north_blend", "auto_shaking_machine_top_off");
+        getVariantBuilder(MHBlocks.AUTO_SHAKING_MACHINE.get()).forAllStates(state -> {
+            boolean blend = state.getValue(AutoShakingMachineBlock.BLEND);
+            boolean eject = state.getValue(AutoShakingMachineBlock.EJECT);
+            ModelFile model = blend
+                    ? (eject ? autoShakingMachineBlend : autoShakingMachineBlendOff)
+                    : (eject ? autoShakingMachine : autoShakingMachineOff);
+            int y = switch (state.getValue(AutoShakingMachineBlock.FACING)) {
+                case EAST -> 90;
+                case SOUTH -> 180;
+                case WEST -> 270;
+                default -> 0;
+            };
+            return ConfiguredModel.builder().modelFile(model).rotationY(y).build();
+        });
         simpleBlock(MHBlocks.RECIPE_PROJECTOR.get(), models().getBuilder("recipe_projector_particles")
                 .texture("particle", mcLoc("block/purple_concrete")));
         simpleBlock(MHBlocks.WINE_GLASS.get(), models().getBuilder("wine_glass_particles")
@@ -72,6 +95,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         simpleBlock(MHBlocks.PLACED_DRINK.get(), models().getBuilder("placed_drink")
                 .texture("particle", mcLoc("block/glass")));
+    }
+
+    private BlockModelBuilder autoShakingMachineModel(String name, String north, String top) {
+        return models().withExistingParent("block/" + name, mcLoc("block/cube"))
+                .texture("north", MHMod.loc("block/" + north))
+                .texture("south", MHMod.loc("block/auto_shaking_machine_side"))
+                .texture("east", MHMod.loc("block/auto_shaking_machine_side"))
+                .texture("west", MHMod.loc("block/auto_shaking_machine_side"))
+                .texture("up", MHMod.loc("block/" + top))
+                .texture("down", MHMod.loc("block/auto_shaking_machine_bottom"))
+                .texture("particle", MHMod.loc("block/auto_shaking_machine_side"));
     }
 
     public void ingredientCanBlock(Block block, ModelFile model1, ModelFile model2, ModelFile model3, ModelFile model4) {

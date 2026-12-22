@@ -2,10 +2,12 @@ package cn.jacksigxu.min3halla.init;
 
 import cn.jacksigxu.min3halla.MHMod;
 import cn.jacksigxu.min3halla.block.entity.BTCFillingMachineBlockEntity;
+import cn.jacksigxu.min3halla.block.entity.AutoShakingMachineBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.DrinkMixerBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.ExtractorBlockEntity;
 import cn.jacksigxu.min3halla.block.entity.FermentBarrelBlockEntity;
 import cn.jacksigxu.min3halla.gui.menu.BTCFillingMachineMenu;
+import cn.jacksigxu.min3halla.gui.menu.AutoShakingMachineMenu;
 import cn.jacksigxu.min3halla.gui.menu.DrinkMixerMenu;
 import cn.jacksigxu.min3halla.gui.menu.ExtractorMenu;
 import cn.jacksigxu.min3halla.gui.menu.FermentBarrelMenu;
@@ -32,6 +34,16 @@ public class MHMenuTypes {
                                     ContainerLevelAccess.create(inv.player.getCommandSenderWorld(), pos));
                         }
                         throw new IllegalStateException("Missing drink mixer at " + pos);
+                    }));
+    public static final RegistryObject<MenuType<AutoShakingMachineMenu>> AUTO_SHAKING_MACHINE_MENU =
+            MENU_TYPES.register("auto_shaking_machine_menu",
+                    () -> IForgeMenuType.create((windowId, inv, data) -> {
+                        BlockPos pos = data.readBlockPos();
+                        BlockEntity blockEntity = inv.player.getCommandSenderWorld().getBlockEntity(pos);
+                        if (blockEntity instanceof AutoShakingMachineBlockEntity machine) {
+                            return new AutoShakingMachineMenu(windowId, inv, machine, machine.getDataAccess());
+                        }
+                        throw new IllegalStateException("Missing auto shaking machine at " + pos);
                     }));
     public static final RegistryObject<MenuType<FermentBarrelMenu>> FERMENT_BARREL_MENU =
             MENU_TYPES.register("ferment_barrel_menu",

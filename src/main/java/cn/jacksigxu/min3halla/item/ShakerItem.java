@@ -83,8 +83,13 @@ public class ShakerItem extends BlockItem {
         return stack.getTagElement(MACHINE_BATCH_TAG) != null;
     }
 
-    private static boolean hasIngredients(ItemStack stack) {
+    public static boolean hasIngredients(ItemStack stack) {
         return hasMachineBatch(stack) || ShakerBlockEntity.hasContents(stack);
+    }
+
+    public static ItemStack getResult(ItemStack stack) {
+        CompoundTag result = stack.getTagElement(RESULT_TAG);
+        return result == null ? ItemStack.EMPTY : ItemStack.of(result);
     }
 
     public static void prepareMachineBatch(ItemStack shaker, ItemStack drink, boolean blend,
@@ -298,7 +303,7 @@ public class ShakerItem extends BlockItem {
         finishShake(stack, level, player, session.progress);
     }
 
-    private static void finishShake(ItemStack stack, Level level, Player player, int progress) {
+    public static void finishShake(ItemStack stack, Level level, @Nullable Player player, int progress) {
         ShakeOutcome outcome = ShakeOutcome.of(progress);
         if (outcome == ShakeOutcome.NONE || !hasIngredients(stack)) {
             return;
@@ -325,7 +330,7 @@ public class ShakerItem extends BlockItem {
         stack.removeTagKey(MACHINE_BATCH_TAG);
         stack.getOrCreateTag().put(RESULT_TAG, drink.save(new CompoundTag()));
         stack.getOrCreateTag().putString(METHOD_TAG, outcome.name());
-        player.displayClientMessage(Component.translatable("des.min3halla.shaker.pour"), true);
+        if (player != null) player.displayClientMessage(Component.translatable("des.min3halla.shaker.pour"), true);
     }
 
     private static void clearIngredients(ItemStack shaker) {

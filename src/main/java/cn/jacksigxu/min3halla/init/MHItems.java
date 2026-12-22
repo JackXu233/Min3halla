@@ -18,6 +18,8 @@ public class MHItems {
 
     public static final RegistryObject<Item> DRINK_MIXER = ITEMS.register("drink_mixer",
             () -> new BlockItem(MHBlocks.DRINK_MIXER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> AUTO_SHAKING_MACHINE = ITEMS.register("auto_shaking_machine",
+            () -> new BlockItem(MHBlocks.AUTO_SHAKING_MACHINE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RECIPE_PROJECTOR = ITEMS.register("recipe_projector",
             () -> new RecipeProjectorItem(MHBlocks.RECIPE_PROJECTOR.get()));
     public static final RegistryObject<Item> FERMENT_BARREL = ITEMS.register("ferment_barrel",

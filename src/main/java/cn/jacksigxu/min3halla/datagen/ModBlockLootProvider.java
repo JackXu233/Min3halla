@@ -37,6 +37,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         this.dropSelf(MHBlocks.DRINK_MIXER.get());
+        this.dropSelf(MHBlocks.AUTO_SHAKING_MACHINE.get());
         this.dropSelf(MHBlocks.RECIPE_PROJECTOR.get());
         this.dropSelf(MHBlocks.WINE_GLASS.get());
         this.dropWithBlockEntityNbt(MHBlocks.SHAKER.get(), ShakerBlockEntity.CONTENTS_TAG,

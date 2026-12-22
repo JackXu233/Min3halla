@@ -23,6 +23,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         evenSimplerBlockItem(MHBlocks.DRINK_MIXER);
+        evenSimplerBlockItem(MHBlocks.AUTO_SHAKING_MACHINE);
         withExistingParent(MHItems.RECIPE_PROJECTOR.getId().getPath(), modLoc("displaysettings/recipe_projector"));
         evenSimplerBlockItem(MHBlocks.EXTRACTOR);
         evenSimplerBlockItem(MHBlocks.BTC_FILLING_MACHINE);
