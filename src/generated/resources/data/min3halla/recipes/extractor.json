@@ -11,6 +11,9 @@
     "P": {
       "item": "minecraft:piston"
     },
+    "T": {
+      "item": "min3halla:ingredient_tank"
+    },
     "i": {
       "item": "minecraft:iron_ingot"
     }
@@ -18,7 +21,7 @@
   "pattern": [
     "#P#",
     "iHi",
-    "#P#"
+    "#T#"
   ],
   "result": {
     "item": "min3halla:extractor"

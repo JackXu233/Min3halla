@@ -8,17 +8,17 @@
     "B": {
       "item": "minecraft:barrel"
     },
-    "I": {
-      "item": "minecraft:iron_trapdoor"
+    "T": {
+      "item": "min3halla:ingredient_tank"
     },
     "i": {
       "item": "minecraft:iron_ingot"
     }
   },
   "pattern": [
-    "#I#",
+    "#T#",
     "iBi",
-    "#I#"
+    "#T#"
   ],
   "result": {
     "item": "min3halla:ferment_barrel"

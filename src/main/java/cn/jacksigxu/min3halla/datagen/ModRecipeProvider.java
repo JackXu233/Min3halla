@@ -409,6 +409,17 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
     }
 
     private static void craftingRecipes(Consumer<FinishedRecipe> pWriter) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.AUTO_SHAKING_MACHINE.get(), 1)
+                .pattern("#P#")
+                .pattern("iSi")
+                .pattern("#P#")
+                .define('#', Items.PURPLE_CONCRETE)
+                .define('P', Items.STICKY_PISTON)
+                .define('i', Items.IRON_INGOT)
+                .define('S', MHItems.SHAKER_POT.get())
+                .unlockedBy("has_material", has(Items.PURPLE_CONCRETE))
+                .save(pWriter, MHMod.loc("auto_shaking_machine"));
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.BTC_CAN.get(), 32)
                 .pattern("n n")
                 .pattern("i i")
@@ -419,11 +430,12 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(pWriter, MHMod.loc("btc_can"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.BTC_FILLING_MACHINE.get(), 1)
-                .pattern("#P#")
+                .pattern("#T#")
                 .pattern("iHi")
-                .pattern("#P#")
+                .pattern("#C#")
                 .define('#', Items.PURPLE_CONCRETE)
-                .define('P', Items.REDSTONE)
+                .define('T', MHItems.INGREDIENT_TANK.get())
+                .define('C', MHItems.BTC_CAN.get())
                 .define('i', Items.IRON_INGOT)
                 .define('H', Items.HOPPER)
                 .unlockedBy("has_material", has(Items.PURPLE_CONCRETE))
@@ -432,9 +444,10 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.EXTRACTOR.get(), 1)
                 .pattern("#P#")
                 .pattern("iHi")
-                .pattern("#P#")
+                .pattern("#T#")
                 .define('#', Items.PURPLE_CONCRETE)
                 .define('P', Items.PISTON)
+                .define('T', MHItems.INGREDIENT_TANK.get())
                 .define('i', Items.IRON_INGOT)
                 .define('H', Items.HOPPER)
                 .unlockedBy("has_material", has(Items.PURPLE_CONCRETE))
@@ -453,11 +466,11 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(pWriter, MHMod.loc("drink_mixer"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MHItems.FERMENT_BARREL.get(), 1)
-                .pattern("#I#")
+                .pattern("#T#")
                 .pattern("iBi")
-                .pattern("#I#")
+                .pattern("#T#")
                 .define('i', Items.IRON_INGOT)
-                .define('I', Items.IRON_TRAPDOOR)
+                .define('T', MHItems.INGREDIENT_TANK.get())
                 .define('B', Items.BARREL)
                 .define('#', Items.PURPLE_CONCRETE)
                 .unlockedBy("has_material", has(Items.IRON_INGOT))

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:purple_concrete"
+    },
+    "P": {
+      "item": "minecraft:sticky_piston"
+    },
+    "S": {
+      "item": "min3halla:shaker_pot"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "#P#",
+    "iSi",
+    "#P#"
+  ],
+  "result": {
+    "item": "min3halla:auto_shaking_machine"
+  },
+  "show_notification": true
+}
